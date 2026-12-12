@@ -150,3 +150,20 @@ def test_health_and_parcel_roundtrip(tmp_path: Path, monkeypatch: pytest.MonkeyP
             },
         )
         assert bad_wkt_res.status_code == 422
+
+
+def test_normalize_postgres_url_encodes_unescaped_at_without_double_encoding() -> None:
+    import urllib.parse
+    from app.db.session import _normalize_postgres_url
+
+    raw = "postgresql://postgres.projref:pass@04@aws-1-ap-northeast-2.pooler.supabase.com:5432/postgres?sslmode=require"
+    normalized = _normalize_postgres_url(raw)
+    parsed = urllib.parse.urlparse(normalized)
+    assert parsed.scheme == "postgresql+psycopg"
+    assert parsed.hostname == "aws-1-ap-northeast-2.pooler.supabase.com"
+    assert parsed.port == 5432
+    assert parsed.password == "pass%4004"
+
+    # Must not double-encode an already properly encoded URL
+    already_encoded = "postgresql+psycopg://postgres.projref:pass%4004@aws-1-ap-northeast-2.pooler.supabase.com:5432/postgres?sslmode=require"
+    assert _normalize_postgres_url(already_encoded) == already_encoded

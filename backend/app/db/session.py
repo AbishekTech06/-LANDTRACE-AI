@@ -1,4 +1,5 @@
 import logging
+import urllib.parse
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Generator, Optional
@@ -84,12 +85,25 @@ def _probe_postgres(postgres_url: str, timeout_seconds: int) -> tuple[Engine, Op
 
 
 def _normalize_postgres_url(raw_url: str) -> str:
-    """Normalize standard postgresql:// or postgres:// URIs to use installed psycopg (v3) driver."""
-    if raw_url.startswith("postgres://"):
-        return "postgresql+psycopg://" + raw_url[len("postgres://") :]
-    if raw_url.startswith("postgresql://"):
-        return "postgresql+psycopg://" + raw_url[len("postgresql://") :]
-    return raw_url
+    """Normalize postgresql/postgres URIs to psycopg (v3) and guard unencoded '@' in passwords."""
+    url = raw_url
+    if url.startswith("postgres://"):
+        url = "postgresql+psycopg://" + url[len("postgres://") :]
+    elif url.startswith("postgresql://"):
+        url = "postgresql+psycopg://" + url[len("postgresql://") :]
+
+    if "://" in url:
+        scheme, rest = url.split("://", 1)
+        path_idx = min([i for i in (rest.find("/"), rest.find("?")) if i != -1], default=len(rest))
+        authority = rest[:path_idx]
+        suffix = rest[path_idx:]
+        if authority.count("@") > 1 and ":" in authority:
+            creds, hostpart = authority.rsplit("@", 1)
+            user, raw_pw = creds.split(":", 1)
+            unquoted_pw = urllib.parse.unquote(raw_pw)
+            encoded_pw = urllib.parse.quote(unquoted_pw, safe="")
+            url = f"{scheme}://{user}:{encoded_pw}@{hostpart}{suffix}"
+    return url
 
 
 def configure_database(settings: Optional[Settings] = None) -> DatabaseRuntimeState:
