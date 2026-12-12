@@ -1,0 +1,85 @@
+:root {
+  /* === Enterprise Light Surfaces === */
+  --lt-bg-void: #f8fafc;
+  --lt-bg-canvas: #f8fafc;
+  --lt-bg-surface: #ffffff;
+  --lt-bg-elevated: #f1f5f9;
+  --lt-bg-glass: #ffffff;
+  --lt-bg-glass-hover: #f8fafc;
+
+  /* === Deep Navy Sidebar === */
+  --lt-navy-950: #0b1220;
+  --lt-navy-900: #0f172a;
+  --lt-navy-800: #1e293b;
+  --lt-navy-700: #334155;
+
+  /* === Semantic Palette === */
+  --lt-text-primary: #0f172a;
+  --lt-text-secondary: #475569;
+  --lt-text-muted: #64748b;
+  --lt-text-inverse: #ffffff;
+
+  /* === Primary Emerald Action === */
+  --lt-emerald-50: #ecfdf5;
+  --lt-emerald-400: #10b981;
+  --lt-emerald-500: #059669;
+  --lt-emerald-600: #047857;
+  --lt-emerald-700: #065f46;
+  --lt-emerald-glow: #ecfdf5;
+
+  /* === Secondary / Informational === */
+  --lt-teal-400: #0d9488;
+  --lt-teal-500: #0f766e;
+  --lt-teal-glow: #f0fdfa;
+  --lt-cyan-400: #0284c7;
+  --lt-cyan-500: #0369a1;
+  --lt-cyan-glow: #f0f9ff;
+
+  /* === Soft Amber Warning === */
+  --lt-amber-400: #d97706;
+  --lt-amber-500: #b45309;
+  --lt-amber-glow: #fffbeb;
+  --lt-gold-300: #fcd34d;
+  --lt-gold-400: #d97706;
+  --lt-gold-500: #b45309;
+  --lt-gold-glow: #fffbeb;
+
+  /* === Soft Red Error === */
+  --lt-rose-400: #dc2626;
+  --lt-rose-500: #b91c1c;
+  --lt-rose-glow: #fef2f2;
+
+  /* === Light Borders & Dividers === */
+  --lt-border-subtle: #e2e8f0;
+  --lt-border-default: #cbd5e1;
+  --lt-border-strong: #94a3b8;
+  --lt-border-emerald: #a7f3d0;
+  --lt-border-cyan: #bae6fd;
+  --lt-border-teal: #99f6e4;
+  --lt-border-amber: #fde68a;
+  --lt-border-gold: #fde68a;
+
+  /* === Typography === */
+  --lt-font-display: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --lt-font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --lt-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* === Crisp Enterprise Radii === */
+  --lt-radius-sm: 6px;
+  --lt-radius-md: 8px;
+  --lt-radius-lg: 10px;
+  --lt-radius-xl: 12px;
+  --lt-radius-pill: 9999px;
+
+  /* === Restrained Shadows === */
+  --lt-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --lt-shadow-md: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --lt-shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.08);
+  --lt-shadow-emerald: none;
+  --lt-shadow-gold: none;
+
+  /* === Motion === */
+  --lt-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --lt-duration-fast: 120ms;
+  --lt-duration-base: 180ms;
+}

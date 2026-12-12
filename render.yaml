@@ -1,0 +1,51 @@
+services:
+  - type: web
+    name: landtrace-ai-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    region: singapore
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: APP_NAME
+        value: LandTrace AI
+      - key: APP_ENV
+        value: production
+      - key: APP_VERSION
+        value: 0.6.0
+      - key: ALLOW_SQLITE_FALLBACK
+        value: "false"
+      - key: ENABLE_DEMO_SEEDING
+        value: "false"
+      - key: STORAGE_BACKEND
+        value: s3
+      - key: S3_REGION
+        value: ap-south-1
+      - key: S3_KEY_PREFIX
+        value: documents
+      - key: OCR_DEFAULT_LANGUAGES
+        value: tam+eng+hin
+      - key: RATE_LIMIT_ENABLED
+        value: "true"
+      - key: AI_EXTERNAL_ENABLED
+        value: "true"
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      # Set these securely in Render Dashboard — NEVER commit real secrets
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_ENDPOINT_URL
+        sync: false
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

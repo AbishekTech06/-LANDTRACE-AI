@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+
+# Environment & Local Data
+.env
+.env.*
+!.env.example
+!frontend/.env.example
+.tmp_install/
+storage/
+backend/storage/
+uploads/
+backups/
+*.sql
+!infra/postgres/init-postgis.sql
+*.dump
+*.bak
+*.vhdx
+*.db
+*.sqlite*
+*.pem
+*.key
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

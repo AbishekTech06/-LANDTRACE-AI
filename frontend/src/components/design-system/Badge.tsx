@@ -1,0 +1,33 @@
+import type { ReactNode } from "react";
+
+export type BadgeVariant =
+  | "neutral"
+  | "emerald"
+  | "gold"
+  | "forest"
+  | "teal"
+  | "cyan"
+  | "amber"
+  | "rose";
+
+export interface BadgeProps {
+  children: ReactNode;
+  variant?: BadgeVariant;
+  pulse?: boolean;
+  className?: string;
+}
+
+export function Badge({
+  children,
+  variant = "neutral",
+  pulse = false,
+  className = "",
+}: BadgeProps) {
+  const variantClass = variant === "neutral" ? "" : `lt-badge--${variant}`;
+  return (
+    <span className={`lt-badge ${variantClass} ${className}`.trim()}>
+      {pulse ? <span className="lt-pulse-dot" aria-hidden="true" /> : null}
+      {children}
+    </span>
+  );
+}
