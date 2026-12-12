@@ -20,8 +20,6 @@ services:
         value: "false"
       - key: STORAGE_BACKEND
         value: s3
-      - key: S3_REGION
-        value: ap-south-1
       - key: S3_KEY_PREFIX
         value: documents
       - key: OCR_DEFAULT_LANGUAGES
@@ -33,6 +31,8 @@ services:
       - key: GEMINI_MODEL
         value: gemini-3.5-flash-lite
       # Set these securely in Render Dashboard — NEVER commit real secrets
+      - key: S3_REGION
+        sync: false
       - key: DATABASE_URL
         sync: false
       - key: JWT_SECRET_KEY
