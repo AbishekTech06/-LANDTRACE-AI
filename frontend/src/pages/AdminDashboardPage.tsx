@@ -19,7 +19,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { Badge, Button, Card, KpiTile } from "../components/design-system";
+import { Badge, Button, Card, ConfirmModal, KpiTile } from "../components/design-system";
 import { SkeletonGrid } from "../components/dashboard/DashboardStates";
 import { useAuth } from "../context/AuthContext";
 import { DashboardShell } from "../layouts/DashboardShell";
@@ -47,6 +47,7 @@ export function AdminDashboardPage() {
 
   const [loading, setLoading] = useState(true);
   const [updatingUserId, setUpdatingUserId] = useState<number | null>(null);
+  const [confirmToggleUser, setConfirmToggleUser] = useState<UserProfile | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -131,36 +132,36 @@ export function AdminDashboardPage() {
             label="Platform Users"
             value={stats?.total_users ?? 0}
             meta="Registered identities"
-            accent="cyan"
-            badge={<Users size={14} color="var(--lt-cyan-400)" />}
+            accent="teal"
+            icon={<Users size={15} />}
           />
           <KpiTile
-            label="Demo & Land Records"
+            label="Registry Land Records"
             value={stats?.total_land_records ?? 0}
-            meta={`${stats?.total_demo_records ?? 0} synthetic demo`}
+            meta={`${stats?.total_demo_records ?? 0} demo flagged`}
             accent="emerald"
-            badge={<Database size={14} color="var(--lt-emerald-400)" />}
+            icon={<Database size={15} />}
           />
           <KpiTile
             label="Uploaded Documents"
             value={stats?.total_uploaded_documents ?? 0}
             meta="SHA-256 verified files"
             accent="gold"
-            badge={<FileText size={14} color="var(--lt-gold-400)" />}
+            icon={<FileText size={15} />}
           />
           <KpiTile
             label="Pending Officer Approvals"
             value={stats?.pending_officer_approvals ?? 0}
             meta="Awaiting role clearance"
             accent="amber"
-            badge={<UserCheck size={14} color="var(--lt-amber-400)" />}
+            icon={<UserCheck size={15} />}
           />
           <KpiTile
             label="Suspicious Indicators"
             value={stats?.suspicious_records ?? 0}
             meta="Flagged / High risk parcels"
             accent="rose"
-            badge={<ShieldAlert size={14} color="var(--lt-rose-400)" />}
+            icon={<ShieldAlert size={15} />}
           />
         </section>
       )}
@@ -174,7 +175,7 @@ export function AdminDashboardPage() {
             description="Only Administrators may promote verified applicants to Revenue Officer or Administrator."
           >
             {pendingAccounts.length === 0 ? (
-              <div className="text-sm text-emerald-400 flex items-center gap-2">
+              <div className="text-sm font-medium text-emerald-700 flex items-center gap-2">
                 <ShieldCheck size={16} />
                 All privileged account requests have been processed.
               </div>
@@ -188,8 +189,8 @@ export function AdminDashboardPage() {
                     <div className="flex justify-between items-start gap-2">
                       <div>
                         <div className="text-sm font-semibold text-slate-900">{u.full_name}</div>
-                        <div className="font-mono text-xs text-slate-400">{u.email}</div>
-                        <div className="text-xs text-slate-400 mt-0.5">
+                        <div className="font-mono text-xs text-slate-600">{u.email}</div>
+                        <div className="text-xs text-slate-500 mt-0.5">
                           {u.district}, {u.state}
                         </div>
                       </div>
@@ -233,21 +234,22 @@ export function AdminDashboardPage() {
             <div style={{ width: "100%", height: "280px" }}>
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={stats?.district_analytics ?? []}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.14)" />
-                  <XAxis dataKey="district" stroke="#94a3b8" fontSize={12} />
-                  <YAxis stroke="#94a3b8" fontSize={12} allowDecimals={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <XAxis dataKey="district" stroke="#64748b" fontSize={12} />
+                  <YAxis stroke="#64748b" fontSize={12} allowDecimals={false} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#0e151f",
-                      border: "1px solid rgba(229,184,75,0.4)",
+                      backgroundColor: "#ffffff",
+                      border: "1px solid #e2e8f0",
                       borderRadius: "10px",
-                      color: "#faf8f2",
+                      color: "#0f172a",
+                      fontSize: "12px",
                     }}
                   />
                   <Legend />
-                  <Bar dataKey="verified_count" name="Verified" fill="#10b981" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="pending_count" name="Pending" fill="#e5b84b" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="flagged_count" name="Flagged" fill="#f43f5e" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="verified_count" name="Verified" fill="#059669" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="pending_count" name="Pending" fill="#d97706" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="flagged_count" name="Flagged" fill="#e11d48" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -288,7 +290,7 @@ export function AdminDashboardPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-200 font-mono text-slate-400 uppercase">
+                    <tr className="border-b border-slate-200 font-mono text-slate-600 uppercase">
                       <th className="py-2.5 pr-3">User</th>
                       <th className="py-2.5 pr-3">Role</th>
                       <th className="py-2.5 pr-3">Status</th>
@@ -300,7 +302,7 @@ export function AdminDashboardPage() {
                       <tr key={u.id}>
                         <td className="py-3 pr-3">
                           <div className="font-semibold text-slate-900">{u.full_name}</div>
-                          <div className="font-mono text-slate-400">{u.email}</div>
+                          <div className="font-mono text-slate-500">{u.email}</div>
                         </td>
                         <td className="py-3 pr-3">
                           <Badge variant={u.role === "administrator" ? "gold" : u.role === "revenue_officer" ? "cyan" : "emerald"}>
@@ -327,12 +329,16 @@ export function AdminDashboardPage() {
                               </Button>
                             ) : null}
                             <Button
-                              variant="secondary"
+                              variant={u.is_active ? "danger" : "secondary"}
                               size="sm"
                               disabled={updatingUserId === u.id}
-                              onClick={() =>
-                                void handleAuthorize(u, u.role, u.verification_status, !u.is_active)
-                              }
+                              onClick={() => {
+                                if (u.is_active) {
+                                  setConfirmToggleUser(u);
+                                } else {
+                                  void handleAuthorize(u, u.role, u.verification_status, true);
+                                }
+                              }}
                             >
                               {u.is_active ? "Suspend" : "Activate"}
                             </Button>
@@ -386,6 +392,25 @@ export function AdminDashboardPage() {
           </Card>
         </div>
       </div>
+      <ConfirmModal
+        open={Boolean(confirmToggleUser)}
+        title="Suspend Platform Account"
+        description={
+          confirmToggleUser
+            ? `Suspend ${confirmToggleUser.email}? This immediately blocks new logins for this identity without deleting any parcels or audit history.`
+            : ""
+        }
+        confirmLabel="Suspend User"
+        variant="danger"
+        busy={confirmToggleUser ? updatingUserId === confirmToggleUser.id : false}
+        onCancel={() => setConfirmToggleUser(null)}
+        onConfirm={() => {
+          if (!confirmToggleUser) return;
+          const target = confirmToggleUser;
+          setConfirmToggleUser(null);
+          void handleAuthorize(target, target.role, target.verification_status, false);
+        }}
+      />
     </DashboardShell>
   );
 }

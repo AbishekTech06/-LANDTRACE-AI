@@ -1,6 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { Loader2 } from "lucide-react";
 
-export type ButtonVariant = "primary" | "gold" | "secondary" | "ghost";
+export type ButtonVariant = "primary" | "gold" | "secondary" | "ghost" | "danger";
 export type ButtonSize = "md" | "sm";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -26,6 +27,7 @@ export function Button({
       className={`lt-btn lt-btn--${variant} ${sizeClass} ${className}`.trim()}
       {...props}
     >
+      {isLoading ? <Loader2 size={14} className="animate-spin shrink-0" aria-hidden="true" /> : null}
       {children}
     </button>
   );

@@ -8,7 +8,8 @@ export type BadgeVariant =
   | "teal"
   | "cyan"
   | "amber"
-  | "rose";
+  | "rose"
+  | "navy";
 
 export interface BadgeProps {
   children: ReactNode;

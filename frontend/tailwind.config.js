@@ -7,34 +7,36 @@ export default {
   theme: {
     extend: {
       colors: {
-        obsidian: {
-          void: "#05080c",
-          canvas: "#080d14",
-          surface: "#0e151f",
-          elevated: "#141e2c",
+        midnight: {
+          950: "#060b14",
+          900: "#0b1220",
+          850: "#0f172a",
+          800: "#172338",
+          700: "#24324b",
         },
-        forest: {
-          950: "#04150f",
-          900: "#082319",
-          800: "#0e3828",
-          700: "#14533a",
+        sage: {
+          50: "#f4f8f5",
+          100: "#e6efe9",
+          200: "#cce0d3",
+          600: "#4b6b58",
         },
-        gold: {
-          300: "#fcd34d",
-          400: "#e5b84b",
-          500: "#c9972c",
-        },
-        ivory: {
-          50: "#faf8f2",
-          100: "#f2ede0",
-          200: "#dfd7c4",
-          muted: "#b8b09c",
+        surveygold: {
+          50: "#fefce8",
+          100: "#fef3c7",
+          200: "#fde68a",
+          400: "#d97706",
+          600: "#b45309",
+          700: "#92400e",
         },
       },
       fontFamily: {
-        display: ['"Plus Jakarta Sans"', "Inter", "system-ui", "sans-serif"],
-        sans: ["Inter", "system-ui", "sans-serif"],
+        display: ['"Plus Jakarta Sans"', "Inter", '"Noto Sans Tamil"', "system-ui", "sans-serif"],
+        sans: ["Inter", '"Noto Sans Tamil"', "system-ui", "sans-serif"],
         mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
+      },
+      boxShadow: {
+        card: "0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.05)",
+        elevated: "0 10px 30px -10px rgba(11, 18, 32, 0.14), 0 4px 10px -4px rgba(11, 18, 32, 0.06)",
       },
     },
   },

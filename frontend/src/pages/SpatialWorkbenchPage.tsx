@@ -176,7 +176,7 @@ export function SpatialWorkbenchPage() {
     const wktCoords = wktInput.trim() ? parseWktPolygonLatLngs(wktInput) : [];
     const bounds: L.LatLngExpression[] = [];
 
-    if (activeTab === "validate" && wktCoords.length >= 3) {
+    if ((activeTab === "validate" || activeTab === "geojson") && wktCoords.length >= 3) {
       L.polygon(wktCoords, {
         color: wktResult?.projected_metrics.is_valid === false ? "#dc2626" : "#059669",
         fillColor: wktResult?.projected_metrics.is_valid === false ? "#dc2626" : "#10b981",
@@ -184,9 +184,68 @@ export function SpatialWorkbenchPage() {
         weight: 2.5,
       }).addTo(group);
       wktCoords.forEach((pt) => bounds.push(pt));
-    }
-
-    if (activeTab !== "validate" && selectedParcel?.polygon_latlngs.length) {
+    } else if (activeTab === "distance") {
+      const aLat = Number(distLat1);
+      const aLng = Number(distLng1);
+      const bLat = Number(distLat2);
+      const bLng = Number(distLng2);
+      if ([aLat, aLng, bLat, bLng].every((v) => Number.isFinite(v))) {
+        const ptA: L.LatLngExpression = [aLat, aLng];
+        const ptB: L.LatLngExpression = [bLat, bLng];
+        L.circleMarker(ptA, { radius: 6, color: "#059669", fillColor: "#10b981", fillOpacity: 0.9 })
+          .bindTooltip("Point A")
+          .addTo(group);
+        L.circleMarker(ptB, { radius: 6, color: "#0284c7", fillColor: "#38bdf8", fillOpacity: 0.9 })
+          .bindTooltip("Point B")
+          .addTo(group);
+        L.polyline([ptA, ptB], { color: "#0f172a", weight: 2, dashArray: "6 5" }).addTo(group);
+        bounds.push(ptA, ptB);
+      }
+    } else if (activeTab === "pip") {
+      const pLat = Number(pipLat);
+      const pLng = Number(pipLng);
+      if (Number.isFinite(pLat) && Number.isFinite(pLng)) {
+        const pt: L.LatLngExpression = [pLat, pLng];
+        L.circleMarker(pt, {
+          radius: 7,
+          color: pipResult?.inside_target_polygon ? "#059669" : "#d97706",
+          fillColor: pipResult?.inside_target_polygon ? "#10b981" : "#f59e0b",
+          fillOpacity: 0.9,
+        })
+          .bindTooltip("Test GPS Point")
+          .addTo(group);
+        bounds.push(pt);
+      }
+      parcels.forEach((p) => {
+        if (p.polygon_latlngs.length >= 3) {
+          const isMatched = pipResult?.matched_parcels.some((m) => m.parcel_id === p.id);
+          L.polygon(p.polygon_latlngs, {
+            color: isMatched ? "#059669" : "#64748b",
+            fillColor: isMatched ? "#10b981" : "#94a3b8",
+            fillOpacity: isMatched ? 0.3 : 0.12,
+            weight: isMatched ? 2.5 : 1.5,
+          }).addTo(group);
+          p.polygon_latlngs.forEach((pt) => bounds.push(pt));
+        }
+      });
+    } else if (activeTab === "query" && (interParcelA || interParcelB)) {
+      const pA = parcels.find((p) => String(p.id) === interParcelA);
+      const pB = parcels.find((p) => String(p.id) === interParcelB);
+      [
+        { parcel: pA, color: "#059669", fill: "#10b981" },
+        { parcel: pB, color: "#0284c7", fill: "#38bdf8" },
+      ].forEach(({ parcel, color, fill }) => {
+        if (parcel?.polygon_latlngs.length) {
+          L.polygon(parcel.polygon_latlngs, {
+            color,
+            fillColor: fill,
+            fillOpacity: 0.24,
+            weight: 2.5,
+          }).addTo(group);
+          parcel.polygon_latlngs.forEach((pt) => bounds.push(pt));
+        }
+      });
+    } else if (selectedParcel?.polygon_latlngs.length) {
       L.polygon(selectedParcel.polygon_latlngs, {
         color: "#059669",
         fillColor: "#10b981",
@@ -199,7 +258,22 @@ export function SpatialWorkbenchPage() {
     if (bounds.length > 0) {
       map.fitBounds(L.latLngBounds(bounds), { padding: [32, 32], maxZoom: 16 });
     }
-  }, [activeTab, selectedParcel, wktInput, wktResult]);
+  }, [
+    activeTab,
+    distLat1,
+    distLat2,
+    distLng1,
+    distLng2,
+    interParcelA,
+    interParcelB,
+    parcels,
+    pipLat,
+    pipLng,
+    pipResult,
+    selectedParcel,
+    wktInput,
+    wktResult,
+  ]);
 
   const handleValidateWkt = async (e: FormEvent) => {
     e.preventDefault();
@@ -935,7 +1009,7 @@ export function SpatialWorkbenchPage() {
             description="Displays your boundary coordinates or selected parcel"
             actions={<Badge variant="emerald">SRID 4326</Badge>}
           >
-            <div className="rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
+            <div className="relative isolate z-0 rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
               <div ref={mapRef} className="w-full h-[360px]" />
               {wktSvgPreview ? (
                 <div className="border-t border-slate-200 bg-white px-4 py-3 flex items-center justify-between gap-4">

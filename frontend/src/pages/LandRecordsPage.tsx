@@ -2,7 +2,10 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
   AlertTriangle,
+  ArrowUpDown,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   CopyCheck,
   FileText,
   FolderPlus,
@@ -51,6 +54,10 @@ export function LandRecordsPage() {
   const [districtFilter, setDistrictFilter] = useState("");
   const [villageFilter, setVillageFilter] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
+  const [sortKey, setSortKey] = useState<"survey_number" | "district" | "extent_acres" | "verification_status">("survey_number");
+  const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 8;
 
   const [showAddForm, setShowAddForm] = useState(false);
   const [surveyNumber, setSurveyNumber] = useState("");
@@ -224,6 +231,28 @@ export function LandRecordsPage() {
   };
 
   const pendingDups = duplicates.filter((d) => d.review_status === "pending_review");
+
+  const sortedRecords = [...records].sort((a, b) => {
+    const mult = sortDir === "asc" ? 1 : -1;
+    if (sortKey === "extent_acres") {
+      return (a.extent_acres - b.extent_acres) * mult;
+    }
+    return String(a[sortKey] || "").localeCompare(String(b[sortKey] || "")) * mult;
+  });
+
+  const totalPages = Math.max(1, Math.ceil(sortedRecords.length / pageSize));
+  const safePage = Math.min(currentPage, totalPages);
+  const pageRecords = sortedRecords.slice((safePage - 1) * pageSize, safePage * pageSize);
+
+  const toggleSort = (field: typeof sortKey) => {
+    if (sortKey === field) {
+      setSortDir((prev) => (prev === "asc" ? "desc" : "asc"));
+    } else {
+      setSortKey(field);
+      setSortDir("asc");
+    }
+    setCurrentPage(1);
+  };
 
   return (
     <DashboardShell
@@ -476,39 +505,115 @@ export function LandRecordsPage() {
           />
         ) : (
           <div className="grid lg:grid-cols-12 gap-5 items-start">
-            <div className="lg:col-span-6 space-y-2.5">
-              {records.map((rec) => {
-                const active = selectedRecord?.id === rec.id;
-                return (
-                  <button
-                    key={rec.id}
-                    type="button"
-                    onClick={() => setSelectedRecord(rec)}
-                    className={`w-full text-left rounded-lg border p-3.5 transition-colors ${
-                      active
-                        ? "border-emerald-600 bg-emerald-50/40"
-                        : "border-slate-200 bg-white hover:border-slate-300"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-bold text-emerald-700">
-                        {rec.survey_number}
-                      </span>
-                      <Badge variant={statusBadgeVariant(rec.verification_status)}>
-                        {rec.verification_status.replace("_", " ").toUpperCase()}
-                      </Badge>
-                    </div>
-                    <div className="text-sm font-semibold text-slate-900 mt-1">{rec.title}</div>
-                    <div className="text-xs text-slate-600 mt-0.5 flex items-center gap-1">
-                      <MapPin size={12} className="text-slate-400" />
-                      {rec.village}, {rec.taluk}, {rec.district}, {rec.state} · {rec.extent_acres} ac
-                    </div>
-                  </button>
-                );
-              })}
+            <div className="lg:col-span-7 space-y-3">
+              <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+                <table className="w-full text-left text-xs border-collapse">
+                  <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold uppercase tracking-wide text-[11px]">
+                    <tr>
+                      <th className="py-2.5 px-3">
+                        <button
+                          type="button"
+                          onClick={() => toggleSort("survey_number")}
+                          className="inline-flex items-center gap-1 hover:text-slate-900 bg-transparent border-0 p-0 cursor-pointer font-semibold text-slate-700"
+                        >
+                          Survey # <ArrowUpDown size={11} />
+                        </button>
+                      </th>
+                      <th className="py-2.5 px-3">Title &amp; Village</th>
+                      <th className="py-2.5 px-3">
+                        <button
+                          type="button"
+                          onClick={() => toggleSort("district")}
+                          className="inline-flex items-center gap-1 hover:text-slate-900 bg-transparent border-0 p-0 cursor-pointer font-semibold text-slate-700"
+                        >
+                          District <ArrowUpDown size={11} />
+                        </button>
+                      </th>
+                      <th className="py-2.5 px-3 text-right">
+                        <button
+                          type="button"
+                          onClick={() => toggleSort("extent_acres")}
+                          className="inline-flex items-center gap-1 hover:text-slate-900 bg-transparent border-0 p-0 cursor-pointer font-semibold text-slate-700"
+                        >
+                          Extent <ArrowUpDown size={11} />
+                        </button>
+                      </th>
+                      <th className="py-2.5 px-3">
+                        <button
+                          type="button"
+                          onClick={() => toggleSort("verification_status")}
+                          className="inline-flex items-center gap-1 hover:text-slate-900 bg-transparent border-0 p-0 cursor-pointer font-semibold text-slate-700"
+                        >
+                          Status <ArrowUpDown size={11} />
+                        </button>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {pageRecords.map((rec) => {
+                      const active = selectedRecord?.id === rec.id;
+                      return (
+                        <tr
+                          key={rec.id}
+                          onClick={() => setSelectedRecord(rec)}
+                          className={`cursor-pointer transition-colors ${
+                            active ? "bg-emerald-50/70" : "hover:bg-slate-50"
+                          }`}
+                        >
+                          <td className="py-3 px-3 font-mono font-bold text-emerald-700 whitespace-nowrap">
+                            {rec.survey_number}
+                          </td>
+                          <td className="py-3 px-3 min-w-[160px]">
+                            <div className="font-semibold text-slate-900">{rec.title}</div>
+                            <div className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
+                              <MapPin size={11} className="text-slate-400 shrink-0" />
+                              {rec.village}, {rec.taluk}
+                            </div>
+                          </td>
+                          <td className="py-3 px-3 text-slate-700 whitespace-nowrap">{rec.district}</td>
+                          <td className="py-3 px-3 text-right font-mono text-slate-800 whitespace-nowrap">
+                            {rec.extent_acres} ac
+                          </td>
+                          <td className="py-3 px-3 whitespace-nowrap">
+                            <Badge variant={statusBadgeVariant(rec.verification_status)}>
+                              {rec.verification_status.replace("_", " ").toUpperCase()}
+                            </Badge>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+
+              {totalPages > 1 ? (
+                <div className="flex items-center justify-between text-xs text-slate-600 px-1">
+                  <span className="font-mono">
+                    Page {safePage} of {totalPages} · {sortedRecords.length} loaded
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      disabled={safePage <= 1}
+                      onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                    >
+                      <ChevronLeft size={13} /> Prev
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      disabled={safePage >= totalPages}
+                      onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                    >
+                      Next <ChevronRight size={13} />
+                    </Button>
+                  </div>
+                </div>
+              ) : null}
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-5">
               {selectedRecord ? (
                 <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 space-y-4 text-xs">
                   <div className="flex items-start justify-between gap-2">

@@ -1,10 +1,12 @@
-import { useState, type FormEvent } from "react";
-import { CheckCircle2, RefreshCw, ShieldCheck, User as UserIcon } from "lucide-react";
+import { useEffect, useState, type FormEvent } from "react";
+import { CheckCircle2, Globe2, RefreshCw, ShieldCheck, Sparkles, User as UserIcon } from "lucide-react";
 import { Badge, Button, Card } from "../components/design-system";
 import { ModuleGuideBanner } from "../components/dashboard/ModuleGuideBanner";
 import { useAuth } from "../context/AuthContext";
 import { INDIAN_STATES, STATE_DISTRICTS } from "../data/indianRegions";
 import { DashboardShell } from "../layouts/DashboardShell";
+
+const LANG_PREF_KEY = "landtrace_pref_lang_v1";
 
 export function ProfileSettingsPage() {
   const { user, saveProfile, refreshUserSession } = useAuth();
@@ -16,9 +18,28 @@ export function ProfileSettingsPage() {
     user?.district || (STATE_DISTRICTS[user?.state || INDIAN_STATES[0]]?.[0] ?? "")
   );
 
+  const [preferredLang, setPreferredLang] = useState<"auto" | "en" | "ta">(() => {
+    try {
+      const saved = window.localStorage.getItem(LANG_PREF_KEY);
+      if (saved === "en" || saved === "ta" || saved === "auto") return saved;
+    } catch {
+      // Ignore storage fallback
+    }
+    return "auto";
+  });
+
   const [saving, setSaving] = useState(false);
+  const [rotating, setRotating] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!user) return;
+    setFullName(user.full_name || "");
+    setMobile(user.mobile_number || "");
+    setStateVal(user.state || INDIAN_STATES[0]);
+    setDistrictVal(user.district || (STATE_DISTRICTS[user.state || INDIAN_STATES[0]]?.[0] ?? ""));
+  }, [user]);
 
   const handleSave = async (e: FormEvent) => {
     e.preventDefault();
@@ -40,14 +61,41 @@ export function ProfileSettingsPage() {
     }
   };
 
+  const handleLanguageChange = (next: "auto" | "en" | "ta") => {
+    setPreferredLang(next);
+    try {
+      window.localStorage.setItem(LANG_PREF_KEY, next);
+    } catch {
+      // Ignore storage error
+    }
+    setToast(`Preferred assistant language saved (${next === "ta" ? "தமிழ்" : next === "en" ? "English" : "Auto-Detect"}).`);
+    setTimeout(() => setToast(null), 3000);
+  };
+
+  const handleRotateSession = async () => {
+    setRotating(true);
+    setError(null);
+    try {
+      const ok = await refreshUserSession();
+      if (ok) {
+        setToast("Session token rotated securely.");
+        setTimeout(() => setToast(null), 3500);
+      } else {
+        setError("Session refresh failed.");
+      }
+    } finally {
+      setRotating(false);
+    }
+  };
+
   return (
     <DashboardShell
       title="User Profile & Settings"
-      subtitle="Manage your personal contact details, regional jurisdiction, and session security"
+      subtitle="Manage your personal contact details, regional jurisdiction, language preferences, and session security"
       breadcrumb="Profile & Settings"
     >
       <ModuleGuideBanner
-        whatItDoes="Updates your LandTrace AI profile, jurisdiction defaults, and lets you inspect your verified role and session security."
+        whatItDoes="Updates your LandTrace AI profile, jurisdiction defaults, language preference, and lets you inspect your verified role and session security."
         whyNeeded="Works identically for Citizens, Revenue Officers, and Administrators in one dedicated account settings screen."
         howToUse="Edit your details below and click Save Changes."
         requiredInputs="Full Name, mobile number, State, and District."
@@ -67,13 +115,14 @@ export function ProfileSettingsPage() {
       ) : null}
 
       <div className="grid lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-7">
-          <Card eyebrow="ACCOUNT DETAILS" title="Profile Information">
+        <div className="lg:col-span-7 space-y-5">
+          <Card eyebrow="ACCOUNT DETAILS" title="Profile Information" icon={<UserIcon size={16} />}>
             <form onSubmit={handleSave} className="space-y-4 text-xs">
-              <div className="grid sm:grid-cols-2 gap-3">
+              <div className="grid sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="lt-label">Full Name</label>
+                  <label className="lt-label" htmlFor="prof-fullname">Full Name</label>
                   <input
+                    id="prof-fullname"
                     required
                     className="lt-input"
                     value={fullName}
@@ -81,29 +130,37 @@ export function ProfileSettingsPage() {
                   />
                 </div>
                 <div>
-                  <label className="lt-label">Email Address (Read-only)</label>
-                  <input disabled className="lt-input bg-slate-100 text-slate-500" value={user?.email || ""} />
+                  <label className="lt-label" htmlFor="prof-email">Email Address (Read-only)</label>
+                  <input
+                    id="prof-email"
+                    disabled
+                    className="lt-input bg-slate-100 text-slate-600"
+                    value={user?.email || ""}
+                  />
                 </div>
                 <div>
-                  <label className="lt-label">Mobile Number</label>
+                  <label className="lt-label" htmlFor="prof-mobile">Mobile Number</label>
                   <input
+                    id="prof-mobile"
                     required
-                    className="lt-input"
+                    className="lt-input lt-mono"
                     value={mobile}
                     onChange={(e) => setMobile(e.target.value)}
                   />
                 </div>
                 <div>
-                  <label className="lt-label">Account Role</label>
+                  <label className="lt-label" htmlFor="prof-role">Account Role</label>
                   <input
+                    id="prof-role"
                     disabled
-                    className="lt-input bg-slate-100 text-slate-500 uppercase"
+                    className="lt-input bg-slate-100 text-slate-600 uppercase"
                     value={(user?.role || "citizen").replace("_", " ")}
                   />
                 </div>
                 <div>
-                  <label className="lt-label">State</label>
+                  <label className="lt-label" htmlFor="prof-state">State</label>
                   <select
+                    id="prof-state"
                     aria-label="Profile State"
                     className="lt-select"
                     value={stateVal}
@@ -118,8 +175,9 @@ export function ProfileSettingsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="lt-label">District</label>
+                  <label className="lt-label" htmlFor="prof-district">District</label>
                   <select
+                    id="prof-district"
                     aria-label="Profile District"
                     className="lt-select"
                     value={districtVal}
@@ -138,30 +196,85 @@ export function ProfileSettingsPage() {
               </Button>
             </form>
           </Card>
+
+          <Card
+            eyebrow="WORKSPACE PREFERENCES"
+            title="Language & Onboarding Controls"
+            description="Configure default AI Assistant language and reopen first-time orientation anytime."
+            icon={<Globe2 size={16} />}
+          >
+            <div className="space-y-4 text-xs">
+              <div>
+                <div className="lt-label mb-2">Default AI Land Assistant Language</div>
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    { id: "auto" as const, label: "Auto-Detect (EN / தமிழ்)" },
+                    { id: "en" as const, label: "English" },
+                    { id: "ta" as const, label: "தமிழ் (Tamil)" },
+                  ].map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => handleLanguageChange(opt.id)}
+                      className={`px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition-colors ${
+                        preferredLang === opt.id
+                          ? "bg-emerald-600 text-white border-emerald-600"
+                          : "bg-white text-slate-700 border-slate-200 hover:border-slate-300"
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <div className="text-slate-600">
+                  Want to revisit the welcome walkthrough popup on your next dashboard load?
+                </div>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => {
+                    if (user?.id) {
+                      window.localStorage.removeItem(`landtrace_onboarding_seen_v1_${user.id}`);
+                    }
+                    setToast("Onboarding tour reset for next dashboard visit.");
+                    setTimeout(() => setToast(null), 3000);
+                  }}
+                >
+                  <Sparkles size={13} /> Reset Onboarding Guide
+                </Button>
+              </div>
+            </div>
+          </Card>
         </div>
 
         <div className="lg:col-span-5 space-y-4">
-          <Card eyebrow="SECURITY & PRIVACY" title="Access & Session Status">
+          <Card eyebrow="SECURITY & PRIVACY" title="Access & Session Status" icon={<ShieldCheck size={16} />}>
             <div className="space-y-3 text-xs text-slate-700">
-              <div className="flex items-center justify-between py-1.5 border-b border-slate-100">
+              <div className="flex items-center justify-between py-2 border-b border-slate-100">
                 <span>Role Status</span>
                 <Badge variant="emerald">{(user?.verification_status || "verified").replace("_", " ").toUpperCase()}</Badge>
               </div>
-              <div className="flex items-center justify-between py-1.5 border-b border-slate-100">
+              <div className="flex items-center justify-between py-2 border-b border-slate-100">
                 <span>AI Privacy Protection</span>
-                <span className="inline-flex items-center gap-1 font-medium text-emerald-700">
+                <span className="inline-flex items-center gap-1 font-semibold text-emerald-700">
                   <ShieldCheck size={14} /> Local DB Isolation
                 </span>
               </div>
-              <div className="flex items-center justify-between py-1.5 border-b border-slate-100">
+              <div className="flex items-center justify-between py-2 border-b border-slate-100">
                 <span>Member Since</span>
-                <span>{user?.created_at ? new Date(user.created_at).toLocaleDateString() : "Active"}</span>
+                <span className="font-mono text-slate-800">
+                  {user?.created_at ? new Date(user.created_at).toLocaleDateString() : "Active"}
+                </span>
               </div>
               <p className="text-slate-600 leading-relaxed pt-1">
                 Sessions use short-lived 15-minute access tokens paired with rotating SHA-256 refresh tokens.
                 Private documents and records never leave your authenticated backend session automatically.
               </p>
-              <Button variant="secondary" size="sm" onClick={() => void refreshUserSession()}>
+              <Button variant="secondary" size="sm" isLoading={rotating} onClick={() => void handleRotateSession()}>
                 <RefreshCw size={13} />
                 Rotate Session Token Now
               </Button>

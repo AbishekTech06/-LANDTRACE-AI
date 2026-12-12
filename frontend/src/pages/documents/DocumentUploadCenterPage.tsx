@@ -11,7 +11,7 @@ import {
   Trash2,
   UploadCloud,
 } from "lucide-react";
-import { Badge, Button, Card } from "../../components/design-system";
+import { Badge, Button, Card, ConfirmModal } from "../../components/design-system";
 import { EmptyState, statusBadgeVariant } from "../../components/dashboard/DashboardStates";
 import { ModuleGuideBanner } from "../../components/dashboard/ModuleGuideBanner";
 import { BinaryPreviewPane } from "../../components/documents/BinaryPreviewPane";
@@ -44,6 +44,8 @@ export function DocumentUploadCenterPage() {
   const [uploadProgress, setUploadProgress] = useState<number>(0);
   const [uploading, setUploading] = useState<boolean>(false);
   const [capabilities, setCapabilities] = useState<DocumentCapabilities | null>(null);
+  const [confirmDeleteDoc, setConfirmDeleteDoc] = useState<{ id: number; filename: string } | null>(null);
+  const [deletingDoc, setDeletingDoc] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
@@ -143,17 +145,18 @@ export function DocumentUploadCenterPage() {
     }
   };
 
-  const handleDeleteDoc = async (docId: number, filename: string) => {
-    if (!accessToken) return;
-    if (!window.confirm(`Delete "${filename}" and its stored binary file? Audit logs are preserved.`)) {
-      return;
-    }
+  const executeDeleteDoc = async () => {
+    if (!accessToken || !confirmDeleteDoc) return;
+    setDeletingDoc(true);
     try {
-      await deleteDocumentById(accessToken, docId);
-      setSuccessMsg(`Deleted "${filename}".`);
+      await deleteDocumentById(accessToken, confirmDeleteDoc.id);
+      setSuccessMsg(`Deleted "${confirmDeleteDoc.filename}".`);
+      setConfirmDeleteDoc(null);
       await reload();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to delete document.");
+    } finally {
+      setDeletingDoc(false);
     }
   };
 
@@ -229,7 +232,7 @@ export function DocumentUploadCenterPage() {
                 <div className="text-sm font-semibold text-slate-900">
                   Drag and drop land documents here
                 </div>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 mt-1">
                   Server validates binary signatures, generates UUID storage keys, and computes SHA-256 hashes.
                 </p>
                 <label className="mt-4 inline-flex lt-btn lt-btn--secondary lt-btn--sm cursor-pointer">
@@ -271,7 +274,7 @@ export function DocumentUploadCenterPage() {
                     type="checkbox"
                     checked={autoProcess}
                     onChange={(e) => setAutoProcess(e.target.checked)}
-                    style={{ accentColor: "var(--lt-emerald-500)" }}
+                    className="accent-emerald-600"
                   />
                   Automatically run OpenCV preprocessing & OCR after upload
                 </label>
@@ -292,7 +295,7 @@ export function DocumentUploadCenterPage() {
                         <span>{Math.max(1, Math.round(f.size / 1024))} KB</span>
                         <button
                           type="button"
-                          className="text-rose-400 bg-transparent border-0 cursor-pointer text-xs"
+                          className="text-rose-600 hover:underline bg-transparent border-0 cursor-pointer text-xs font-medium"
                           onClick={() =>
                             setQueuedFiles((prev) => prev.filter((_, i) => i !== idx))
                           }
@@ -307,13 +310,13 @@ export function DocumentUploadCenterPage() {
 
               {uploading || uploadProgress > 0 ? (
                 <div className="space-y-1">
-                  <div className="flex justify-between text-xs font-mono text-emerald-400">
+                  <div className="flex justify-between text-xs font-mono text-emerald-700 font-semibold">
                     <span>{uploading ? "UPLOADING & HASHING..." : "UPLOAD COMPLETE"}</span>
                     <span>{uploadProgress}%</span>
                   </div>
-                  <div className="h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div className="h-2 rounded-full bg-slate-200 overflow-hidden">
                     <div
-                      className="h-full bg-gradient-to-r from-emerald-600 to-emerald-500 transition-all"
+                      className="h-full bg-gradient-to-r from-emerald-600 to-teal-500 transition-all"
                       style={{ width: `${uploadProgress}%` }}
                     />
                   </div>
@@ -353,7 +356,7 @@ export function DocumentUploadCenterPage() {
                       <div className="text-sm font-semibold text-slate-900 truncate">
                         {doc.original_filename || doc.file_name}
                       </div>
-                      <div className="text-xs font-mono text-slate-400 mt-0.5">
+                      <div className="text-xs font-mono text-slate-500 mt-0.5">
                         SHA-256: {doc.document_hash.slice(0, 16)}… ·{" "}
                         {Math.round(doc.file_size_bytes / 1024)} KB
                       </div>
@@ -383,8 +386,12 @@ export function DocumentUploadCenterPage() {
                       <Button
                         variant="ghost"
                         size="sm"
+                        aria-label={`Delete ${doc.original_filename || doc.file_name}`}
                         onClick={() =>
-                          void handleDeleteDoc(doc.id, doc.original_filename || doc.file_name)
+                          setConfirmDeleteDoc({
+                            id: doc.id,
+                            filename: doc.original_filename || doc.file_name,
+                          })
                         }
                         title="Delete document"
                       >
@@ -439,13 +446,28 @@ export function DocumentUploadCenterPage() {
                 fileName={selectedDoc.original_filename || selectedDoc.file_name}
               />
             ) : (
-              <div className="text-xs text-slate-400">
+              <div className="text-xs text-slate-500">
                 Select an uploaded document to inspect its streamed binary preview.
               </div>
             )}
           </Card>
         </div>
       </div>
+
+      <ConfirmModal
+        open={Boolean(confirmDeleteDoc)}
+        title="Delete Stored Document"
+        description={
+          confirmDeleteDoc
+            ? `Permanently delete "${confirmDeleteDoc.filename}" and its binary file? Audit logs remain preserved.`
+            : ""
+        }
+        confirmLabel="Delete Document"
+        variant="danger"
+        busy={deletingDoc}
+        onCancel={() => setConfirmDeleteDoc(null)}
+        onConfirm={() => void executeDeleteDoc()}
+      />
     </DashboardShell>
   );
 }

@@ -7,9 +7,9 @@ export interface AppShellProps {
 
 export function AppShell({ topBar, children }: AppShellProps) {
   return (
-    <div className="lt-shell">
+    <div className="lt-shell lt-survey-grid">
       {topBar}
-      <main className="lt-container">{children}</main>
+      <main className="lt-container lt-page-enter">{children}</main>
     </div>
   );
 }

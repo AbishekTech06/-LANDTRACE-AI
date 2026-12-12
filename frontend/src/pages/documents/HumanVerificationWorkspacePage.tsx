@@ -135,7 +135,7 @@ export function HumanVerificationWorkspacePage() {
 
             <Card eyebrow="IMMUTABLE REVIEW HISTORY" title="Audit Log">
               {history.length === 0 ? (
-                <div className="text-xs text-slate-400">No human review actions recorded yet.</div>
+                <div className="text-xs text-slate-500">No human review actions recorded yet.</div>
               ) : (
                 <div className="space-y-2">
                   {history.map((h) => (
@@ -184,7 +184,7 @@ export function HumanVerificationWorkspacePage() {
                     <div key={f.id}>
                       <label className="lt-label" htmlFor={`rev-${f.field_key}`}>
                         {f.field_label}{" "}
-                        <span className="font-mono text-[10px] text-slate-400">
+                        <span className="font-mono text-[10px] text-slate-500">
                           ({Math.round(f.confidence * 100)}%)
                         </span>
                       </label>

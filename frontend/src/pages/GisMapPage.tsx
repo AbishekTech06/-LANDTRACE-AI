@@ -581,7 +581,7 @@ export function GisMapPage() {
       {/* Main Map Area + Selected Parcel Side Panel */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
         <div className="xl:col-span-8 space-y-2.5">
-          <div className="relative rounded-lg border border-slate-200 overflow-hidden bg-slate-100 shadow-sm">
+          <div className="relative isolate z-0 rounded-lg border border-slate-200 overflow-hidden bg-slate-100 shadow-sm">
             <div
               ref={mapContainerRef}
               aria-label="Interactive India GIS land map"

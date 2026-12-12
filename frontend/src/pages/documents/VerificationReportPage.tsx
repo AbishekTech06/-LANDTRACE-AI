@@ -80,7 +80,7 @@ export function VerificationReportPage() {
               <div className="space-y-2 text-xs">
                 <div>
                   Status:{" "}
-                  <strong className="font-mono text-emerald-400">
+                  <strong className="font-mono text-emerald-700">
                     {String(report.ocr_summary.processing_status).toUpperCase()}
                   </strong>
                 </div>
@@ -119,7 +119,7 @@ export function VerificationReportPage() {
                     .replace(/_/g, " ")
                     .toUpperCase()}
                 </Badge>
-                <div className="text-slate-400">
+                <div className="text-slate-600">
                   Review Actions Recorded:{" "}
                   <span className="font-mono text-slate-900">
                     {report.official_verification_status.review_history.length}
@@ -132,12 +132,12 @@ export function VerificationReportPage() {
           <Card
             eyebrow="STRUCTURED FIELDS"
             title="Extracted & Corrected Land Attributes"
-            actions={<FileSpreadsheet size={16} color="var(--lt-gold-400)" />}
+            actions={<FileSpreadsheet size={16} className="text-emerald-700" />}
           >
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 font-mono text-slate-400 uppercase">
+                  <tr className="border-b border-slate-200 font-mono text-slate-600 uppercase">
                     <th className="py-2 pr-3">Field</th>
                     <th className="py-2 pr-3">Effective Value</th>
                     <th className="py-2 pr-3">Original OCR</th>
@@ -151,10 +151,10 @@ export function VerificationReportPage() {
                       <td className="py-2.5 pr-3 font-semibold text-slate-800">
                         {String(f.field_label)}
                       </td>
-                      <td className="py-2.5 pr-3 font-mono text-emerald-300">
+                      <td className="py-2.5 pr-3 font-mono font-semibold text-emerald-700">
                         {f.effective_value ? String(f.effective_value) : "null"}
                       </td>
-                      <td className="py-2.5 pr-3 font-mono text-slate-400">
+                      <td className="py-2.5 pr-3 font-mono text-slate-500">
                         {f.original_ocr_value ? String(f.original_ocr_value) : "null"}
                       </td>
                       <td className="py-2.5 pr-3 font-mono">

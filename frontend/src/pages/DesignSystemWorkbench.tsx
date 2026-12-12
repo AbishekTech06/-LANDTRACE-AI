@@ -124,28 +124,20 @@ export function DesignSystemWorkbench() {
         />
       }
     >
-      <div style={{ display: "grid", gap: "22px" }}>
-        <section
-          style={{
-            display: "flex",
-            alignItems: "flex-end",
-            justifyContent: "space-between",
-            flexWrap: "wrap",
-            gap: "16px",
-          }}
-        >
+      <div className="grid gap-5 lt-page-enter">
+        <section className="flex items-end justify-between flex-wrap gap-4">
           <div>
-            <Badge variant="cyan">FOUNDATION WORKBENCH · EPSG:4326</Badge>
-            <h1 style={{ fontSize: "28px", marginTop: "10px" }}>
+            <Badge variant="teal">FOUNDATION WORKBENCH · EPSG:4326</Badge>
+            <h1 className="text-2xl font-bold text-slate-900 mt-2.5">
               LandTrace AI Spatial Foundation
             </h1>
-            <p style={{ color: "var(--lt-text-secondary)", marginTop: "4px", maxWidth: "680px" }}>
-              Phase 01 architecture console verifying FastAPI spatial persistence,
-              PostgreSQL + PostGIS / SQLite fallback readiness, and the Obsidian Cartographic UI system.
+            <p className="text-sm text-slate-600 mt-1 max-w-2xl">
+              Architecture console verifying FastAPI spatial persistence, PostgreSQL + PostGIS readiness, and the
+              Sovereign LandTrace UI design system.
             </p>
           </div>
-          <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap" }}>
-            <Link to="/" className="lt-btn lt-btn--ghost lt-btn--sm">
+          <div className="flex gap-2.5 items-center flex-wrap">
+            <Link to="/" className="lt-btn lt-btn--ghost lt-btn--sm no-underline">
               <ArrowLeft size={14} />
               Portal Home
             </Link>
@@ -168,27 +160,27 @@ export function DesignSystemWorkbench() {
                 : "Direct spatial adapter"
             }
             accent={health?.database.fallback_active ? "amber" : "emerald"}
-            badge={<Database size={14} color="var(--lt-text-muted)" />}
+            icon={<Database size={14} />}
           />
           <KpiTile
             label="Spatial Reference"
             value={`EPSG:${health?.database.default_srid ?? 4326}`}
             meta="WGS 84 Geographic Coordinate System"
-            accent="cyan"
-            badge={<Compass size={14} color="var(--lt-text-muted)" />}
+            accent="teal"
+            icon={<Compass size={14} />}
           />
           <KpiTile
             label="Registered Parcels"
             value={health?.architecture.parcel_count ?? parcels.length}
             meta="Active baseline WKT / PostGIS geometries"
             accent="emerald"
-            badge={<Layers size={14} color="var(--lt-text-muted)" />}
+            icon={<Layers size={14} />}
           />
           <KpiTile
             label="API Environment"
             value={(health?.architecture.environment ?? "standby").toUpperCase()}
             meta={health ? `v${health.version} · ${health.architecture.api_version}` : "Start backend on :8000"}
-            accent={error ? "rose" : "cyan"}
+            accent={error ? "rose" : "navy"}
           />
         </section>
 
@@ -200,17 +192,9 @@ export function DesignSystemWorkbench() {
               description="Seeded and registered WKT polygons rendered with normalized SVG footprint previews."
             >
               {error ? (
-                <div
-                  style={{
-                    padding: "14px 16px",
-                    borderRadius: "10px",
-                    background: "var(--lt-rose-glow)",
-                    border: "1px solid rgba(244, 63, 94, 0.35)",
-                    color: "var(--lt-rose-400)",
-                    fontSize: "13px",
-                  }}
-                >
-                  Backend API unreachable ({error}). Start FastAPI (`uvicorn app.main:app --port 8000`) to inspect live database telemetry.
+                <div className="lt-alert lt-alert--error">
+                  Backend API unreachable ({error}). Start FastAPI (`uvicorn app.main:app --port 8000`) to inspect live
+                  database telemetry.
                 </div>
               ) : (
                 <div className="lt-parcel-list">
@@ -218,17 +202,7 @@ export function DesignSystemWorkbench() {
                     const points = wktToSvgPoints(parcel.geometry);
                     return (
                       <div key={parcel.id} className="lt-parcel-row">
-                        <div
-                          style={{
-                            width: "76px",
-                            height: "64px",
-                            borderRadius: "8px",
-                            background: "var(--lt-bg-canvas)",
-                            border: "1px solid var(--lt-border-subtle)",
-                            display: "grid",
-                            placeItems: "center",
-                          }}
-                        >
+                        <div className="w-[76px] h-[64px] rounded-lg bg-[#0b1220] border border-slate-800 grid place-items-center">
                           <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
                             {points ? (
                               <polygon
@@ -244,23 +218,23 @@ export function DesignSystemWorkbench() {
                         </div>
 
                         <div>
-                          <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-                            <span className="lt-mono" style={{ fontSize: "12px", color: "var(--lt-emerald-400)" }}>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="lt-mono text-xs font-semibold text-emerald-700">
                               {parcel.parcel_code}
                             </span>
-                            <strong style={{ fontSize: "14px" }}>{parcel.title}</strong>
+                            <strong className="text-sm text-slate-900">{parcel.title}</strong>
                           </div>
-                          <div style={{ fontSize: "12px", color: "var(--lt-text-secondary)", marginTop: "3px" }}>
+                          <div className="text-xs text-slate-600 mt-0.5">
                             {parcel.region} · {parcel.area_hectares.toFixed(2)} ha · NDVI {parcel.ndvi_score.toFixed(2)}
                           </div>
                           {parcel.centroid_lat !== null && parcel.centroid_lng !== null ? (
-                            <div className="lt-mono" style={{ fontSize: "11px", color: "var(--lt-text-muted)", marginTop: "4px" }}>
+                            <div className="lt-mono text-[11px] text-slate-500 mt-1">
                               Centroid: {parcel.centroid_lat.toFixed(4)}°, {parcel.centroid_lng.toFixed(4)}°
                             </div>
                           ) : null}
                         </div>
 
-                        <Badge variant={parcel.status === "verified" ? "emerald" : "cyan"}>
+                        <Badge variant={parcel.status === "verified" ? "emerald" : "teal"}>
                           {parcel.status.toUpperCase()}
                         </Badge>
                       </div>
@@ -357,7 +331,7 @@ export function DesignSystemWorkbench() {
                     {submitting ? "Persisting..." : "Persist Parcel"}
                   </Button>
                   {submitMsg ? (
-                    <span className="lt-mono" style={{ fontSize: "12px", color: "var(--lt-cyan-400)" }}>
+                    <span className="lt-mono text-xs text-emerald-700 font-medium">
                       {submitMsg}
                     </span>
                   ) : null}
@@ -385,12 +359,12 @@ export function DesignSystemWorkbench() {
                       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }}>
                         <strong style={{ fontSize: "13px" }}>{token.name}</strong>
                         {copiedToken === token.cssVar ? (
-                          <Check size={13} color="var(--lt-emerald-400)" />
+                          <Check size={13} className="text-emerald-600" />
                         ) : (
-                          <Copy size={12} color="var(--lt-text-muted)" />
+                          <Copy size={12} className="text-slate-400" />
                         )}
                       </div>
-                      <div className="lt-mono" style={{ fontSize: "11px", color: "var(--lt-text-secondary)", marginTop: "3px" }}>
+                      <div className="lt-mono text-[11px] text-slate-600 mt-1">
                         {token.hex} · {token.role}
                       </div>
                     </div>
@@ -427,20 +401,20 @@ export function DesignSystemWorkbench() {
                 title="Display, Body & Spatial Monospace"
                 description="Tabular numerals preserve vertical alignment across live telemetry tables."
               >
-                <div style={{ display: "grid", gap: "12px" }}>
+                <div className="grid gap-3">
                   <div>
-                    <div className="lt-mono" style={{ fontSize: "11px", color: "var(--lt-text-muted)" }}>
+                    <div className="lt-mono text-[11px] text-slate-500">
                       DISPLAY · PLUS JAKARTA SANS
                     </div>
-                    <div style={{ fontFamily: "var(--lt-font-display)", fontSize: "22px", fontWeight: 700 }}>
+                    <div className="text-xl font-bold text-slate-900">
                       Watershed Canopy Telemetry
                     </div>
                   </div>
                   <div>
-                    <div className="lt-mono" style={{ fontSize: "11px", color: "var(--lt-text-muted)" }}>
+                    <div className="lt-mono text-[11px] text-slate-500">
                       MONO · JETBRAINS MONO (TABULAR)
                     </div>
-                    <div className="lt-mono" style={{ fontSize: "14px", color: "var(--lt-cyan-400)" }}>
+                    <div className="lt-mono text-sm text-emerald-700 font-medium">
                       45.5300° N, 122.4100° W · SRID 4326 · NDVI +0.784
                     </div>
                   </div>

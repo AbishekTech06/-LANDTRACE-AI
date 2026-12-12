@@ -104,7 +104,7 @@ export function RiskAnalysisPage() {
                       </div>
                     </div>
                     <p className="text-sm text-slate-800">{ind.reason}</p>
-                    <div className="text-xs text-emerald-400">
+                    <div className="text-xs font-medium text-emerald-700">
                       Recommended Review Action: {ind.recommended_action}
                     </div>
                   </div>

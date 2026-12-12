@@ -38,7 +38,7 @@ import {
 } from "../services/api";
 
 export function CitizenDashboardPage() {
-  const { user, accessToken, saveProfile } = useAuth();
+  const { user, accessToken } = useAuth();
   const [searchParams] = useSearchParams();
 
   const [stats, setStats] = useState<CitizenDashboardStats | null>(null);
@@ -83,11 +83,6 @@ export function CitizenDashboardPage() {
   const [declaredOwner, setDeclaredOwner] = useState(user?.full_name || "");
   const [declaredArea, setDeclaredArea] = useState("");
   const [submittingDoc, setSubmittingDoc] = useState(false);
-
-  // Profile edit
-  const [profileName, setProfileName] = useState(user?.full_name || "");
-  const [profileMobile, setProfileMobile] = useState(user?.mobile_number || "");
-  const [savingProfile, setSavingProfile] = useState(false);
 
   useEffect(() => {
     const paramQ = searchParams.get("q");
@@ -216,20 +211,6 @@ export function CitizenDashboardPage() {
       setError(err instanceof Error ? err.message : "Failed to attach document.");
     } finally {
       setSubmittingDoc(false);
-    }
-  };
-
-  const handleProfileSave = async (e: FormEvent) => {
-    e.preventDefault();
-    setSavingProfile(true);
-    setError(null);
-    try {
-      await saveProfile({ full_name: profileName.trim(), mobile_number: profileMobile.trim() });
-      showSuccessToast("Profile updated.");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Unable to update profile.");
-    } finally {
-      setSavingProfile(false);
     }
   };
 
@@ -757,54 +738,44 @@ export function CitizenDashboardPage() {
           </Card>
         </div>
 
-        {/* Citizen Profile Card */}
+        {/* Account Summary Card (Full Edit lives in /profile) */}
         <div className="xl:col-span-4 space-y-5">
           <Card
-            eyebrow="PROFILE"
+            eyebrow="ACCOUNT SUMMARY"
             title="Citizen Account"
             description={`${user?.district}, ${user?.state}`}
             actions={<UserIcon size={16} className="text-slate-500" />}
           >
-            <div className="space-y-2.5 text-xs pb-4 mb-4 border-b border-slate-200">
-              <div className="flex justify-between">
-                <span className="text-slate-500">Email</span>
-                <span className="font-mono text-slate-900">{user?.email}</span>
+            <div className="space-y-3 text-xs pb-4 mb-4 border-b border-slate-200">
+              <div className="flex justify-between gap-2">
+                <span className="text-slate-500">Full Name</span>
+                <span className="font-semibold text-slate-900">{user?.full_name}</span>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-2">
+                <span className="text-slate-500">Email</span>
+                <span className="font-mono text-slate-900 truncate">{user?.email}</span>
+              </div>
+              <div className="flex justify-between gap-2">
                 <span className="text-slate-500">Role</span>
                 <Badge variant="emerald">{user?.role.toUpperCase()}</Badge>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-2">
                 <span className="text-slate-500">Location</span>
                 <span className="text-slate-800">{user?.district}, {user?.state}</span>
               </div>
             </div>
 
-            <form onSubmit={(e) => void handleProfileSave(e)} className="grid gap-3">
-              <div>
-                <label className="lt-label" htmlFor="prof-name">Full Name</label>
-                <input
-                  id="prof-name"
-                  className="lt-input"
-                  value={profileName}
-                  onChange={(e) => setProfileName(e.target.value)}
-                  required
-                />
-              </div>
-              <div>
-                <label className="lt-label" htmlFor="prof-mobile">Mobile Number</label>
-                <input
-                  id="prof-mobile"
-                  className="lt-input lt-mono"
-                  value={profileMobile}
-                  onChange={(e) => setProfileMobile(e.target.value)}
-                  required
-                />
-              </div>
-              <Button type="submit" variant="secondary" size="sm" disabled={savingProfile}>
-                {savingProfile ? "Saving..." : "Save Profile"}
-              </Button>
-            </form>
+            <div className="space-y-2.5">
+              <Link to="/profile" className="lt-btn lt-btn--secondary lt-btn--sm w-full no-underline">
+                Manage Profile &amp; Language Settings
+              </Link>
+              <Link to="/documents/upload" className="lt-btn lt-btn--primary lt-btn--sm w-full no-underline">
+                Upload Document for OCR
+              </Link>
+              <Link to="/assistant" className="lt-btn lt-btn--teal lt-btn--sm w-full no-underline">
+                Ask AI Land Assistant
+              </Link>
+            </div>
           </Card>
         </div>
       </div>

@@ -27,9 +27,15 @@ export function MultiDocumentComparisonPage() {
   const [error, setError] = useState<string | null>(null);
 
   const toggleId = (id: number) => {
-    setChosenIds((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
-    );
+    setChosenIds((prev) => {
+      if (prev.includes(id)) return prev.filter((x) => x !== id);
+      if (prev.length >= 6) {
+        setError("You can compare up to 6 documents at a time.");
+        return prev;
+      }
+      setError(null);
+      return [...prev, id];
+    });
   };
 
   const handleCompare = async () => {
@@ -95,13 +101,13 @@ export function MultiDocumentComparisonPage() {
                   type="checkbox"
                   checked={checked}
                   onChange={() => toggleId(doc.id)}
-                  style={{ marginTop: "3px", accentColor: "var(--lt-gold-400)" }}
+                  className="mt-0.5 accent-emerald-600"
                 />
                 <div className="min-w-0">
                   <div className="text-xs font-semibold text-slate-900 truncate">
                     #{doc.id} · {doc.original_filename || doc.file_name}
                   </div>
-                  <div className="text-[11px] font-mono text-slate-400 mt-0.5">
+                  <div className="text-[11px] font-mono text-slate-500 mt-0.5">
                     {(doc.predicted_document_type || doc.document_type).toUpperCase()}
                   </div>
                 </div>
@@ -137,9 +143,9 @@ export function MultiDocumentComparisonPage() {
               </div>
             ) : null}
 
-            <div className="overflow-x-auto rounded-xl border border-slate-200">
+            <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
               <table className="w-full text-left text-xs border-collapse">
-                <thead className="bg-slate-100 text-slate-400 font-mono uppercase">
+                <thead className="bg-slate-50 text-slate-600 font-mono uppercase border-b border-slate-200">
                   <tr>
                     <th className="p-3">Field</th>
                     <th className="p-3">Status</th>
@@ -150,11 +156,11 @@ export function MultiDocumentComparisonPage() {
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 bg-slate-50">
+                <tbody className="divide-y divide-slate-200 bg-white">
                   {result.field_matrix.map((row) => (
                     <tr
                       key={row.field_key}
-                      className={row.status === "conflict" ? "bg-rose-500/10" : ""}
+                      className={row.status === "conflict" ? "bg-rose-50/70" : ""}
                     >
                       <td className="p-3 font-semibold text-slate-900">{row.field_label}</td>
                       <td className="p-3">
@@ -166,7 +172,7 @@ export function MultiDocumentComparisonPage() {
                         <td key={entry.document_id} className="p-3 font-mono text-slate-800">
                           <div>{entry.value || "—"}</div>
                           {entry.source_page ? (
-                            <div className="text-[10px] text-slate-400">
+                            <div className="text-[10px] text-slate-500">
                               Page {entry.source_page}
                             </div>
                           ) : null}

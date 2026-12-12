@@ -187,40 +187,40 @@ export function DocumentProcessingMonitorPage() {
             {latestJob ? (
               <div className="space-y-3 text-xs">
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Job Status</span>
+                  <span className="text-slate-600">Job Status</span>
                   <Badge variant={statusBadgeVariant(latestJob.status)}>
                     {latestJob.status.toUpperCase()}
                   </Badge>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">OCR Engine</span>
+                  <span className="text-slate-600">OCR Engine</span>
                   <span className="font-mono text-slate-900 flex items-center gap-1">
-                    <Cpu size={13} className="text-emerald-400" />
+                    <Cpu size={13} className="text-emerald-600" />
                     {latestJob.ocr_engine}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Pages Processed</span>
-                  <span className="font-mono text-emerald-700">{latestJob.pages_processed}</span>
+                  <span className="text-slate-600">Pages Processed</span>
+                  <span className="font-mono font-semibold text-emerald-700">{latestJob.pages_processed}</span>
                 </div>
                 <div>
-                  <div className="text-slate-400 mb-1.5">OpenCV & PDF Preprocessing Steps</div>
+                  <div className="text-slate-600 mb-1.5">OpenCV & PDF Preprocessing Steps</div>
                   <div className="flex flex-wrap gap-1.5">
                     {latestJob.preprocessing_applied.map((step) => (
-                      <Badge key={step} variant="cyan">
+                      <Badge key={step} variant="teal">
                         {step}
                       </Badge>
                     ))}
                   </div>
                 </div>
                 {latestJob.dependency_warning ? (
-                  <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-amber-200">
+                  <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-amber-900">
                     {latestJob.dependency_warning}
                   </div>
                 ) : null}
               </div>
             ) : (
-              <div className="text-xs text-slate-400 flex items-center gap-2">
+              <div className="text-xs text-slate-500 flex items-center gap-2">
                 <Activity size={14} /> No processing job executed for the selected document yet.
               </div>
             )}

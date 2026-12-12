@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
   AlertTriangle,
@@ -50,27 +51,42 @@ const GUIDE_PILLARS = [
 ];
 
 export function FirstLoginGuideModal({ open, userName, onClose }: FirstLoginGuideModalProps) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (evt: KeyboardEvent) => {
+      if (evt.key === "Escape") onClose(true);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose, open]);
+
   if (!open) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="onboarding-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose(true);
+      }}
     >
-      <div className="w-full max-w-2xl rounded-xl border border-slate-200 bg-white shadow-xl overflow-hidden">
-        <div className="p-5 border-b border-slate-200 bg-slate-50 flex items-start justify-between gap-4">
+      <div className="w-full max-w-2xl rounded-2xl border border-slate-200 bg-white shadow-elevated overflow-hidden lt-page-enter">
+        <div className="p-5 border-b border-slate-800 bg-[#0b1220] lt-survey-grid-dark text-white flex items-start justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-lg bg-emerald-600 text-white grid place-items-center shrink-0">
-              <Compass size={18} />
+            <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white grid place-items-center shrink-0 shadow-sm">
+              <Compass size={20} />
             </div>
             <div>
-              <h2 id="onboarding-title" className="text-lg font-bold text-slate-900">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-emerald-400">
+                LandTrace AI Workspace Onboarding
+              </div>
+              <h2 id="onboarding-title" className="text-lg font-bold text-white mt-0.5">
                 Welcome to LandTrace AI{userName ? `, ${userName}` : ""}
               </h2>
-              <p className="text-xs text-slate-600 mt-0.5">
-                Quick guide to getting started with your land records, documents, and maps.
+              <p className="text-xs text-slate-300 mt-0.5">
+                Quick guide to getting started with your land records, documents, GIS maps, and AI assistant.
               </p>
             </div>
           </div>
@@ -78,7 +94,7 @@ export function FirstLoginGuideModal({ open, userName, onClose }: FirstLoginGuid
             type="button"
             aria-label="Close guide modal"
             onClick={() => onClose(true)}
-            className="p-1.5 rounded-md text-slate-500 hover:text-slate-900 hover:bg-slate-200/70"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
           >
             <X size={18} />
           </button>
@@ -93,16 +109,18 @@ export function FirstLoginGuideModal({ open, userName, onClose }: FirstLoginGuid
                   key={item.step}
                   to={item.to}
                   onClick={() => onClose(true)}
-                  className="group rounded-lg border border-slate-200 bg-white p-3.5 hover:border-emerald-500 hover:bg-emerald-50/30 transition-colors flex flex-col justify-between gap-2"
+                  className="group rounded-xl border border-slate-200 bg-white p-4 hover:border-emerald-500 hover:bg-emerald-50/40 transition-all shadow-card flex flex-col justify-between gap-2.5"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-emerald-700">{item.step}</span>
-                    <Icon size={16} className="text-slate-500 group-hover:text-emerald-600" />
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-700">
+                      {item.step}
+                    </span>
+                    <Icon size={17} className="text-slate-400 group-hover:text-emerald-600 transition-colors" />
                   </div>
                   <div>
-                    <div className="text-sm font-semibold text-slate-900 flex items-center gap-1">
+                    <div className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
                       <span>{item.title}</span>
-                      <ArrowRight size={13} className="text-slate-400 group-hover:text-emerald-600" />
+                      <ArrowRight size={13} className="text-slate-400 group-hover:text-emerald-600 transition-colors" />
                     </div>
                     <p className="text-xs text-slate-600 mt-1 leading-relaxed">{item.desc}</p>
                   </div>
@@ -123,16 +141,14 @@ export function FirstLoginGuideModal({ open, userName, onClose }: FirstLoginGuid
             <Link
               to="/how-it-works"
               onClick={() => onClose(true)}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:underline"
             >
               <HelpCircle size={15} />
               View Step-by-Step How It Works Page
             </Link>
-            <div className="flex items-center gap-2">
-              <Button variant="primary" size="sm" onClick={() => onClose(true)}>
-                Get Started
-              </Button>
-            </div>
+            <Button variant="primary" size="sm" onClick={() => onClose(true)}>
+              Get Started
+            </Button>
           </div>
         </div>
       </div>

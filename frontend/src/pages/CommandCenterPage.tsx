@@ -3,24 +3,38 @@ import { Link } from "react-router-dom";
 import {
   AlertCircle,
   ArrowRight,
+  Bot,
   Clock,
   FileText,
   FolderKanban,
   FolderPlus,
   Map as MapIcon,
+  ShieldCheck,
   SlidersHorizontal,
+  Sparkles,
   UploadCloud,
 } from "lucide-react";
-import { Badge, Card, KpiTile } from "../components/design-system";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+import { Badge, Button, Card, KpiTile } from "../components/design-system";
 import { EmptyState, SkeletonGrid, statusBadgeVariant } from "../components/dashboard/DashboardStates";
 import { useAuth } from "../context/AuthContext";
 import { DashboardShell } from "../layouts/DashboardShell";
 import {
+  fetchAiStatus,
   fetchCitizenDashboard,
   fetchCitizenRecords,
   fetchDocumentsList,
   fetchGisParcels,
   fetchHealth,
+  type AiStatusResponse,
   type CitizenDashboardStats,
   type DocumentIntelligenceItem,
   type GisParcelFeature,
@@ -35,6 +49,7 @@ export function CommandCenterPage() {
   const [docs, setDocs] = useState<DocumentIntelligenceItem[]>([]);
   const [gisParcels, setGisParcels] = useState<GisParcelFeature[]>([]);
   const [health, setHealth] = useState<HealthResponse | null>(null);
+  const [aiStatus, setAiStatus] = useState<AiStatusResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -43,12 +58,13 @@ export function CommandCenterPage() {
     setLoading(true);
     setError(null);
     try {
-      const [dashRes, recRes, docRes, gisRes, healthRes] = await Promise.allSettled([
+      const [dashRes, recRes, docRes, gisRes, healthRes, aiRes] = await Promise.allSettled([
         fetchCitizenDashboard(accessToken),
         fetchCitizenRecords(accessToken, { page_size: 4 }),
         fetchDocumentsList(accessToken, { page_size: 4 }),
         fetchGisParcels(accessToken, { include_demo: false }),
         fetchHealth(),
+        fetchAiStatus(accessToken),
       ]);
 
       if (dashRes.status === "fulfilled") setStats(dashRes.value);
@@ -58,6 +74,7 @@ export function CommandCenterPage() {
       if (docRes.status === "fulfilled") setDocs(docRes.value.items);
       if (gisRes.status === "fulfilled") setGisParcels(gisRes.value);
       if (healthRes.status === "fulfilled") setHealth(healthRes.value);
+      if (aiRes.status === "fulfilled") setAiStatus(aiRes.value);
     } finally {
       setLoading(false);
     }
@@ -67,19 +84,37 @@ export function CommandCenterPage() {
     void loadHome();
   }, [loadHome]);
 
+  const totalParcels = stats?.total_registered_parcels ?? records.length;
+  const totalDocs = Math.max(stats?.uploaded_documents ?? 0, docs.length);
+  const verifiedParcels = stats?.verified_parcels ?? 0;
+  const pendingApps = stats?.pending_applications ?? 0;
+  const hasRealTelemetry = totalParcels > 0 || totalDocs > 0 || gisParcels.length > 0;
+
+  const overviewChartData = [
+    { metric: "Parcels", count: totalParcels },
+    { metric: "Verified", count: verifiedParcels },
+    { metric: "Documents", count: totalDocs },
+    { metric: "Mapped GIS", count: gisParcels.length },
+    { metric: "Pending", count: pendingApps },
+  ];
+
   return (
     <DashboardShell
       title="Welcome to LandTrace AI"
       subtitle="Your unified workspace for land documents, geographic information and spatial intelligence."
       actions={
         <div className="flex items-center gap-2 flex-wrap">
-          <Link to="/documents/upload" className="lt-btn lt-btn--primary lt-btn--sm">
+          <Link to="/documents/upload" className="lt-btn lt-btn--primary lt-btn--sm no-underline">
             <UploadCloud size={14} />
             Upload Document
           </Link>
-          <Link to="/citizen" className="lt-btn lt-btn--secondary lt-btn--sm">
+          <Link to="/citizen" className="lt-btn lt-btn--secondary lt-btn--sm no-underline">
             <FolderPlus size={14} />
             Citizen Portfolio
+          </Link>
+          <Link to="/assistant" className="lt-btn lt-btn--teal lt-btn--sm no-underline">
+            <Bot size={14} />
+            Ask AI Assistant
           </Link>
         </div>
       }
@@ -91,56 +126,89 @@ export function CommandCenterPage() {
         </div>
       ) : null}
 
-      {/* Summary Counts (Real Data Only, Zero Charts on Home) */}
+      {/* Top Executive Intelligence Strip */}
+      <section className="rounded-xl bg-[#0b1220] text-slate-100 border border-slate-800 p-4 sm:p-5 lt-survey-grid-dark flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
+            <Sparkles size={13} />
+            ACTIVE WORKSPACE · {user?.district}, {user?.state}
+          </div>
+          <div className="text-base sm:text-lg font-bold text-white">
+            Land Intelligence Workspace
+          </div>
+          <p className="text-xs text-slate-300 max-w-2xl">
+            Real-time workspace connected strictly to your private PostgreSQL/PostGIS ledger. No demo data is shown.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <Badge variant={health?.database.postgis_enabled ? "emerald" : "amber"}>
+            {health?.database.postgis_enabled
+              ? `PostGIS ${health.database.postgis_version || "Active"}`
+              : "Spatial DB Ready"}
+          </Badge>
+          <Badge variant={aiStatus?.external_ai_configured ? "teal" : "neutral"}>
+            {aiStatus?.external_ai_configured ? "Gemini + Offline RAG" : "Offline TN/India RAG"}
+          </Badge>
+        </div>
+      </section>
+
+      {/* Summary Counts (Real DB Telemetry) */}
       {loading && !stats ? (
         <SkeletonGrid count={4} />
       ) : (
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <KpiTile
             label="My Land Records"
-            value={stats?.total_registered_parcels ?? records.length}
-            meta={`${stats?.verified_parcels ?? 0} verified`}
+            value={totalParcels}
+            meta={`${verifiedParcels} verified parcels`}
             accent="emerald"
+            icon={<FolderKanban size={15} />}
           />
           <KpiTile
             label="My Documents"
-            value={Math.max(stats?.uploaded_documents ?? 0, docs.length)}
+            value={totalDocs}
             meta={`${docs.filter((d) => d.processing_status === "completed").length} OCR completed`}
-            accent="cyan"
+            accent="teal"
+            icon={<FileText size={15} />}
           />
           <KpiTile
             label="Explore GIS Map"
             value={gisParcels.length}
-            meta={health?.database.postgis_enabled ? `PostGIS ${health.database.postgis_version} Ready` : "Spatial Layer"}
-            accent="emerald"
+            meta={health?.database.postgis_enabled ? `SRID ${health.database.default_srid} Ready` : "Spatial Layer"}
+            accent="navy"
+            icon={<MapIcon size={15} />}
           />
           <KpiTile
             label="Pending Applications"
-            value={stats?.pending_applications ?? 0}
+            value={pendingApps}
             meta={`${stats?.unread_notifications ?? 0} unread alerts`}
             accent="amber"
+            icon={<ShieldCheck size={15} />}
           />
         </section>
       )}
 
       {/* Quick Actions */}
-      <section className="lt-card">
-        <div className="lt-card-header">
-          <div>
-            <div className="lt-card-eyebrow">QUICK ACTIONS</div>
-            <h2 className="lt-card-title">Where would you like to start{user?.full_name ? `, ${user.full_name}` : ""}?</h2>
-          </div>
-          <Link to="/how-it-works" className="text-xs font-semibold text-emerald-700 hover:underline">
-            Read How It Works
+      <Card
+        eyebrow="QUICK ACTIONS"
+        title="Start a Land Intelligence Workflow"
+        description="Jump straight into your daily tasks across documents, parcels, maps, and bilingual AI."
+        actions={
+          <Link to="/how-it-works" className="text-xs font-semibold text-emerald-700 hover:underline no-underline">
+            Read 9-Step Guide
           </Link>
-        </div>
-        <div className="lt-card-body grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        }
+      >
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <Link
             to="/documents/upload"
-            className="rounded-lg border border-slate-200 p-3.5 hover:border-emerald-500 hover:bg-emerald-50/40 transition-colors flex items-start justify-between gap-2"
+            className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 hover:border-emerald-500 hover:bg-emerald-50/50 transition-all flex items-start justify-between gap-2 no-underline"
           >
             <div>
-              <UploadCloud size={18} className="text-emerald-600 mb-2" />
+              <span className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 grid place-items-center mb-2.5">
+                <UploadCloud size={17} />
+              </span>
               <div className="text-sm font-semibold text-slate-900">Upload Land Document</div>
               <p className="text-xs text-slate-600 mt-0.5">Extract text using AI OCR</p>
             </div>
@@ -149,10 +217,12 @@ export function CommandCenterPage() {
 
           <Link
             to="/citizen"
-            className="rounded-lg border border-slate-200 p-3.5 hover:border-emerald-500 hover:bg-emerald-50/40 transition-colors flex items-start justify-between gap-2"
+            className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 hover:border-emerald-500 hover:bg-emerald-50/50 transition-all flex items-start justify-between gap-2 no-underline"
           >
             <div>
-              <FolderKanban size={18} className="text-emerald-600 mb-2" />
+              <span className="w-8 h-8 rounded-lg bg-teal-100 text-teal-700 grid place-items-center mb-2.5">
+                <FolderKanban size={17} />
+              </span>
               <div className="text-sm font-semibold text-slate-900">Open Citizen Portfolio</div>
               <p className="text-xs text-slate-600 mt-0.5">Search or register land records</p>
             </div>
@@ -161,10 +231,12 @@ export function CommandCenterPage() {
 
           <Link
             to="/gis-map"
-            className="rounded-lg border border-slate-200 p-3.5 hover:border-emerald-500 hover:bg-emerald-50/40 transition-colors flex items-start justify-between gap-2"
+            className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 hover:border-emerald-500 hover:bg-emerald-50/50 transition-all flex items-start justify-between gap-2 no-underline"
           >
             <div>
-              <MapIcon size={18} className="text-emerald-600 mb-2" />
+              <span className="w-8 h-8 rounded-lg bg-sky-100 text-sky-700 grid place-items-center mb-2.5">
+                <MapIcon size={17} />
+              </span>
               <div className="text-sm font-semibold text-slate-900">Explore GIS Map</div>
               <p className="text-xs text-slate-600 mt-0.5">View saved parcel boundaries</p>
             </div>
@@ -173,17 +245,19 @@ export function CommandCenterPage() {
 
           <Link
             to="/workbench"
-            className="rounded-lg border border-slate-200 p-3.5 hover:border-emerald-500 hover:bg-emerald-50/40 transition-colors flex items-start justify-between gap-2"
+            className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 hover:border-emerald-500 hover:bg-emerald-50/50 transition-all flex items-start justify-between gap-2 no-underline"
           >
             <div>
-              <SlidersHorizontal size={18} className="text-emerald-600 mb-2" />
+              <span className="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 grid place-items-center mb-2.5">
+                <SlidersHorizontal size={17} />
+              </span>
               <div className="text-sm font-semibold text-slate-900">Spatial Workbench</div>
-              <p className="text-xs text-slate-600 mt-0.5">Validate boundaries & area</p>
+              <p className="text-xs text-slate-600 mt-0.5">Validate boundaries &amp; area</p>
             </div>
             <ArrowRight size={14} className="text-slate-400 mt-1 shrink-0" />
           </Link>
         </div>
-      </section>
+      </Card>
 
       {/* Main Two-Column Content: My Land Records & My Documents */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -192,7 +266,7 @@ export function CommandCenterPage() {
           title="Registered Parcels"
           description="Records scoped to your account"
           actions={
-            <Link to="/citizen" className="text-xs font-semibold text-emerald-700 hover:underline">
+            <Link to="/citizen" className="text-xs font-semibold text-emerald-700 hover:underline no-underline">
               View All
             </Link>
           }
@@ -203,7 +277,7 @@ export function CommandCenterPage() {
               title="No land records available"
               description="Register your first parcel in Citizen Portfolio to view boundaries and attach deeds."
               action={
-                <Link to="/citizen" className="lt-btn lt-btn--primary lt-btn--sm">
+                <Link to="/citizen" className="lt-btn lt-btn--primary lt-btn--sm no-underline">
                   Register Land Record
                 </Link>
               }
@@ -213,13 +287,15 @@ export function CommandCenterPage() {
               {records.map((rec) => (
                 <Link
                   key={rec.id}
-                  to="/citizen"
-                  className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 p-3 hover:border-emerald-500 transition-colors"
+                  to={`/land-records/${rec.id}`}
+                  className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 p-3 hover:border-emerald-500 hover:bg-slate-50 transition-colors no-underline"
                 >
                   <div className="min-w-0">
                     <div className="font-mono text-xs font-semibold text-emerald-700">{rec.survey_number}</div>
                     <div className="text-sm font-semibold text-slate-900 truncate">{rec.title}</div>
-                    <div className="text-xs text-slate-500">{rec.village}, {rec.district} · {rec.extent_acres.toFixed(2)} ac</div>
+                    <div className="text-xs text-slate-500">
+                      {rec.village}, {rec.district} · {rec.extent_acres.toFixed(2)} ac
+                    </div>
                   </div>
                   <Badge variant={statusBadgeVariant(rec.verification_status)}>
                     {rec.verification_status.replace(/_/g, " ").toUpperCase()}
@@ -235,7 +311,7 @@ export function CommandCenterPage() {
           title="Uploaded Land Documents"
           description="Files uploaded for OCR text extraction"
           actions={
-            <Link to="/documents/upload" className="text-xs font-semibold text-emerald-700 hover:underline">
+            <Link to="/documents/upload" className="text-xs font-semibold text-emerald-700 hover:underline no-underline">
               Open Upload Center
             </Link>
           }
@@ -246,7 +322,7 @@ export function CommandCenterPage() {
               title="No documents uploaded yet"
               description="Upload a PDF, PNG, JPG, or TIFF land document to extract text with AI-powered OCR."
               action={
-                <Link to="/documents/upload" className="lt-btn lt-btn--primary lt-btn--sm">
+                <Link to="/documents/upload" className="lt-btn lt-btn--primary lt-btn--sm no-underline">
                   Upload Land Document
                 </Link>
               }
@@ -257,14 +333,15 @@ export function CommandCenterPage() {
                 <Link
                   key={d.id}
                   to={`/documents/ocr?doc=${d.id}`}
-                  className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 p-3 hover:border-emerald-500 transition-colors"
+                  className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 p-3 hover:border-emerald-500 hover:bg-slate-50 transition-colors no-underline"
                 >
                   <div className="min-w-0">
                     <div className="text-sm font-semibold text-slate-900 truncate">
                       {d.original_filename || d.file_name}
                     </div>
                     <div className="text-xs text-slate-500">
-                      {d.document_type.replace(/_/g, " ").toUpperCase()} · {Math.max(1, Math.round(d.file_size_bytes / 1024))} KB
+                      {d.document_type.replace(/_/g, " ").toUpperCase()} ·{" "}
+                      {Math.max(1, Math.round(d.file_size_bytes / 1024))} KB
                     </div>
                   </div>
                   <Badge variant={d.processing_status === "completed" ? "emerald" : "amber"}>
@@ -277,31 +354,53 @@ export function CommandCenterPage() {
         </Card>
       </div>
 
-      {/* Explore GIS Map + Recent Activity */}
+      {/* Portfolio Visualization + Recent Activity */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <Card
-          eyebrow="GEOGRAPHIC INFORMATION"
-          title="Explore GIS Map"
-          description="Inspect saved PostGIS parcel boundaries and location filters"
-        >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4">
-            <div className="space-y-1">
-              <div className="text-sm font-semibold text-slate-900">
-                {gisParcels.length === 0
-                  ? "No real parcel boundaries saved yet"
-                  : `${gisParcels.length} mapped parcel boundary(s) available`}
-              </div>
-              <p className="text-xs text-slate-600">
-                {health?.database.postgis_enabled
-                  ? `Connected to PostgreSQL + PostGIS ${health.database.postgis_version || ""} (SRID ${health.database.default_srid}).`
-                  : "Interactive map ready for real citizen parcel boundaries."}
-              </p>
-            </div>
-            <Link to="/gis-map" className="lt-btn lt-btn--primary lt-btn--sm shrink-0">
-              <MapIcon size={14} />
-              Open GIS Explorer
+          eyebrow="LIVE TELEMETRY"
+          title="Workspace Distribution"
+          description="Live record, document, and GIS readiness counts from PostgreSQL"
+          actions={
+            <Link to="/analytics" className="text-xs font-semibold text-emerald-700 hover:underline no-underline">
+              Full Analytics
             </Link>
-          </div>
+          }
+        >
+          {!hasRealTelemetry ? (
+            <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="space-y-1">
+                <div className="text-sm font-semibold text-slate-900">Ready for your first dataset</div>
+                <p className="text-xs text-slate-600">
+                  Register a parcel or upload a deed to populate live portfolio telemetry charts.
+                </p>
+              </div>
+              <Link to="/gis-map" className="no-underline shrink-0">
+                <Button variant="primary" size="sm">
+                  <MapIcon size={14} /> Open GIS Explorer
+                </Button>
+              </Link>
+            </div>
+          ) : (
+            <div className="h-[220px] w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={overviewChartData}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <XAxis dataKey="metric" stroke="#64748b" fontSize={11} />
+                  <YAxis stroke="#64748b" fontSize={11} allowDecimals={false} />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: "#ffffff",
+                      border: "1px solid #e2e8f0",
+                      borderRadius: "8px",
+                      color: "#0f172a",
+                      fontSize: "12px",
+                    }}
+                  />
+                  <Bar dataKey="count" name="Records" fill="#059669" radius={[5, 5, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          )}
         </Card>
 
         {(stats?.recent_activities?.length ?? 0) > 0 ? (
@@ -317,7 +416,7 @@ export function CommandCenterPage() {
                   className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 px-3 py-2 text-xs"
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <Clock size={13} className="text-emerald-600 shrink-0" />
+                    <Clock size={13} className="text-emerald-700 shrink-0" />
                     <span className="font-medium text-slate-800 truncate">
                       {act.action.replace(/_/g, " ")}
                     </span>
@@ -334,7 +433,8 @@ export function CommandCenterPage() {
             description="Actions taken in your workspace appear here"
           >
             <div className="text-xs text-slate-500 py-3">
-              No recent activity recorded yet. Uploading a document or registering a land record creates an activity entry.
+              No recent activity recorded yet. Uploading a document or registering a land record creates an activity
+              entry.
             </div>
           </Card>
         )}

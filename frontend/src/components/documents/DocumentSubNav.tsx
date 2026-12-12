@@ -38,8 +38,8 @@ export function DocumentSubNav({
   const suffix = selectedDocId ? `?doc=${selectedDocId}` : "";
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-3 space-y-2.5 shadow-sm">
-      <div className="flex flex-wrap gap-1.5">
+    <div className="rounded-xl border border-slate-200 bg-white p-3 space-y-2.5 shadow-xs">
+      <div className="flex flex-wrap gap-1.5" role="navigation" aria-label="Document intelligence workflow">
         {DOC_STUDIO_TABS.map((tab) => {
           const Icon = tab.icon;
           const active = location.pathname === tab.to;
@@ -47,13 +47,13 @@ export function DocumentSubNav({
             <Link
               key={tab.to}
               to={`${tab.to}${suffix}`}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors no-underline ${
                 active
-                  ? "bg-emerald-600 text-white"
+                  ? "bg-[#0b1220] text-white shadow-xs"
                   : "text-slate-700 hover:text-slate-900 hover:bg-slate-100"
               }`}
             >
-              <Icon size={13} />
+              <Icon size={13} className={active ? "text-emerald-400" : "text-slate-500"} />
               <span>{tab.label}</span>
             </Link>
           );
@@ -61,7 +61,7 @@ export function DocumentSubNav({
       </div>
 
       {documents && documents.length > 0 && onSelectDocId ? (
-        <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-200">
+        <div className="flex flex-wrap items-center gap-3 pt-2.5 border-t border-slate-100">
           <span className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
             <FileText size={13} className="text-emerald-600" />
             Active Document:

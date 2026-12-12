@@ -174,28 +174,28 @@ export function OfficerDashboardPage() {
             value={stats?.pending_document_verifications ?? 0}
             meta="Awaiting field & document review"
             accent="amber"
-            badge={<FileSearch size={14} color="var(--lt-amber-400)" />}
+            icon={<FileSearch size={15} />}
           />
           <KpiTile
             label="Assigned Requests"
             value={stats?.assigned_requests ?? 0}
             meta="Cases currently under your desk"
             accent="gold"
-            badge={<UserCheck size={14} color="var(--lt-gold-400)" />}
+            icon={<UserCheck size={15} />}
           />
           <KpiTile
             label="Completed Verifications"
             value={stats?.completed_verifications ?? 0}
             meta="Approved or rejected decisions"
             accent="emerald"
-            badge={<ClipboardCheck size={14} color="var(--lt-emerald-400)" />}
+            icon={<ClipboardCheck size={15} />}
           />
           <KpiTile
             label="Flagged Inconsistencies"
             value={stats?.flagged_inconsistencies ?? 0}
             meta="Extent or ownership discrepancies"
             accent="rose"
-            badge={<ShieldAlert size={14} color="var(--lt-rose-400)" />}
+            icon={<ShieldAlert size={15} />}
           />
         </section>
       )}
@@ -247,7 +247,7 @@ export function OfficerDashboardPage() {
                   type="checkbox"
                   checked={assignedOnly}
                   onChange={(e) => setAssignedOnly(e.target.checked)}
-                  style={{ accentColor: "var(--lt-gold-400)" }}
+                  className="accent-emerald-600"
                 />
                 Show only cases assigned to me
               </label>
@@ -267,10 +267,10 @@ export function OfficerDashboardPage() {
                         key={item.id}
                         type="button"
                         onClick={() => setSelectedId(item.id)}
-                        className={`w-full text-left rounded-xl border p-3.5 transition-all ${
+                        className={`w-full text-left rounded-xl border p-3.5 transition-all cursor-pointer ${
                           active
-                            ? "border-emerald-600 bg-emerald-50"
-                            : "border-slate-200 bg-slate-50 hover:border-slate-600"
+                            ? "border-emerald-600 bg-emerald-50/70 shadow-xs"
+                            : "border-slate-200 bg-white hover:border-slate-400"
                         }`}
                       >
                         <div className="flex justify-between items-center gap-2">
@@ -292,7 +292,7 @@ export function OfficerDashboardPage() {
                         <div className="text-sm font-semibold text-slate-900 mt-1">
                           {item.survey_number} · {item.parcel_title}
                         </div>
-                        <div className="flex justify-between items-center mt-2 text-xs text-slate-400">
+                        <div className="flex justify-between items-center mt-2 text-xs text-slate-500">
                           <span>
                             {item.district}, {item.state}
                           </span>
@@ -319,10 +319,10 @@ export function OfficerDashboardPage() {
                     <strong className="text-slate-900">{d.district}</strong>{" "}
                     <span className="text-slate-500">({d.state})</span>
                   </div>
-                  <div className="font-mono flex gap-3">
-                    <span className="text-emerald-400">{d.verified_count}V</span>
-                    <span className="text-amber-400">{d.pending_count}P</span>
-                    <span className="text-rose-400">{d.flagged_count}F</span>
+                  <div className="font-mono flex gap-3 font-semibold">
+                    <span className="text-emerald-700">{d.verified_count}V</span>
+                    <span className="text-amber-700">{d.pending_count}P</span>
+                    <span className="text-rose-700">{d.flagged_count}F</span>
                   </div>
                 </div>
               ))}
@@ -334,7 +334,7 @@ export function OfficerDashboardPage() {
         <div className="xl:col-span-7 space-y-5">
           {loadingWorkspace || !workspace ? (
             <Card eyebrow="VERIFICATION WORKSPACE" title="Case Inspection Desk">
-              <div className="text-sm text-slate-400">
+              <div className="text-sm text-slate-600">
                 {loadingWorkspace
                   ? "Loading parcel record, extracted document fields, and audit log..."
                   : "Select a verification request from the queue to begin review."}
@@ -383,7 +383,7 @@ export function OfficerDashboardPage() {
                       </Badge>
                     </div>
                     {workspace.request.ai_risk_indicators.length === 0 ? (
-                      <div className="text-xs text-emerald-400">
+                      <div className="text-xs font-medium text-emerald-700">
                         No automated boundary or document discrepancies flagged.
                       </div>
                     ) : (
@@ -391,9 +391,9 @@ export function OfficerDashboardPage() {
                         {workspace.request.ai_risk_indicators.map((ind, idx) => (
                           <div
                             key={idx}
-                            className="flex items-start gap-2.5 text-xs rounded-lg border border-rose-500/30 bg-rose-500/10 p-2.5 text-rose-200"
+                            className="flex items-start gap-2.5 text-xs rounded-lg border border-rose-200 bg-rose-50 p-3 text-rose-900"
                           >
-                            <AlertTriangle size={14} className="shrink-0 mt-0.5 text-amber-400" />
+                            <AlertTriangle size={14} className="shrink-0 mt-0.5 text-rose-600" />
                             <div>
                               <strong className="font-mono">{ind.code}</strong>: {ind.detail}
                             </div>
@@ -405,17 +405,17 @@ export function OfficerDashboardPage() {
 
                   {/* Document Comparison Table */}
                   <div>
-                    <div className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
+                    <div className="text-xs font-mono uppercase tracking-wider text-slate-600 mb-2">
                       Submitted Document vs Registry Field Comparison
                     </div>
                     {workspace.field_comparisons.length === 0 ? (
-                      <div className="text-xs text-slate-400">
+                      <div className="text-xs text-slate-500">
                         No supporting document uploaded for field comparison yet.
                       </div>
                     ) : (
-                      <div className="overflow-x-auto rounded-xl border border-slate-200">
+                      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
                         <table className="w-full text-left text-xs border-collapse">
-                          <thead className="bg-slate-100 text-slate-400 font-mono uppercase">
+                          <thead className="bg-slate-50 text-slate-600 font-mono uppercase border-b border-slate-200">
                             <tr>
                               <th className="p-3">Field</th>
                               <th className="p-3">Land Record</th>
@@ -423,7 +423,7 @@ export function OfficerDashboardPage() {
                               <th className="p-3">Match</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-slate-200 bg-slate-50">
+                          <tbody className="divide-y divide-slate-200 bg-white">
                             {workspace.field_comparisons.map((cmp) => (
                               <tr key={cmp.field_name}>
                                 <td className="p-3 font-semibold text-slate-800">
@@ -448,20 +448,20 @@ export function OfficerDashboardPage() {
 
                   {/* Submitted Documents List */}
                   <div>
-                    <div className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
+                    <div className="text-xs font-mono uppercase tracking-wider text-slate-600 mb-2">
                       Submitted Documents ({workspace.documents.length})
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                       {workspace.documents.map((doc) => (
                         <div
                           key={doc.id}
-                          className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs"
+                          className="rounded-xl border border-slate-200 bg-white p-3 text-xs"
                         >
                           <div className="font-semibold text-slate-900">{doc.file_name}</div>
-                          <div className="font-mono text-slate-400 mt-1">
+                          <div className="font-mono text-slate-500 mt-1">
                             {doc.document_type.toUpperCase()} · {Math.round(doc.file_size_bytes / 1024)} KB
                           </div>
-                          <div className="font-mono text-[11px] text-emerald-400 mt-1 truncate">
+                          <div className="font-mono text-[11px] text-emerald-700 mt-1 truncate">
                             SHA-256: {doc.document_hash}
                           </div>
                         </div>
@@ -532,7 +532,7 @@ export function OfficerDashboardPage() {
                     >
                       <div>
                         <span className="font-mono text-emerald-700">{log.action}</span>{" "}
-                        <span className="text-slate-400">by {log.actor_email}</span>
+                        <span className="text-slate-600">by {log.actor_email}</span>
                       </div>
                       <span className="font-mono text-[11px] text-slate-500">
                         {new Date(log.created_at).toLocaleString()}
