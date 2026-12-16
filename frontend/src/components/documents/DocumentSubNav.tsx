@@ -47,13 +47,13 @@ export function DocumentSubNav({
             <Link
               key={tab.to}
               to={`${tab.to}${suffix}`}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors no-underline ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all no-underline ${
                 active
-                  ? "bg-[#0b1220] text-white shadow-xs"
-                  : "text-slate-700 hover:text-slate-900 hover:bg-slate-100"
+                  ? "bg-gradient-to-r from-blue-600 to-emerald-600 text-white shadow-xs"
+                  : "text-slate-600 hover:text-blue-700 hover:bg-blue-50/70"
               }`}
             >
-              <Icon size={13} className={active ? "text-emerald-400" : "text-slate-500"} />
+              <Icon size={13} className={active ? "text-white" : "text-slate-500"} />
               <span>{tab.label}</span>
             </Link>
           );

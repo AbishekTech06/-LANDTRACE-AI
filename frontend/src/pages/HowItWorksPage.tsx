@@ -118,21 +118,23 @@ export function HowItWorksPage() {
 
   const content = (
     <div className="space-y-6 lt-page-enter max-w-5xl mx-auto">
-      {/* Header Banner */}
-      <div className="rounded-2xl bg-[#0b1220] text-slate-100 border border-slate-800 p-6 sm:p-8 lt-survey-grid-dark">
+      {/* Bright Header Banner */}
+      <div className="rounded-2xl bg-gradient-to-r from-blue-600 via-teal-600 to-emerald-600 text-white border border-blue-500/30 shadow-elevated p-6 sm:p-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <Badge variant="emerald">FIRST-TIME USER ONBOARDING</Badge>
+            <Badge className="!bg-white/15 !border-white/25 !text-white">
+              FIRST-TIME USER ONBOARDING
+            </Badge>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
               How LandTrace AI Works
             </h1>
-            <p className="text-sm text-slate-300 leading-relaxed">
+            <p className="text-sm text-blue-50 leading-relaxed">
               Follow these 9 steps to digitize land records, verify extracted OCR data, inspect PostGIS parcel
               boundaries, and ask bilingual questions using our grounded AI Land Assistant.
             </p>
           </div>
           <Link to={isAuthenticated ? "/dashboard" : "/register"} className="no-underline shrink-0">
-            <Button variant="primary" size="md" className="px-5 py-2.5 text-sm">
+            <Button variant="secondary" size="md" className="px-5 py-2.5 text-sm shadow-sm">
               {isAuthenticated ? "Return to Dashboard" : "Get Started Free"} <ArrowRight size={16} />
             </Button>
           </Link>
@@ -153,14 +155,14 @@ export function HowItWorksPage() {
       </div>
 
       {/* 9-Step Timeline — responsive vertical rail at 390px and multi-col grid above */}
-      <div className="relative pl-5 sm:pl-8 space-y-4 before:content-[''] before:absolute before:left-2.5 sm:before:left-4 before:top-4 before:bottom-4 before:w-0.5 before:bg-slate-200">
+      <div className="relative pl-5 sm:pl-8 space-y-4 before:content-[''] before:absolute before:left-2.5 sm:before:left-4 before:top-4 before:bottom-4 before:w-0.5 before:bg-gradient-to-b before:from-blue-300 before:via-cyan-300 before:to-emerald-300">
         {STEPS.map((step) => {
           const Icon = step.icon;
           const targetRoute = !isAuthenticated && step.number > 1 ? "/login" : step.route;
           return (
             <div key={step.number} className="relative">
               <span
-                className="absolute -left-5 sm:-left-8 top-5 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-emerald-600 text-white font-mono text-xs font-bold grid place-items-center shadow-sm ring-4 ring-[#f8fafc]"
+                className="absolute -left-5 sm:-left-8 top-5 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-blue-600 to-emerald-500 text-white font-mono text-xs font-bold grid place-items-center shadow-sm ring-4 ring-[#f8fbff]"
                 aria-hidden="true"
               >
                 {step.number}
@@ -239,11 +241,11 @@ export function HowItWorksPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f8fafc] text-slate-900">
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md">
+    <div className="min-h-screen flex flex-col bg-[#f8fbff] text-slate-900">
+      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <Link to="/" className="inline-flex items-center gap-2.5 text-slate-900 no-underline">
-            <span className="w-8 h-8 rounded-lg bg-[#0b1220] text-emerald-400 grid place-items-center">
+            <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-emerald-500 text-white grid place-items-center shadow-sm">
               <Compass size={17} />
             </span>
             <span className="font-bold text-sm tracking-tight">LandTrace AI</span>

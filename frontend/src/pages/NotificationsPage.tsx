@@ -143,8 +143,8 @@ export function NotificationsPage() {
               onClick={() => setCategoryFilter(cat.id)}
               className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
                 categoryFilter === cat.id
-                  ? "bg-[#0b1220] text-white border-[#0b1220]"
-                  : "bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300"
+                  ? "bg-gradient-to-r from-blue-600 to-emerald-600 text-white border-transparent shadow-xs"
+                  : "bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-300"
               }`}
             >
               {cat.label}

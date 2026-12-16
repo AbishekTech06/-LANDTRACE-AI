@@ -262,29 +262,29 @@ export function CitizenDashboardPage() {
             label="Registered Parcels"
             value={stats?.total_registered_parcels ?? 0}
             meta="Scoped to your account"
-            accent="emerald"
-            badge={<Layers size={14} className="text-emerald-600" />}
+            accent="blue"
+            icon={<Layers size={14} />}
           />
           <KpiTile
             label="Linked Documents"
             value={stats?.uploaded_documents ?? 0}
             meta="SHA-256 verified"
             accent="cyan"
-            badge={<FileText size={14} className="text-sky-600" />}
+            icon={<FileText size={14} />}
           />
           <KpiTile
             label="Verified Holdings"
             value={stats?.verified_parcels ?? 0}
             meta="Reviewed by officer"
             accent="emerald"
-            badge={<ShieldCheck size={14} className="text-emerald-600" />}
+            icon={<ShieldCheck size={14} />}
           />
           <KpiTile
             label="Pending Applications"
             value={stats?.pending_applications ?? 0}
             meta={`${stats?.correction_requested_count ?? 0} correction requested`}
-            accent="amber"
-            badge={<Clock size={14} className="text-amber-600" />}
+            accent="violet"
+            icon={<Clock size={14} />}
           />
         </section>
       )}

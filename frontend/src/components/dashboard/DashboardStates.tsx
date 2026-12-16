@@ -89,25 +89,25 @@ export function LandParcelCard({
     <button
       type="button"
       onClick={() => onSelect(record)}
-      className={`group text-left w-full rounded-xl border p-4 transition-all bg-white shadow-card hover:shadow-md ${
+      className={`group text-left w-full rounded-2xl border p-4 transition-all bg-white shadow-card hover:shadow-md hover:-translate-y-0.5 ${
         selected
-          ? "border-emerald-600 ring-2 ring-emerald-500/20 bg-emerald-50/20"
-          : "border-slate-200 hover:border-emerald-500/70"
+          ? "border-blue-600 ring-2 ring-blue-500/20 bg-blue-50/20"
+          : "border-slate-200 hover:border-blue-400/70"
       }`}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-13 h-13 p-1 shrink-0 rounded-lg bg-[#0b1220] lt-survey-grid-dark border border-slate-700 grid place-items-center">
+          <div className="w-13 h-13 p-1 shrink-0 rounded-xl bg-gradient-to-br from-blue-50 via-cyan-50 to-emerald-50 border border-blue-200/80 grid place-items-center">
             <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
               {points ? (
                 <polygon
                   points={points}
-                  fill="rgba(16, 185, 129, 0.25)"
-                  stroke="#34d399"
-                  strokeWidth="2.5"
+                  fill="rgba(37, 99, 235, 0.14)"
+                  stroke="#059669"
+                  strokeWidth="2.4"
                 />
               ) : (
-                <circle cx="32" cy="32" r="6" fill="#34d399" />
+                <circle cx="32" cy="32" r="6" fill="#2563eb" />
               )}
             </svg>
           </div>

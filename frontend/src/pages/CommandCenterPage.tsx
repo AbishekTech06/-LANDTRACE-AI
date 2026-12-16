@@ -126,30 +126,30 @@ export function CommandCenterPage() {
         </div>
       ) : null}
 
-      {/* Top Executive Intelligence Strip */}
-      <section className="rounded-xl bg-[#0b1220] text-slate-100 border border-slate-800 p-4 sm:p-5 lt-survey-grid-dark flex flex-col md:flex-row md:items-center justify-between gap-4">
+      {/* Bright Luminous Workspace Banner */}
+      <section className="rounded-2xl bg-gradient-to-r from-blue-600 via-teal-600 to-emerald-600 text-white border border-blue-500/20 p-5 sm:p-6 shadow-elevated flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
+          <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-cyan-100">
             <Sparkles size={13} />
             ACTIVE WORKSPACE · {user?.district}, {user?.state}
           </div>
-          <div className="text-base sm:text-lg font-bold text-white">
+          <div className="text-lg sm:text-xl font-bold text-white">
             Land Intelligence Workspace
           </div>
-          <p className="text-xs text-slate-300 max-w-2xl">
-            Real-time workspace connected strictly to your private PostgreSQL/PostGIS ledger. No demo data is shown.
+          <p className="text-xs text-blue-50 max-w-2xl">
+            Real-time workspace connected strictly to your private PostgreSQL/PostGIS ledger. Zero synthetic demo data is shown.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <Badge variant={health?.database.postgis_enabled ? "emerald" : "amber"}>
+          <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-xs font-semibold">
             {health?.database.postgis_enabled
               ? `PostGIS ${health.database.postgis_version || "Active"}`
               : "Spatial DB Ready"}
-          </Badge>
-          <Badge variant={aiStatus?.external_ai_configured ? "teal" : "neutral"}>
+          </span>
+          <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-xs font-semibold">
             {aiStatus?.external_ai_configured ? "Gemini + Offline RAG" : "Offline TN/India RAG"}
-          </Badge>
+          </span>
         </div>
       </section>
 
@@ -162,28 +162,28 @@ export function CommandCenterPage() {
             label="My Land Records"
             value={totalParcels}
             meta={`${verifiedParcels} verified parcels`}
-            accent="emerald"
+            accent="blue"
             icon={<FolderKanban size={15} />}
           />
           <KpiTile
             label="My Documents"
             value={totalDocs}
             meta={`${docs.filter((d) => d.processing_status === "completed").length} OCR completed`}
-            accent="teal"
+            accent="emerald"
             icon={<FileText size={15} />}
           />
           <KpiTile
             label="Explore GIS Map"
             value={gisParcels.length}
             meta={health?.database.postgis_enabled ? `SRID ${health.database.default_srid} Ready` : "Spatial Layer"}
-            accent="navy"
+            accent="cyan"
             icon={<MapIcon size={15} />}
           />
           <KpiTile
             label="Pending Applications"
             value={pendingApps}
             meta={`${stats?.unread_notifications ?? 0} unread alerts`}
-            accent="amber"
+            accent="violet"
             icon={<ShieldCheck size={15} />}
           />
         </section>
@@ -203,11 +203,11 @@ export function CommandCenterPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <Link
             to="/documents/upload"
-            className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 hover:border-emerald-500 hover:bg-emerald-50/50 transition-all flex items-start justify-between gap-2 no-underline"
+            className="rounded-xl border border-slate-200 bg-blue-50/40 p-4 hover:border-blue-500 hover:bg-blue-50 transition-all flex items-start justify-between gap-2 no-underline"
           >
             <div>
-              <span className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 grid place-items-center mb-2.5">
-                <UploadCloud size={17} />
+              <span className="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 grid place-items-center mb-2.5">
+                <UploadCloud size={18} />
               </span>
               <div className="text-sm font-semibold text-slate-900">Upload Land Document</div>
               <p className="text-xs text-slate-600 mt-0.5">Extract text using AI OCR</p>
@@ -217,11 +217,11 @@ export function CommandCenterPage() {
 
           <Link
             to="/citizen"
-            className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 hover:border-emerald-500 hover:bg-emerald-50/50 transition-all flex items-start justify-between gap-2 no-underline"
+            className="rounded-xl border border-slate-200 bg-emerald-50/40 p-4 hover:border-emerald-500 hover:bg-emerald-50 transition-all flex items-start justify-between gap-2 no-underline"
           >
             <div>
-              <span className="w-8 h-8 rounded-lg bg-teal-100 text-teal-700 grid place-items-center mb-2.5">
-                <FolderKanban size={17} />
+              <span className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 grid place-items-center mb-2.5">
+                <FolderKanban size={18} />
               </span>
               <div className="text-sm font-semibold text-slate-900">Open Citizen Portfolio</div>
               <p className="text-xs text-slate-600 mt-0.5">Search or register land records</p>
@@ -231,11 +231,11 @@ export function CommandCenterPage() {
 
           <Link
             to="/gis-map"
-            className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 hover:border-emerald-500 hover:bg-emerald-50/50 transition-all flex items-start justify-between gap-2 no-underline"
+            className="rounded-xl border border-slate-200 bg-cyan-50/40 p-4 hover:border-cyan-500 hover:bg-cyan-50 transition-all flex items-start justify-between gap-2 no-underline"
           >
             <div>
-              <span className="w-8 h-8 rounded-lg bg-sky-100 text-sky-700 grid place-items-center mb-2.5">
-                <MapIcon size={17} />
+              <span className="w-9 h-9 rounded-xl bg-cyan-100 text-cyan-700 grid place-items-center mb-2.5">
+                <MapIcon size={18} />
               </span>
               <div className="text-sm font-semibold text-slate-900">Explore GIS Map</div>
               <p className="text-xs text-slate-600 mt-0.5">View saved parcel boundaries</p>
@@ -245,11 +245,11 @@ export function CommandCenterPage() {
 
           <Link
             to="/workbench"
-            className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 hover:border-emerald-500 hover:bg-emerald-50/50 transition-all flex items-start justify-between gap-2 no-underline"
+            className="rounded-xl border border-slate-200 bg-violet-50/40 p-4 hover:border-violet-500 hover:bg-violet-50 transition-all flex items-start justify-between gap-2 no-underline"
           >
             <div>
-              <span className="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 grid place-items-center mb-2.5">
-                <SlidersHorizontal size={17} />
+              <span className="w-9 h-9 rounded-xl bg-violet-100 text-violet-700 grid place-items-center mb-2.5">
+                <SlidersHorizontal size={18} />
               </span>
               <div className="text-sm font-semibold text-slate-900">Spatial Workbench</div>
               <p className="text-xs text-slate-600 mt-0.5">Validate boundaries &amp; area</p>
@@ -396,7 +396,7 @@ export function CommandCenterPage() {
                       fontSize: "12px",
                     }}
                   />
-                  <Bar dataKey="count" name="Records" fill="#059669" radius={[5, 5, 0, 0]} />
+                  <Bar dataKey="count" name="Records" fill="#2563eb" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

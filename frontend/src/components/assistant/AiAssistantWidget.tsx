@@ -114,9 +114,9 @@ export function AiAssistantWidget() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open AI Land Assistant"
-          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#0b1220] to-emerald-700 border border-emerald-500/40 px-4 py-3 text-sm font-semibold text-white shadow-elevated hover:brightness-110 transition-all"
+          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-blue-600 via-teal-600 to-emerald-600 border border-white/25 px-4 py-3 text-sm font-semibold text-white shadow-elevated hover:brightness-110 transition-all cursor-pointer"
         >
-          <span className="w-6 h-6 rounded-full bg-emerald-500/25 grid place-items-center text-emerald-300">
+          <span className="w-6 h-6 rounded-full bg-white/20 grid place-items-center text-white">
             <Sparkles size={14} />
           </span>
           <span className="hidden sm:inline">AI Land Assistant</span>
@@ -127,14 +127,14 @@ export function AiAssistantWidget() {
           aria-label="AI Land Assistant Drawer"
           className="fixed bottom-4 right-4 z-50 w-[calc(100vw-2rem)] sm:w-[440px] max-h-[84vh] flex flex-col rounded-2xl border border-slate-200 bg-white shadow-elevated overflow-hidden lt-page-enter"
         >
-          <div className="bg-[#0b1220] lt-survey-grid-dark px-4 py-3 text-white flex items-center justify-between gap-2">
+          <div className="bg-gradient-to-r from-blue-600 via-teal-600 to-emerald-600 px-4 py-3.5 text-white flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-xl bg-emerald-600 grid place-items-center shrink-0">
+              <div className="w-8 h-8 rounded-xl bg-white/20 border border-white/25 grid place-items-center shrink-0">
                 <Bot size={16} />
               </div>
               <div className="min-w-0">
                 <div className="text-sm font-bold truncate">AI Land Assistant</div>
-                <div className="text-[11px] text-emerald-300 truncate">
+                <div className="text-[11px] text-cyan-100 truncate">
                   English &amp; தமிழ் · Privacy-First
                 </div>
               </div>
@@ -144,7 +144,7 @@ export function AiAssistantWidget() {
                 type="button"
                 onClick={handleNewChat}
                 title="New Chat"
-                className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800"
+                className="p-1.5 rounded-lg text-white/85 hover:text-white hover:bg-white/15 cursor-pointer bg-transparent border-0"
               >
                 <Plus size={15} />
               </button>
@@ -152,7 +152,7 @@ export function AiAssistantWidget() {
                 to="/assistant"
                 onClick={() => setOpen(false)}
                 title="Open full workspace"
-                className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800"
+                className="p-1.5 rounded-lg text-white/85 hover:text-white hover:bg-white/15"
               >
                 <Maximize2 size={14} />
               </Link>
@@ -160,7 +160,7 @@ export function AiAssistantWidget() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close AI Land Assistant"
-                className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800"
+                className="p-1.5 rounded-lg text-white/85 hover:text-white hover:bg-white/15 cursor-pointer bg-transparent border-0"
               >
                 <X size={16} />
               </button>
@@ -213,7 +213,7 @@ export function AiAssistantWidget() {
                   key={m.id}
                   className={`rounded-xl p-3 text-xs leading-relaxed ${
                     m.role === "user"
-                      ? "bg-[#0b1220] text-white ml-8"
+                      ? "bg-gradient-to-br from-blue-600 to-emerald-600 text-white ml-8 shadow-xs"
                       : "bg-white border border-slate-200 text-slate-800 mr-4 space-y-2 shadow-card"
                   }`}
                 >

@@ -21,7 +21,7 @@ import { useAuth } from "../context/AuthContext";
 import { DashboardShell } from "../layouts/DashboardShell";
 import { fetchLandAnalytics, type LandAnalyticsResponse } from "../services/api";
 
-const RISK_COLORS = ["#059669", "#d97706", "#dc2626"];
+const RISK_COLORS = ["#059669", "#7c3aed", "#dc2626"];
 
 const TOOLTIP_STYLE = {
   backgroundColor: "#ffffff",
@@ -214,7 +214,7 @@ export function LandAnalyticsPage() {
               label="Total Mapped Parcels"
               value={analytics.total_mapped_parcels ?? analytics.total_records}
               meta={`${analytics.historical_comparison_available ?? 0} with historical records`}
-              accent="emerald"
+              accent="blue"
             />
             <KpiTile
               label="Document Matching"
@@ -226,13 +226,13 @@ export function LandAnalyticsPage() {
               label="Spatial Validation & Overlaps"
               value={analytics.spatial_inconsistencies ?? 0}
               meta={`${analytics.overlapping_geometry_alerts ?? 0} overlap alert(s)`}
-              accent="rose"
+              accent="violet"
             />
             <KpiTile
               label="Pending Human Reviews"
               value={analytics.pending_human_reviews ?? 0}
               meta="Calculated from live PostgreSQL data"
-              accent="amber"
+              accent="emerald"
             />
           </section>
 
@@ -272,7 +272,7 @@ export function LandAnalyticsPage() {
                         <YAxis stroke="#475569" fontSize={11} allowDecimals={false} />
                         <Tooltip contentStyle={TOOLTIP_STYLE} />
                         <Legend />
-                        <Bar dataKey="total_records" name="Total" fill="#0284c7" radius={[4, 4, 0, 0]} />
+                        <Bar dataKey="total_records" name="Total" fill="#2563eb" radius={[4, 4, 0, 0]} />
                         <Bar dataKey="verified_count" name="Verified" fill="#059669" radius={[4, 4, 0, 0]} />
                         <Bar dataKey="flagged_count" name="Flagged" fill="#dc2626" radius={[4, 4, 0, 0]} />
                       </BarChart>
@@ -296,7 +296,7 @@ export function LandAnalyticsPage() {
                         <YAxis stroke="#475569" fontSize={11} allowDecimals={false} />
                         <Tooltip contentStyle={TOOLTIP_STYLE} />
                         <Legend />
-                        <Bar dataKey="count" name="Uploaded" fill="#d97706" radius={[4, 4, 0, 0]} />
+                        <Bar dataKey="count" name="Uploaded" fill="#7c3aed" radius={[4, 4, 0, 0]} />
                         <Bar dataKey="secondary_count" name="Matched" fill="#059669" radius={[4, 4, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
@@ -352,7 +352,7 @@ export function LandAnalyticsPage() {
                         <XAxis dataKey="label" stroke="#475569" fontSize={11} />
                         <YAxis stroke="#475569" fontSize={11} allowDecimals={false} />
                         <Tooltip contentStyle={TOOLTIP_STYLE} />
-                        <Bar dataKey="count" name="Parcels" fill="#059669" radius={[4, 4, 0, 0]} />
+                        <Bar dataKey="count" name="Parcels" fill="#2563eb" radius={[4, 4, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>

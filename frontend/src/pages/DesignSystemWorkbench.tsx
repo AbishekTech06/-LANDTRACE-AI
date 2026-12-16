@@ -202,17 +202,17 @@ export function DesignSystemWorkbench() {
                     const points = wktToSvgPoints(parcel.geometry);
                     return (
                       <div key={parcel.id} className="lt-parcel-row">
-                        <div className="w-[76px] h-[64px] rounded-lg bg-[#0b1220] border border-slate-800 grid place-items-center">
+                        <div className="w-[76px] h-[64px] rounded-xl bg-gradient-to-br from-blue-50 via-cyan-50 to-emerald-50 border border-blue-200 grid place-items-center">
                           <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
                             {points ? (
                               <polygon
                                 points={points}
-                                fill="rgba(16, 185, 129, 0.2)"
-                                stroke="#34d399"
-                                strokeWidth="1.75"
+                                fill="rgba(37, 99, 235, 0.16)"
+                                stroke="#059669"
+                                strokeWidth="1.9"
                               />
                             ) : (
-                              <circle cx="32" cy="32" r="5" fill="#22d3ee" />
+                              <circle cx="32" cy="32" r="5" fill="#2563eb" />
                             )}
                           </svg>
                         </div>

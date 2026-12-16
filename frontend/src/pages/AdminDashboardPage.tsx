@@ -132,7 +132,7 @@ export function AdminDashboardPage() {
             label="Platform Users"
             value={stats?.total_users ?? 0}
             meta="Registered identities"
-            accent="teal"
+            accent="blue"
             icon={<Users size={15} />}
           />
           <KpiTile
@@ -146,14 +146,14 @@ export function AdminDashboardPage() {
             label="Uploaded Documents"
             value={stats?.total_uploaded_documents ?? 0}
             meta="SHA-256 verified files"
-            accent="gold"
+            accent="cyan"
             icon={<FileText size={15} />}
           />
           <KpiTile
             label="Pending Officer Approvals"
             value={stats?.pending_officer_approvals ?? 0}
             meta="Awaiting role clearance"
-            accent="amber"
+            accent="violet"
             icon={<UserCheck size={15} />}
           />
           <KpiTile
@@ -248,7 +248,7 @@ export function AdminDashboardPage() {
                   />
                   <Legend />
                   <Bar dataKey="verified_count" name="Verified" fill="#059669" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="pending_count" name="Pending" fill="#d97706" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="pending_count" name="Pending" fill="#2563eb" radius={[4, 4, 0, 0]} />
                   <Bar dataKey="flagged_count" name="Flagged" fill="#e11d48" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>

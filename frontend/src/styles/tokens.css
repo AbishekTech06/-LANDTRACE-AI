@@ -1,27 +1,34 @@
 :root {
-  /* === LandTrace AI Surface System === */
-  --lt-bg-void: #f8fafc;
-  --lt-bg-canvas: #f8fafc;
+  /* === LandTrace AI Luminous Bright SaaS Surface System === */
+  --lt-bg-void: #f8fbff;
+  --lt-bg-canvas: #f8fbff;
   --lt-bg-surface: #ffffff;
   --lt-bg-elevated: #f1f5f9;
-  --lt-bg-sage: #f4f8f5;
-  --lt-bg-glass: rgba(255, 255, 255, 0.88);
+  --lt-bg-sage: #f0fdf8;
+  --lt-bg-glass: rgba(255, 255, 255, 0.9);
   --lt-bg-glass-hover: #f8fafc;
 
-  /* === Deep Midnight Navy Architecture === */
-  --lt-navy-950: #060b14;
-  --lt-navy-900: #0b1220;
-  --lt-navy-850: #0f172a;
-  --lt-navy-800: #172338;
-  --lt-navy-700: #24324b;
+  /* === Slate Ink & Soft Structural Borders === */
+  --lt-navy-950: #0f172a;
+  --lt-navy-900: #1e293b;
+  --lt-navy-850: #1e3a8a;
+  --lt-navy-800: #334155;
+  --lt-navy-700: #475569;
 
-  /* === Typography Palette === */
+  /* === Crisp Accessible Typography === */
   --lt-text-primary: #0f172a;
   --lt-text-secondary: #475569;
   --lt-text-muted: #64748b;
   --lt-text-inverse: #ffffff;
 
-  /* === Primary Sovereign Emerald === */
+  /* === Brand Primary: Premium Blue + Emerald Green === */
+  --lt-blue-50: #eff6ff;
+  --lt-blue-100: #dbeafe;
+  --lt-blue-500: #3b82f6;
+  --lt-blue-600: #2563eb;
+  --lt-blue-700: #1d4ed8;
+  --lt-blue-glow: rgba(37, 99, 235, 0.14);
+
   --lt-emerald-50: #ecfdf5;
   --lt-emerald-100: #d1fae5;
   --lt-emerald-400: #10b981;
@@ -30,16 +37,25 @@
   --lt-emerald-700: #065f46;
   --lt-emerald-glow: rgba(5, 150, 105, 0.14);
 
-  /* === Secondary Geodetic Teal & Sky === */
+  /* === Secondary Accents: Cyan & Violet === */
   --lt-teal-50: #f0fdfa;
   --lt-teal-400: #14b8a6;
   --lt-teal-500: #0d9488;
   --lt-teal-600: #0f766e;
-  --lt-cyan-50: #f0f9ff;
-  --lt-cyan-400: #0284c7;
-  --lt-cyan-500: #0369a1;
 
-  /* === Distinct Survey Gold (Legal/Registry Highlight) & Amber Warning === */
+  --lt-cyan-50: #ecfeff;
+  --lt-cyan-100: #cffafe;
+  --lt-cyan-400: #06b6d4;
+  --lt-cyan-500: #0891b2;
+  --lt-cyan-700: #0e7490;
+
+  --lt-violet-50: #f5f3ff;
+  --lt-violet-100: #ede9fe;
+  --lt-violet-500: #8b5cf6;
+  --lt-violet-600: #7c3aed;
+  --lt-violet-700: #6d28d9;
+
+  /* === Registry Gold & Amber Warning === */
   --lt-gold-50: #fefce8;
   --lt-gold-300: #facc15;
   --lt-gold-400: #ca8a04;
@@ -58,9 +74,11 @@
   --lt-border-subtle: #e2e8f0;
   --lt-border-default: #cbd5e1;
   --lt-border-strong: #94a3b8;
+  --lt-border-blue: #bfdbfe;
   --lt-border-emerald: #a7f3d0;
   --lt-border-teal: #99f6e4;
-  --lt-border-cyan: #bae6fd;
+  --lt-border-cyan: #a5f3fc;
+  --lt-border-violet: #ddd6fe;
   --lt-border-gold: #fde047;
   --lt-border-amber: #fde68a;
 
@@ -70,19 +88,19 @@
   --lt-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* === Radii === */
-  --lt-radius-sm: 6px;
-  --lt-radius-md: 10px;
-  --lt-radius-lg: 14px;
-  --lt-radius-xl: 18px;
+  --lt-radius-sm: 8px;
+  --lt-radius-md: 11px;
+  --lt-radius-lg: 16px;
+  --lt-radius-xl: 20px;
   --lt-radius-pill: 9999px;
 
-  /* === Elevation === */
-  --lt-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --lt-shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.05);
-  --lt-shadow-lg: 0 14px 32px -8px rgba(11, 18, 32, 0.14), 0 4px 12px -4px rgba(11, 18, 32, 0.06);
+  /* === Soft International SaaS Elevation === */
+  --lt-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(37, 99, 235, 0.03);
+  --lt-shadow-md: 0 6px 18px -4px rgba(15, 23, 42, 0.07), 0 2px 6px -1px rgba(37, 99, 235, 0.05);
+  --lt-shadow-lg: 0 18px 38px -10px rgba(37, 99, 235, 0.14), 0 8px 18px -6px rgba(15, 23, 42, 0.06);
 
   /* === Motion === */
   --lt-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --lt-duration-fast: 140ms;
-  --lt-duration-base: 220ms;
+  --lt-duration-fast: 150ms;
+  --lt-duration-base: 240ms;
 }

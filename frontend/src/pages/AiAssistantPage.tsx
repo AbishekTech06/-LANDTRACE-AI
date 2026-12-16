@@ -475,17 +475,17 @@ export function AiAssistantPage() {
         whatHappensNext="Private citizen holdings & uploaded files stay inside your backend session (never sent to Gemini), while general queries return source-cited answers."
       />
 
-      {/* AI Capability & Strict Privacy Intelligence Strip */}
-      <div className="rounded-2xl border border-slate-800 bg-[#0b1220] lt-survey-grid-dark p-4 text-slate-100 shadow-card">
+      {/* Bright AI Capability & Strict Privacy Intelligence Strip */}
+      <div className="rounded-2xl border border-blue-200/80 bg-gradient-to-r from-blue-50 via-cyan-50/80 to-emerald-50 p-4 text-slate-800 shadow-card">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex items-start sm:items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/40 grid place-items-center text-emerald-300 shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-white border border-emerald-200 grid place-items-center text-emerald-700 shrink-0 shadow-xs">
               <ShieldCheck size={18} />
             </div>
-            <div className="text-xs leading-relaxed text-slate-200">
-              <span className="font-bold text-white">Strict Privacy Isolation:</span> Personal land records,
+            <div className="text-xs leading-relaxed text-slate-700">
+              <span className="font-bold text-slate-900">Strict Privacy Isolation:</span> Personal land records,
               citizens&apos; holdings &amp; uploaded OCR text stay strictly inside your local backend session and are{" "}
-              <span className="text-emerald-300 font-semibold">never transmitted</span> automatically to Gemini AI.
+              <span className="text-emerald-700 font-semibold">never transmitted</span> automatically to Gemini AI.
             </div>
           </div>
 
@@ -496,16 +496,16 @@ export function AiAssistantPage() {
                 ? `Gemini (${statusInfo.model})`
                 : "Offline RAG Active"}
             </Badge>
-            <Badge variant="teal">
+            <Badge variant="blue">
               Official RAG ({sources.length || 4} Sources)
             </Badge>
             {docCaps ? (
-              <Badge variant={docCaps.ocr?.tesseract_available || docCaps.ocr?.rapidocr_available ? "teal" : "neutral"}>
+              <Badge variant={docCaps.ocr?.tesseract_available || docCaps.ocr?.rapidocr_available ? "cyan" : "neutral"}>
                 <ScanText size={11} />
                 {docCaps.ocr?.tesseract_available || docCaps.ocr?.rapidocr_available ? "OCR Ready" : "OCR Offline"}
               </Badge>
             ) : null}
-            <Badge variant="gold">
+            <Badge variant="violet">
               <Languages size={11} />
               {language === "ta" ? "தமிழ்" : language === "en" ? "EN" : "EN + தமிழ் Auto"}
             </Badge>
@@ -617,8 +617,8 @@ export function AiAssistantPage() {
             {/* Workspace Sub-header */}
             <div className="px-5 py-3.5 border-b border-slate-200 bg-slate-50/80 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#0b1220] text-emerald-400 grid place-items-center shrink-0">
-                  <Bot size={17} />
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 via-teal-600 to-emerald-500 text-white grid place-items-center shrink-0 shadow-xs">
+                  <Bot size={18} />
                 </div>
                 <div>
                   <div className="text-sm font-bold text-slate-900">Ask LandTrace AI Assistant</div>
@@ -724,7 +724,7 @@ export function AiAssistantPage() {
                     <div
                       className={`max-w-[92%] sm:max-w-[85%] rounded-2xl p-4 break-words overflow-hidden ${
                         m.role === "user"
-                          ? "bg-[#0b1220] text-white shadow-card rounded-br-sm"
+                          ? "bg-gradient-to-br from-blue-600 via-teal-600 to-emerald-600 text-white shadow-card rounded-br-sm"
                           : "bg-white border border-slate-200 text-slate-800 shadow-card rounded-bl-sm space-y-3"
                       }`}
                     >

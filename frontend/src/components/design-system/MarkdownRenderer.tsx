@@ -81,10 +81,10 @@ export function MarkdownRenderer({
       blocks.push(
         <div
           key={`code-${idx}`}
-          className="my-2 rounded-xl border border-slate-800 bg-[#0b1220] text-slate-100 overflow-hidden"
+          className="my-2 rounded-xl border border-blue-200 bg-slate-50 text-slate-800 overflow-hidden"
         >
           {lang ? (
-            <div className="px-3 py-1 bg-slate-900/90 border-b border-slate-800 text-[10px] font-mono uppercase tracking-wider text-emerald-400">
+            <div className="px-3 py-1 bg-blue-50/80 border-b border-blue-200 text-[10px] font-mono uppercase tracking-wider text-blue-700 font-semibold">
               {lang}
             </div>
           ) : null}

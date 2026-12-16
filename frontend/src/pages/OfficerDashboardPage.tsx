@@ -173,14 +173,14 @@ export function OfficerDashboardPage() {
             label="Pending Verifications"
             value={stats?.pending_document_verifications ?? 0}
             meta="Awaiting field & document review"
-            accent="amber"
+            accent="blue"
             icon={<FileSearch size={15} />}
           />
           <KpiTile
             label="Assigned Requests"
             value={stats?.assigned_requests ?? 0}
             meta="Cases currently under your desk"
-            accent="gold"
+            accent="violet"
             icon={<UserCheck size={15} />}
           />
           <KpiTile

@@ -218,8 +218,8 @@ export function ProfileSettingsPage() {
                       onClick={() => handleLanguageChange(opt.id)}
                       className={`px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition-colors ${
                         preferredLang === opt.id
-                          ? "bg-emerald-600 text-white border-emerald-600"
-                          : "bg-white text-slate-700 border-slate-200 hover:border-slate-300"
+                          ? "bg-gradient-to-r from-blue-600 to-emerald-600 text-white border-transparent shadow-xs"
+                          : "bg-white text-slate-700 border-slate-200 hover:border-blue-300"
                       }`}
                     >
                       {opt.label}

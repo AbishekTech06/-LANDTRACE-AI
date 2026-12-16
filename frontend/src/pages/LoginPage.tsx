@@ -68,14 +68,14 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-[#f8fafc] text-slate-900">
-      {/* Architectural Left Brand Panel */}
-      <aside className="lg:col-span-5 xl:col-span-5 bg-[#0b1220] text-slate-100 border-b lg:border-b-0 lg:border-r border-slate-800 lt-survey-grid-dark p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-[#f8fbff] text-slate-900">
+      {/* Bright Geospatial Brand Panel */}
+      <aside className="lg:col-span-5 xl:col-span-5 bg-gradient-to-br from-blue-50 via-[#f4f9ff] to-emerald-50 text-slate-900 border-b lg:border-b-0 lg:border-r border-blue-200/70 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
         <CadastralMapIllustration />
       </aside>
 
       {/* Elevated Sign-In Form Workspace */}
-      <main className="lg:col-span-7 xl:col-span-7 flex flex-col justify-center px-4 sm:px-8 lg:px-14 py-10">
+      <main className="lg:col-span-7 xl:col-span-7 flex flex-col justify-center px-4 sm:px-8 lg:px-14 py-10 bg-white">
         <div className="w-full max-w-md mx-auto space-y-6">
           <div className="flex items-center justify-between text-xs font-medium text-slate-500">
             <Link

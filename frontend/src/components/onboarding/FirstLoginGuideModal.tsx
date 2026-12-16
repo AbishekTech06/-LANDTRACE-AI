@@ -73,19 +73,19 @@ export function FirstLoginGuideModal({ open, userName, onClose }: FirstLoginGuid
       }}
     >
       <div className="w-full max-w-2xl rounded-2xl border border-slate-200 bg-white shadow-elevated overflow-hidden lt-page-enter">
-        <div className="p-5 border-b border-slate-800 bg-[#0b1220] lt-survey-grid-dark text-white flex items-start justify-between gap-4">
+        <div className="p-6 border-b border-blue-200/50 bg-gradient-to-r from-blue-600 via-teal-600 to-emerald-600 text-white flex items-start justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white grid place-items-center shrink-0 shadow-sm">
-              <Compass size={20} />
+            <div className="w-11 h-11 rounded-xl bg-white/15 border border-white/25 text-white grid place-items-center shrink-0 backdrop-blur-sm">
+              <Compass size={22} />
             </div>
             <div>
-              <div className="text-[11px] font-mono uppercase tracking-wider text-emerald-400">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-cyan-100">
                 LandTrace AI Workspace Onboarding
               </div>
               <h2 id="onboarding-title" className="text-lg font-bold text-white mt-0.5">
                 Welcome to LandTrace AI{userName ? `, ${userName}` : ""}
               </h2>
-              <p className="text-xs text-slate-300 mt-0.5">
+              <p className="text-xs text-blue-50 mt-0.5">
                 Quick guide to getting started with your land records, documents, GIS maps, and AI assistant.
               </p>
             </div>
@@ -94,7 +94,7 @@ export function FirstLoginGuideModal({ open, userName, onClose }: FirstLoginGuid
             type="button"
             aria-label="Close guide modal"
             onClick={() => onClose(true)}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="p-1.5 rounded-lg bg-white/15 border border-white/20 text-white hover:bg-white/25 transition-colors cursor-pointer"
           >
             <X size={18} />
           </button>

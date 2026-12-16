@@ -1,7 +1,15 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { Loader2 } from "lucide-react";
 
-export type ButtonVariant = "primary" | "gold" | "secondary" | "ghost" | "danger";
+export type ButtonVariant =
+  | "primary"
+  | "blue"
+  | "teal"
+  | "violet"
+  | "gold"
+  | "secondary"
+  | "ghost"
+  | "danger";
 export type ButtonSize = "md" | "sm";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

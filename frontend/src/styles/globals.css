@@ -53,7 +53,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--lt-emerald-500);
+    outline: 2px solid var(--lt-blue-600);
     outline-offset: 2px;
   }
 }
@@ -63,23 +63,51 @@
 }
 
 .lt-survey-grid {
+  background-color: #f8fbff;
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
-  background-size: 28px 28px;
+    radial-gradient(at 8% 0%, rgba(37, 99, 235, 0.055) 0px, transparent 50%),
+    radial-gradient(at 92% 6%, rgba(16, 185, 129, 0.06) 0px, transparent 48%),
+    radial-gradient(at 55% 95%, rgba(139, 92, 246, 0.045) 0px, transparent 52%),
+    linear-gradient(to right, rgba(37, 99, 235, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.038) 1px, transparent 1px);
+  background-size: auto, auto, auto, 30px 30px, 30px 30px;
 }
 
+/* Kept class name for backward compatibility, updated to luminous bright mesh */
 .lt-survey-grid-dark {
+  background-color: #f4f9ff;
   background-image:
-    linear-gradient(to right, rgba(16, 185, 129, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(16, 185, 129, 0.08) 1px, transparent 1px);
-  background-size: 32px 32px;
+    radial-gradient(at 15% 15%, rgba(37, 99, 235, 0.09) 0px, transparent 52%),
+    radial-gradient(at 85% 20%, rgba(16, 185, 129, 0.1) 0px, transparent 50%),
+    radial-gradient(at 70% 85%, rgba(139, 92, 246, 0.08) 0px, transparent 50%),
+    linear-gradient(to right, rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
+  background-size: auto, auto, auto, 32px 32px, 32px 32px;
+}
+
+.lt-hero-mesh {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(37, 99, 235, 0.1) 0%, transparent 42%),
+    radial-gradient(circle at 86% 14%, rgba(6, 182, 212, 0.1) 0%, transparent 38%),
+    radial-gradient(circle at 74% 82%, rgba(16, 185, 129, 0.09) 0%, transparent 40%),
+    radial-gradient(circle at 38% 88%, rgba(139, 92, 246, 0.08) 0%, transparent 38%),
+    linear-gradient(to right, rgba(37, 99, 235, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.035) 1px, transparent 1px);
+  background-size: auto, auto, auto, auto, 36px 36px, 36px 36px;
+}
+
+.lt-gradient-text {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0891b2 48%, #059669 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @keyframes lt-fade-slide-up {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -87,25 +115,39 @@
   }
 }
 
+@keyframes lt-float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
 .lt-page-enter {
   animation: lt-fade-slide-up var(--lt-duration-base) var(--lt-ease-out);
 }
 
-/* Enterprise Scrollbar */
+.lt-float-slow {
+  animation: lt-float-slow 5s ease-in-out infinite;
+}
+
+/* Enterprise Light Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--lt-bg-elevated);
+  background: #f1f5f9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--lt-border-default);
-  border-radius: var(--lt-radius-pill);
+  background: #cbd5e1;
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--lt-border-strong);
+  background: #94a3b8;
 }

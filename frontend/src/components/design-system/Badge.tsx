@@ -2,11 +2,13 @@ import type { ReactNode } from "react";
 
 export type BadgeVariant =
   | "neutral"
+  | "blue"
   | "emerald"
   | "gold"
   | "forest"
   | "teal"
   | "cyan"
+  | "violet"
   | "amber"
   | "rose"
   | "navy";
