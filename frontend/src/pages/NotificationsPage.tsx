@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { Bell, CheckCheck, CheckCircle2 } from "lucide-react";
 import { Badge, Button, Card } from "../components/design-system";
 import { EmptyState } from "../components/dashboard/DashboardStates";
@@ -120,40 +121,52 @@ export function NotificationsPage() {
       ) : null}
 
       <Card
+        elevated3d
         eyebrow="ALERT LOG"
         title={`Notifications (${total})`}
         description={`${unreadCount} unread in current view`}
         actions={
-          <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
+          <label className="inline-flex items-center gap-2 text-xs font-medium text-[#F8FAF5] cursor-pointer">
             <input
               type="checkbox"
               checked={unreadOnly}
               onChange={(e) => setUnreadOnly(e.target.checked)}
-              className="accent-emerald-600"
+              className="accent-[#10B981]"
             />
             <span>Unread only</span>
           </label>
         }
       >
         <div className="flex flex-wrap gap-1.5 mb-4">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => setCategoryFilter(cat.id)}
-              className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
-                categoryFilter === cat.id
-                  ? "bg-gradient-to-r from-blue-600 to-emerald-600 text-white border-transparent shadow-xs"
-                  : "bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-300"
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
+          {CATEGORIES.map((cat) => {
+            const active = categoryFilter === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setCategoryFilter(cat.id)}
+                className={`relative px-3 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                  active
+                    ? "text-[#042419] font-semibold border-transparent"
+                    : "bg-[#071D16]/75 text-[#A7B8AC] border-[#D4AF37]/25 hover:border-[#D4AF37] hover:text-[#F5D77A]"
+                }`}
+              >
+                {active ? (
+                  <motion.span
+                    layoutId="notif-cat-pill"
+                    transition={{ type: "spring", stiffness: 450, damping: 32 }}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-full bg-[#10B981] lt-3d-pill -z-0"
+                  />
+                ) : null}
+                <span className="relative z-10">{cat.label}</span>
+              </button>
+            );
+          })}
         </div>
 
         {loading ? (
-          <div className="text-xs text-slate-500 py-4">Loading notifications...</div>
+          <div className="text-xs text-[#A7B8AC] py-4">Loading notifications...</div>
         ) : visible.length === 0 ? (
           <EmptyState
             icon={<Bell size={20} />}
@@ -167,20 +180,20 @@ export function NotificationsPage() {
                 key={item.id}
                 className={`rounded-xl border p-4 flex flex-wrap items-start justify-between gap-3 transition-colors ${
                   item.is_read
-                    ? "border-slate-200 bg-white text-slate-600"
-                    : "border-emerald-300 bg-emerald-50/50 text-slate-900 shadow-xs"
+                    ? "border-[#D4AF37]/20 bg-[#071D16]/65 text-[#A7B8AC]"
+                    : "border-[#10B981]/45 bg-[#10382A] text-[#F8FAF5] shadow-xs"
                 }`}
               >
                 <div className="space-y-1 min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-sm font-semibold text-slate-900">{item.title}</span>
+                    <span className="text-sm font-semibold text-[#F8FAF5]">{item.title}</span>
                     <Badge variant={item.is_read ? "neutral" : "emerald"}>
                       {item.category.toUpperCase()}
                     </Badge>
-                    {!item.is_read ? <Badge variant="teal">UNREAD</Badge> : null}
+                    {!item.is_read ? <Badge variant="gold">UNREAD</Badge> : null}
                   </div>
-                  <p className="text-xs leading-relaxed text-slate-700">{item.message}</p>
-                  <div className="text-[11px] font-mono text-slate-500">
+                  <p className="text-xs leading-relaxed text-[#A7B8AC]">{item.message}</p>
+                  <div className="text-[11px] font-mono text-[#F5D77A]">
                     {new Date(item.created_at).toLocaleString()}
                   </div>
                 </div>
@@ -198,7 +211,7 @@ export function NotificationsPage() {
               </div>
             ))}
 
-            <div className="flex items-center justify-between pt-3 border-t border-slate-100 text-xs text-slate-600">
+            <div className="flex items-center justify-between pt-3 border-t border-[#D4AF37]/18 text-xs text-[#A7B8AC]">
               <span className="font-mono">Page {page}</span>
               <div className="flex gap-2">
                 <Button

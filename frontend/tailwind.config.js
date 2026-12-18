@@ -20,6 +20,14 @@ export default {
           200: "#cce0d3",
           600: "#4b6b58",
         },
+        forest: {
+          deep: "#071D16",
+          rich: "#0B2B20",
+          ink: "#F8FAF5",
+          muted: "#A7B8AC",
+          gold: "#D4AF37",
+          champagne: "#F5D77A",
+        },
         surveygold: {
           50: "#fefce8",
           100: "#fef3c7",

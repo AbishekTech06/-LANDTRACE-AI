@@ -93,21 +93,21 @@ export function MultiDocumentComparisonPage() {
                 key={doc.id}
                 className={`flex items-start gap-3 rounded-xl border p-3 cursor-pointer transition-all ${
                   checked
-                    ? "border-emerald-600 bg-emerald-50"
-                    : "border-slate-200 bg-slate-50"
+                    ? "border-[#10B981] bg-[#10382A]"
+                    : "border-[#D4AF37]/22 bg-[#071D16]/75"
                 }`}
               >
                 <input
                   type="checkbox"
                   checked={checked}
                   onChange={() => toggleId(doc.id)}
-                  className="mt-0.5 accent-emerald-600"
+                  className="mt-0.5 accent-[#10B981]"
                 />
                 <div className="min-w-0">
-                  <div className="text-xs font-semibold text-slate-900 truncate">
+                  <div className="text-xs font-semibold text-[#F8FAF5] truncate">
                     #{doc.id} · {doc.original_filename || doc.file_name}
                   </div>
-                  <div className="text-[11px] font-mono text-slate-500 mt-0.5">
+                  <div className="text-[11px] font-mono text-[#A7B8AC] mt-0.5">
                     {(doc.predicted_document_type || doc.document_type).toUpperCase()}
                   </div>
                 </div>
@@ -133,7 +133,7 @@ export function MultiDocumentComparisonPage() {
 
             {result.summary.possible_duplicate_pairs.length > 0 ? (
               <div className="lt-alert lt-alert--gold">
-                <AlertTriangle size={16} className="shrink-0 mt-0.5 text-emerald-700" />
+                <AlertTriangle size={16} className="shrink-0 mt-0.5 text-amber-400" />
                 <div className="text-xs">
                   <strong>Possible Duplicate Detected:</strong>{" "}
                   {result.summary.possible_duplicate_pairs
@@ -143,9 +143,9 @@ export function MultiDocumentComparisonPage() {
               </div>
             ) : null}
 
-            <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <div className="overflow-x-auto rounded-xl border border-[#D4AF37]/25 bg-[#071D16]">
               <table className="w-full text-left text-xs border-collapse">
-                <thead className="bg-slate-50 text-slate-600 font-mono uppercase border-b border-slate-200">
+                <thead className="bg-[#0B2B20] text-[#F5D77A] font-mono uppercase border-b border-[#D4AF37]/25">
                   <tr>
                     <th className="p-3">Field</th>
                     <th className="p-3">Status</th>
@@ -156,23 +156,23 @@ export function MultiDocumentComparisonPage() {
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 bg-white">
+                <tbody className="divide-y divide-[#A7B8AC]/15 bg-[#071D16]">
                   {result.field_matrix.map((row) => (
                     <tr
                       key={row.field_key}
-                      className={row.status === "conflict" ? "bg-rose-50/70" : ""}
+                      className={row.status === "conflict" ? "bg-rose-950/35" : ""}
                     >
-                      <td className="p-3 font-semibold text-slate-900">{row.field_label}</td>
+                      <td className="p-3 font-semibold text-[#F8FAF5]">{row.field_label}</td>
                       <td className="p-3">
                         <Badge variant={STATUS_BADGE[row.status] ?? "neutral"}>
                           {row.status.replace("_", " ").toUpperCase()}
                         </Badge>
                       </td>
                       {row.entries.map((entry) => (
-                        <td key={entry.document_id} className="p-3 font-mono text-slate-800">
+                        <td key={entry.document_id} className="p-3 font-mono text-[#F8FAF5]">
                           <div>{entry.value || "—"}</div>
                           {entry.source_page ? (
-                            <div className="text-[10px] text-slate-500">
+                            <div className="text-[10px] text-[#A7B8AC]">
                               Page {entry.source_page}
                             </div>
                           ) : null}

@@ -20,13 +20,13 @@ import {
 } from "../services/api";
 
 const COLOR_TOKENS = [
-  { name: "Obsidian Void", cssVar: "--lt-bg-void", hex: "#05080c", role: "Base Canvas" },
-  { name: "Forest Green", cssVar: "--lt-forest-800", hex: "#0e3828", role: "Sovereign Terrain" },
-  { name: "Terrain Emerald", cssVar: "--lt-emerald-500", hex: "#10b981", role: "Verified Telemetry" },
-  { name: "Sovereign Gold", cssVar: "--lt-gold-400", hex: "#e5b84b", role: "Official Seal / Cadastre" },
-  { name: "Warm Ivory", cssVar: "--lt-ivory-50", hex: "#faf8f2", role: "Primary Typography" },
-  { name: "LiDAR Cyan", cssVar: "--lt-cyan-400", hex: "#22d3ee", role: "Sensor Overlay" },
-  { name: "Fallback Amber", cssVar: "--lt-amber-500", hex: "#f59e0b", role: "SQLite Fallback" },
+  { name: "Deep Forest", cssVar: "--lt-bg-canvas", hex: "#071D16", role: "Base Canvas" },
+  { name: "Rich Green", cssVar: "--lt-bg-surface", hex: "#0B2B20", role: "Glass Surfaces" },
+  { name: "Main Text", cssVar: "--lt-text-primary", hex: "#F8FAF5", role: "Primary Typography" },
+  { name: "Secondary Text", cssVar: "--lt-text-secondary", hex: "#A7B8AC", role: "Muted Labels" },
+  { name: "Emerald Trust", cssVar: "--lt-emerald-500", hex: "#10B981", role: "Primary Action / Verified" },
+  { name: "Metallic Gold", cssVar: "--lt-gold-400", hex: "#D4AF37", role: "Parcel Boundaries" },
+  { name: "Champagne Gold", cssVar: "--lt-gold-300", hex: "#F5D77A", role: "Selective Highlights" },
 ];
 
 export function DesignSystemWorkbench() {
@@ -128,12 +128,12 @@ export function DesignSystemWorkbench() {
         <section className="flex items-end justify-between flex-wrap gap-4">
           <div>
             <Badge variant="teal">FOUNDATION WORKBENCH · EPSG:4326</Badge>
-            <h1 className="text-2xl font-bold text-slate-900 mt-2.5">
+            <h1 className="text-2xl font-bold text-[#F8FAF5] mt-2.5">
               LandTrace AI Spatial Foundation
             </h1>
-            <p className="text-sm text-slate-600 mt-1 max-w-2xl">
+            <p className="text-sm text-[#A7B8AC] mt-1 max-w-2xl">
               Architecture console verifying FastAPI spatial persistence, PostgreSQL + PostGIS readiness, and the
-              Sovereign LandTrace UI design system.
+              Luminous 3D Cadastral UI design system.
             </p>
           </div>
           <div className="flex gap-2.5 items-center flex-wrap">
@@ -202,33 +202,33 @@ export function DesignSystemWorkbench() {
                     const points = wktToSvgPoints(parcel.geometry);
                     return (
                       <div key={parcel.id} className="lt-parcel-row">
-                        <div className="w-[76px] h-[64px] rounded-xl bg-gradient-to-br from-blue-50 via-cyan-50 to-emerald-50 border border-blue-200 grid place-items-center">
+                        <div className="w-[76px] h-[64px] rounded-xl bg-[#071D16] border border-[#D4AF37]/35 grid place-items-center">
                           <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
                             {points ? (
                               <polygon
                                 points={points}
-                                fill="rgba(37, 99, 235, 0.16)"
-                                stroke="#059669"
+                                fill="rgba(16, 185, 129, 0.24)"
+                                stroke="#D4AF37"
                                 strokeWidth="1.9"
                               />
                             ) : (
-                              <circle cx="32" cy="32" r="5" fill="#2563eb" />
+                              <circle cx="32" cy="32" r="5" fill="#D4AF37" />
                             )}
                           </svg>
                         </div>
 
                         <div>
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="lt-mono text-xs font-semibold text-emerald-700">
+                            <span className="lt-mono text-xs font-semibold text-[#F5D77A]">
                               {parcel.parcel_code}
                             </span>
-                            <strong className="text-sm text-slate-900">{parcel.title}</strong>
+                            <strong className="text-sm text-[#F8FAF5]">{parcel.title}</strong>
                           </div>
-                          <div className="text-xs text-slate-600 mt-0.5">
+                          <div className="text-xs text-[#A7B8AC] mt-0.5">
                             {parcel.region} · {parcel.area_hectares.toFixed(2)} ha · NDVI {parcel.ndvi_score.toFixed(2)}
                           </div>
                           {parcel.centroid_lat !== null && parcel.centroid_lng !== null ? (
-                            <div className="lt-mono text-[11px] text-slate-500 mt-1">
+                            <div className="lt-mono text-[11px] text-[#A7B8AC] mt-1">
                               Centroid: {parcel.centroid_lat.toFixed(4)}°, {parcel.centroid_lng.toFixed(4)}°
                             </div>
                           ) : null}
@@ -331,7 +331,7 @@ export function DesignSystemWorkbench() {
                     {submitting ? "Persisting..." : "Persist Parcel"}
                   </Button>
                   {submitMsg ? (
-                    <span className="lt-mono text-xs text-emerald-700 font-medium">
+                    <span className="lt-mono text-xs text-[#10B981] font-medium">
                       {submitMsg}
                     </span>
                   ) : null}
@@ -342,16 +342,20 @@ export function DesignSystemWorkbench() {
         ) : (
           <div style={{ display: "grid", gap: "20px" }}>
             <Card
+              elevated3d
               eyebrow="COLOR TOKENS"
-              title="Obsidian Cartographic Palette"
+              title="Luminous 3D Cadastral Palette"
               description="Click any swatch to copy its CSS custom property reference."
             >
+              <p className="text-xs text-[#A7B8AC] mb-3">
+                Migrated cleanly from the legacy <span className="font-medium text-[#F5D77A]">Obsidian Cartographic Palette</span> to Forest &amp; Gold tokens.
+              </p>
               <div className="lt-swatch-grid">
                 {COLOR_TOKENS.map((token) => (
                   <button
                     key={token.cssVar}
                     type="button"
-                    className="lt-swatch"
+                    className="lt-swatch lt-3d-card w-full"
                     onClick={() => void handleCopyToken(token.cssVar)}
                   >
                     <div className="lt-swatch-color" style={{ backgroundColor: token.hex }} />
@@ -359,12 +363,12 @@ export function DesignSystemWorkbench() {
                       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }}>
                         <strong style={{ fontSize: "13px" }}>{token.name}</strong>
                         {copiedToken === token.cssVar ? (
-                          <Check size={13} className="text-emerald-600" />
+                          <Check size={13} className="text-[#10B981]" />
                         ) : (
-                          <Copy size={12} className="text-slate-400" />
+                          <Copy size={12} className="text-[#A7B8AC]" />
                         )}
                       </div>
-                      <div className="lt-mono text-[11px] text-slate-600 mt-1">
+                      <div className="lt-mono text-[11px] text-[#A7B8AC] mt-1">
                         {token.hex} · {token.role}
                       </div>
                     </div>
@@ -403,18 +407,18 @@ export function DesignSystemWorkbench() {
               >
                 <div className="grid gap-3">
                   <div>
-                    <div className="lt-mono text-[11px] text-slate-500">
+                    <div className="lt-mono text-[11px] text-[#A7B8AC]">
                       DISPLAY · PLUS JAKARTA SANS
                     </div>
-                    <div className="text-xl font-bold text-slate-900">
+                    <div className="text-xl font-bold text-[#F8FAF5]">
                       Watershed Canopy Telemetry
                     </div>
                   </div>
                   <div>
-                    <div className="lt-mono text-[11px] text-slate-500">
+                    <div className="lt-mono text-[11px] text-[#A7B8AC]">
                       MONO · JETBRAINS MONO (TABULAR)
                     </div>
-                    <div className="lt-mono text-sm text-emerald-700 font-medium">
+                    <div className="lt-mono text-sm text-[#F5D77A] font-medium">
                       45.5300° N, 122.4100° W · SRID 4326 · NDVI +0.784
                     </div>
                   </div>

@@ -69,7 +69,7 @@ export function VerificationReportPage() {
       {report ? (
         <div className="space-y-5">
           <div className="lt-alert lt-alert--gold" role="note">
-            <ShieldAlert size={17} className="shrink-0 mt-0.5 text-emerald-700" />
+            <ShieldAlert size={17} className="shrink-0 mt-0.5 text-amber-400" />
             <span className="text-xs md:text-sm">
               {report.official_verification_status.ai_determination_disclaimer}
             </span>
@@ -77,22 +77,22 @@ export function VerificationReportPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             <Card eyebrow="OCR SUMMARY" title="Recognition Telemetry">
-              <div className="space-y-2 text-xs">
+              <div className="space-y-2 text-xs text-[#A7B8AC]">
                 <div>
                   Status:{" "}
-                  <strong className="font-mono text-emerald-700">
+                  <strong className="font-mono text-[#10B981]">
                     {String(report.ocr_summary.processing_status).toUpperCase()}
                   </strong>
                 </div>
                 <div>
                   Engine:{" "}
-                  <span className="font-mono text-slate-800">
+                  <span className="font-mono text-[#F8FAF5]">
                     {String(report.ocr_summary.ocr_engine)}
                   </span>
                 </div>
                 <div>
                   Average Confidence:{" "}
-                  <span className="font-mono text-emerald-700">
+                  <span className="font-mono text-[#F5D77A]">
                     {Math.round(Number(report.ocr_summary.average_ocr_confidence || 0) * 100)}%
                   </span>
                 </div>
@@ -106,7 +106,7 @@ export function VerificationReportPage() {
                     .replace(/_/g, " ")
                     .toUpperCase()}
                 </Badge>
-                <p className="text-slate-700">
+                <p className="text-[#A7B8AC]">
                   {String(report.classification_summary.explanation || "—")}
                 </p>
               </div>
@@ -119,9 +119,9 @@ export function VerificationReportPage() {
                     .replace(/_/g, " ")
                     .toUpperCase()}
                 </Badge>
-                <div className="text-slate-600">
+                <div className="text-[#A7B8AC]">
                   Review Actions Recorded:{" "}
-                  <span className="font-mono text-slate-900">
+                  <span className="font-mono text-[#F8FAF5]">
                     {report.official_verification_status.review_history.length}
                   </span>
                 </div>
@@ -132,12 +132,12 @@ export function VerificationReportPage() {
           <Card
             eyebrow="STRUCTURED FIELDS"
             title="Extracted & Corrected Land Attributes"
-            actions={<FileSpreadsheet size={16} className="text-emerald-700" />}
+            actions={<FileSpreadsheet size={16} className="text-[#F5D77A]" />}
           >
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 font-mono text-slate-600 uppercase">
+                  <tr className="border-b border-[#D4AF37]/25 font-mono text-[#F5D77A] uppercase">
                     <th className="py-2 pr-3">Field</th>
                     <th className="py-2 pr-3">Effective Value</th>
                     <th className="py-2 pr-3">Original OCR</th>
@@ -145,16 +145,16 @@ export function VerificationReportPage() {
                     <th className="py-2">Page</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200/70">
+                <tbody className="divide-y divide-[#A7B8AC]/15">
                   {report.extracted_fields.map((f, idx) => (
                     <tr key={idx}>
-                      <td className="py-2.5 pr-3 font-semibold text-slate-800">
+                      <td className="py-2.5 pr-3 font-semibold text-[#F8FAF5]">
                         {String(f.field_label)}
                       </td>
-                      <td className="py-2.5 pr-3 font-mono font-semibold text-emerald-700">
+                      <td className="py-2.5 pr-3 font-mono font-semibold text-[#10B981]">
                         {f.effective_value ? String(f.effective_value) : "null"}
                       </td>
-                      <td className="py-2.5 pr-3 font-mono text-slate-500">
+                      <td className="py-2.5 pr-3 font-mono text-[#A7B8AC]">
                         {f.original_ocr_value ? String(f.original_ocr_value) : "null"}
                       </td>
                       <td className="py-2.5 pr-3 font-mono">

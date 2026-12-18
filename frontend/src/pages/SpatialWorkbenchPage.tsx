@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { motion } from "framer-motion";
 import L from "leaflet";
 import {
   AlertTriangle,
@@ -17,7 +18,7 @@ import { statusBadgeVariant } from "../components/dashboard/DashboardStates";
 import { ModuleGuideBanner } from "../components/dashboard/ModuleGuideBanner";
 import { useAuth } from "../context/AuthContext";
 import { DashboardShell } from "../layouts/DashboardShell";
-import { wktToSvgPoints } from "../lib/wktPreview";
+import { wktToIsometricSvg, wktToSvgPoints } from "../lib/wktPreview";
 import {
   calculateSpatialDistance,
   checkPointInPolygon,
@@ -413,6 +414,7 @@ export function SpatialWorkbenchPage() {
   };
 
   const wktSvgPreview = wktInput.trim() ? wktToSvgPoints(wktInput.trim()) : "";
+  const wktIsoPreview = wktInput.trim() ? wktToIsometricSvg(wktInput.trim()) : null;
 
   return (
     <DashboardShell
@@ -421,60 +423,38 @@ export function SpatialWorkbenchPage() {
       breadcrumb="Spatial Workbench"
       actions={
         <div className="lt-nav-tabs flex-wrap" role="tablist" aria-label="Spatial operations">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "validate"}
-            className={`lt-nav-tab ${activeTab === "validate" ? "is-active" : ""}`}
-            onClick={() => setActiveTab("validate")}
-          >
-            Boundary & Area Check
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "geojson"}
-            className={`lt-nav-tab ${activeTab === "geojson" ? "is-active" : ""}`}
-            onClick={() => setActiveTab("geojson")}
-          >
-            GeoJSON Import
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "distance"}
-            className={`lt-nav-tab ${activeTab === "distance" ? "is-active" : ""}`}
-            onClick={() => setActiveTab("distance")}
-          >
-            Distance
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "pip"}
-            className={`lt-nav-tab ${activeTab === "pip" ? "is-active" : ""}`}
-            onClick={() => setActiveTab("pip")}
-          >
-            Point-in-Polygon
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "query"}
-            className={`lt-nav-tab ${activeTab === "query" ? "is-active" : ""}`}
-            onClick={() => setActiveTab("query")}
-          >
-            Parcel Overlap Check
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "match"}
-            className={`lt-nav-tab ${activeTab === "match" ? "is-active" : ""}`}
-            onClick={() => setActiveTab("match")}
-          >
-            Document Matcher
-          </button>
+          {(
+            [
+              { id: "validate", label: "Boundary & Area Check" },
+              { id: "geojson", label: "GeoJSON Import" },
+              { id: "distance", label: "Distance" },
+              { id: "pip", label: "Point-in-Polygon" },
+              { id: "query", label: "Parcel Overlap Check" },
+              { id: "match", label: "Document Matcher" },
+            ] as const
+          ).map((tab) => {
+            const isSel = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isSel}
+                className={`lt-nav-tab relative z-10 ${isSel ? "is-active" : ""}`}
+                onClick={() => setActiveTab(tab.id)}
+              >
+                {isSel ? (
+                  <motion.span
+                    layoutId="workbench-tab-pill"
+                    transition={{ type: "spring", stiffness: 450, damping: 32 }}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-[7px] bg-[#10B981]/20 border border-[#D4AF37]/35 shadow-xs -z-10"
+                  />
+                ) : null}
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
       }
     >
@@ -515,7 +495,7 @@ export function SpatialWorkbenchPage() {
                         );
                         setDeclaredAcres("5.34");
                       }}
-                      className="text-xs font-medium text-emerald-700 hover:underline"
+                      className="text-xs font-medium text-[#F5D77A] hover:underline"
                     >
                       Insert Sample Polygon Input
                     </button>
@@ -554,7 +534,7 @@ export function SpatialWorkbenchPage() {
               </form>
 
               {wktResult ? (
-                <div className="mt-5 pt-5 border-t border-slate-200 space-y-4">
+                <div className="mt-5 pt-5 border-t border-[#D4AF37]/15 space-y-4">
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <Badge variant={wktResult.projected_metrics.is_valid ? "emerald" : "rose"}>
                       {wktResult.projected_metrics.is_valid ? "VALID BOUNDARY" : "INVALID GEOMETRY"} · {wktResult.projected_metrics.validity_reason}
@@ -565,45 +545,45 @@ export function SpatialWorkbenchPage() {
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                    <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                      <div className="text-slate-500">Area (Acres)</div>
-                      <div className="text-base font-bold text-slate-900 mt-0.5 font-mono">
+                    <div className="rounded-lg border border-[#D4AF37]/20 bg-[#071D16]/60 p-3">
+                      <div className="text-[#A7B8AC]">Area (Acres)</div>
+                      <div className="text-base font-bold text-[#F8FAF5] mt-0.5 font-mono">
                         {wktResult.projected_metrics.area_acres.toFixed(4)}
                       </div>
                     </div>
-                    <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                      <div className="text-slate-500">Area (Hectares)</div>
-                      <div className="text-base font-bold text-emerald-700 mt-0.5 font-mono">
+                    <div className="rounded-lg border border-[#D4AF37]/20 bg-[#071D16]/60 p-3">
+                      <div className="text-[#A7B8AC]">Area (Hectares)</div>
+                      <div className="text-base font-bold text-[#10B981] mt-0.5 font-mono">
                         {wktResult.projected_metrics.area_hectares.toFixed(4)}
                       </div>
                     </div>
-                    <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                      <div className="text-slate-500">Area (Sq. Meters)</div>
-                      <div className="text-base font-bold text-slate-800 mt-0.5 font-mono">
+                    <div className="rounded-lg border border-[#D4AF37]/20 bg-[#071D16]/60 p-3">
+                      <div className="text-[#A7B8AC]">Area (Sq. Meters)</div>
+                      <div className="text-base font-bold text-[#F8FAF5] mt-0.5 font-mono">
                         {wktResult.projected_metrics.area_sq_meters.toLocaleString()}
                       </div>
                     </div>
-                    <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                      <div className="text-slate-500">Perimeter (Meters)</div>
-                      <div className="text-base font-bold text-slate-800 mt-0.5 font-mono">
+                    <div className="rounded-lg border border-[#D4AF37]/20 bg-[#071D16]/60 p-3">
+                      <div className="text-[#A7B8AC]">Perimeter (Meters)</div>
+                      <div className="text-base font-bold text-[#F8FAF5] mt-0.5 font-mono">
                         {wktResult.projected_metrics.perimeter_meters.toFixed(2)} m
                       </div>
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <div className="text-xs font-semibold text-slate-700">
+                    <div className="text-xs font-semibold text-[#F8FAF5]">
                       Analysis Summary ({wktResult.issues.length} issue(s))
                     </div>
                     {wktResult.issues.length === 0 ? (
-                      <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800 flex items-center gap-2">
+                      <div className="rounded-lg border border-[#10B981]/30 bg-[#10B981]/15 p-3 text-xs text-emerald-300 flex items-center gap-2">
                         <CheckCircle2 size={14} /> No area discrepancies or boundary overlaps found.
                       </div>
                     ) : (
                       wktResult.issues.map((issue, idx) => (
                         <div
                           key={`${issue.issue_type}-${idx}`}
-                          className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs space-y-1 text-amber-900"
+                          className="rounded-lg border border-amber-500/35 bg-amber-950/40 p-3 text-xs space-y-1 text-amber-200"
                         >
                           <div className="flex items-center justify-between">
                             <span className="font-mono font-semibold">
@@ -643,7 +623,7 @@ export function SpatialWorkbenchPage() {
                   />
                   <button
                     type="button"
-                    className="text-emerald-700 hover:underline font-medium"
+                    className="text-[#F5D77A] hover:underline font-medium"
                     onClick={() =>
                       setGeoJsonText(
                         JSON.stringify(
@@ -690,12 +670,12 @@ export function SpatialWorkbenchPage() {
                   Validate & Process GeoJSON
                 </Button>
                 {geoResult ? (
-                  <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 space-y-1">
-                    <div className="font-semibold text-emerald-900">
+                  <div className="rounded-lg border border-[#10B981]/30 bg-[#10B981]/15 p-3 space-y-1">
+                    <div className="font-semibold text-emerald-300">
                       Valid: {String(geoResult.projected_metrics.is_valid)} · Area:{" "}
                       {geoResult.projected_metrics.area_acres.toFixed(3)} ac ({geoResult.projected_metrics.area_hectares.toFixed(3)} ha)
                     </div>
-                    <div className="font-mono text-[11px] text-slate-700 break-all">
+                    <div className="font-mono text-[11px] text-[#A7B8AC] break-all">
                       WKT: {geoResult.wkt}
                     </div>
                   </div>
@@ -734,7 +714,7 @@ export function SpatialWorkbenchPage() {
                   Compute Distance
                 </Button>
                 {distResult ? (
-                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-1">
+                  <div className="rounded-lg border border-[#D4AF37]/20 bg-[#071D16]/60 p-3 space-y-1 text-[#F8FAF5]">
                     <div>Geodesic Distance: <b>{distResult.centroid_geodesic_meters} m</b></div>
                     <div>UTM Projected Distance: <b>{distResult.boundary_distance_meters} m ({distResult.boundary_distance_km} km)</b></div>
                   </div>
@@ -765,14 +745,14 @@ export function SpatialWorkbenchPage() {
                   Check Location Inside Parcels
                 </Button>
                 {pipResult ? (
-                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-1">
-                    <div className="font-semibold text-slate-900">
+                  <div className="rounded-lg border border-[#D4AF37]/20 bg-[#071D16]/60 p-3 space-y-1">
+                    <div className="font-semibold text-[#F8FAF5]">
                       {pipResult.inside_target_polygon
                         ? `Matched ${pipResult.matched_parcels.length} parcel boundary`
                         : "Point falls outside your saved parcel boundaries"}
                     </div>
                     {pipResult.matched_parcels.map((m) => (
-                      <div key={m.parcel_id} className="text-emerald-700 font-medium">
+                      <div key={m.parcel_id} className="text-[#10B981] font-medium">
                         {m.survey_number} — {m.title} ({m.village}, {m.district})
                       </div>
                     ))}
@@ -802,7 +782,7 @@ export function SpatialWorkbenchPage() {
                     <Button type="submit" variant="secondary" size="sm">Check Intersection</Button>
                   </form>
                   {interResult ? (
-                    <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs">
+                    <div className="mt-3 rounded-lg border border-[#D4AF37]/20 bg-[#071D16]/60 p-3 text-xs text-[#F8FAF5]">
                       {interResult.intersects
                         ? `Overlaps by ${interResult.intersection_area_sq_meters} m² (${interResult.intersection_area_acres} ac · ${interResult.percent_of_a}% of Parcel A)`
                         : "No geometric intersection detected between selected parcels."}
@@ -824,7 +804,7 @@ export function SpatialWorkbenchPage() {
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="relative">
-                    <Search size={14} className="absolute left-3 top-3 text-slate-400" />
+                    <Search size={14} className="absolute left-3 top-3 text-[#A7B8AC]" />
                     <input
                       className="lt-input pl-9"
                       placeholder="Search survey number or village..."
@@ -851,11 +831,11 @@ export function SpatialWorkbenchPage() {
                   <div className="h-28 rounded-lg lt-shimmer" />
                 ) : parcels.length === 0 ? (
                   <div className="lt-empty-panel space-y-2">
-                    <Layers size={22} className="mx-auto text-emerald-600" />
-                    <div className="text-sm font-semibold text-slate-900">
+                    <Layers size={22} className="mx-auto text-[#F5D77A]" />
+                    <div className="text-sm font-semibold text-[#F8FAF5]">
                       No saved parcels found
                     </div>
-                    <p className="text-xs text-slate-600">
+                    <p className="text-xs text-[#A7B8AC]">
                       Register a parcel in Citizen Portfolio to check its boundary here.
                     </p>
                   </div>
@@ -870,18 +850,18 @@ export function SpatialWorkbenchPage() {
                           onClick={() => void handleInspectParcel(p)}
                           className={`w-full text-left rounded-lg border p-3 transition-colors ${
                             active
-                              ? "border-emerald-600 bg-emerald-50/40"
-                              : "border-slate-200 bg-white hover:border-slate-400"
+                              ? "border-[#10B981] bg-[#10B981]/15"
+                              : "border-[#D4AF37]/20 bg-[#071D16]/60 hover:border-[#D4AF37]/45"
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-mono text-xs font-semibold text-emerald-700">{p.survey_number}</span>
+                            <span className="font-mono text-xs font-semibold text-[#F5D77A]">{p.survey_number}</span>
                             <Badge variant={statusBadgeVariant(p.verification_status)}>
                               {p.verification_status.toUpperCase()}
                             </Badge>
                           </div>
-                          <div className="text-sm font-semibold text-slate-900 mt-1">{p.title}</div>
-                          <div className="text-xs text-slate-500 mt-0.5">
+                          <div className="text-sm font-semibold text-[#F8FAF5] mt-1">{p.title}</div>
+                          <div className="text-xs text-[#A7B8AC] mt-0.5">
                             {p.village}, {p.district}, {p.state} · {p.extent_acres.toFixed(2)} ac
                           </div>
                         </button>
@@ -891,29 +871,29 @@ export function SpatialWorkbenchPage() {
                 )}
 
                 {parcelAnalysis ? (
-                  <div className="pt-4 border-t border-slate-200 space-y-3 text-xs">
+                  <div className="pt-4 border-t border-[#D4AF37]/15 space-y-3 text-xs">
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-slate-800">
+                      <span className="font-semibold text-[#F8FAF5]">
                         Result Summary: {parcelAnalysis.parcel.survey_number}
                       </span>
                       <Badge variant="cyan">{parcelAnalysis.spatial_engine.spatial_engine_mode}</Badge>
                     </div>
                     <div className="grid grid-cols-3 gap-2.5">
-                      <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5">
-                        <div className="text-slate-500">Area</div>
-                        <div className="font-mono font-semibold text-slate-900 mt-0.5">
+                      <div className="rounded-lg border border-[#D4AF37]/20 bg-[#071D16]/60 p-2.5">
+                        <div className="text-[#A7B8AC]">Area</div>
+                        <div className="font-mono font-semibold text-[#F8FAF5] mt-0.5">
                           {parcelAnalysis.projected_metrics.area_acres.toFixed(3)} ac
                         </div>
                       </div>
-                      <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5">
-                        <div className="text-slate-500">Geometry</div>
-                        <div className="font-semibold text-emerald-700 mt-0.5">
+                      <div className="rounded-lg border border-[#D4AF37]/20 bg-[#071D16]/60 p-2.5">
+                        <div className="text-[#A7B8AC]">Geometry</div>
+                        <div className="font-semibold text-[#10B981] mt-0.5">
                           {parcelAnalysis.projected_metrics.is_valid ? "Valid" : "Invalid"}
                         </div>
                       </div>
-                      <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5">
-                        <div className="text-slate-500">Issues</div>
-                        <div className="font-mono font-semibold text-amber-700 mt-0.5">
+                      <div className="rounded-lg border border-[#D4AF37]/20 bg-[#071D16]/60 p-2.5">
+                        <div className="text-[#A7B8AC]">Issues</div>
+                        <div className="font-mono font-semibold text-amber-300 mt-0.5">
                           {parcelAnalysis.validation_issues.length}
                         </div>
                       </div>
@@ -933,9 +913,9 @@ export function SpatialWorkbenchPage() {
             >
               {documents.length === 0 ? (
                 <div className="lt-empty-panel space-y-2">
-                  <FileSearch size={22} className="mx-auto text-emerald-600" />
-                  <div className="text-sm font-semibold text-slate-900">No uploaded documents found</div>
-                  <p className="text-xs text-slate-600">
+                  <FileSearch size={22} className="mx-auto text-[#F5D77A]" />
+                  <div className="text-sm font-semibold text-[#F8FAF5]">No uploaded documents found</div>
+                  <p className="text-xs text-[#A7B8AC]">
                     Upload a document in Document Intelligence first, then return here to match it against saved map parcels.
                   </p>
                 </div>
@@ -961,9 +941,9 @@ export function SpatialWorkbenchPage() {
                   </div>
 
                   {matchBundle ? (
-                    <div className="space-y-3 text-xs pt-2 border-t border-slate-200">
+                    <div className="space-y-3 text-xs pt-2 border-t border-[#D4AF37]/15">
                       <div className="flex items-center justify-between flex-wrap gap-2">
-                        <span className="font-semibold text-slate-900">
+                        <span className="font-semibold text-[#F8FAF5]">
                           {matchBundle.document_filename}
                         </span>
                         <Badge variant={matchBundle.is_ambiguous ? "amber" : "emerald"}>
@@ -972,22 +952,22 @@ export function SpatialWorkbenchPage() {
                       </div>
 
                       {matchBundle.candidates.length === 0 ? (
-                        <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-slate-600">
+                        <div className="rounded-lg border border-[#D4AF37]/20 bg-[#071D16]/60 p-3 text-[#A7B8AC]">
                           No accessible map parcels matched the extracted survey or district metadata.
                         </div>
                       ) : (
                         matchBundle.candidates.map((cand) => (
                           <div
                             key={cand.land_record_id}
-                            className="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-1"
+                            className="rounded-lg border border-[#D4AF37]/20 bg-[#071D16]/60 p-3 space-y-1"
                           >
                             <div className="flex justify-between">
-                              <span className="font-mono font-semibold text-emerald-700">{cand.survey_number}</span>
+                              <span className="font-mono font-semibold text-[#F5D77A]">{cand.survey_number}</span>
                               <Badge variant="amber">
                                 {Math.round(cand.match_confidence * 100)}%
                               </Badge>
                             </div>
-                            <div className="text-slate-900 font-medium">
+                            <div className="text-[#F8FAF5] font-medium">
                               {cand.title} — {cand.village}, {cand.district}
                             </div>
                           </div>
@@ -1004,24 +984,59 @@ export function SpatialWorkbenchPage() {
         {/* Right Interactive Map Preview */}
         <div className="xl:col-span-5 space-y-4">
           <Card
+            elevated3d
             eyebrow="MAP PREVIEW"
             title="Spatial Geometry View"
             description="Displays your boundary coordinates or selected parcel"
             actions={<Badge variant="emerald">SRID 4326</Badge>}
           >
-            <div className="relative isolate z-0 rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
+            <div className="relative isolate z-0 rounded-lg overflow-hidden border border-[#D4AF37]/25 bg-slate-100">
               <div ref={mapRef} className="w-full h-[360px]" />
-              {wktSvgPreview ? (
-                <div className="border-t border-slate-200 bg-white px-4 py-3 flex items-center justify-between gap-4">
+              {wktSvgPreview || wktIsoPreview ? (
+                <div className="border-t border-[#D4AF37]/20 bg-[#071D16] px-4 py-3 flex items-center justify-between gap-4">
                   <div>
-                    <div className="text-xs font-semibold text-slate-800 flex items-center gap-1.5">
-                      <Ruler size={13} className="text-emerald-600" />
+                    <div className="text-xs font-semibold text-[#F8FAF5] flex items-center gap-1.5">
+                      <Ruler size={13} className="text-[#10B981]" />
                       Shape Preview
                     </div>
-                    <div className="text-xs text-slate-500">Polygon outline rendered from coordinates</div>
+                    <div className="text-xs text-[#A7B8AC]">2.5D isometric boundary extrusion from coordinates</div>
                   </div>
-                  <svg viewBox="0 0 64 64" width="48" height="48" className="shrink-0 rounded border border-slate-200 bg-slate-50">
-                    <polygon points={wktSvgPreview} fill="rgba(5,150,105,0.2)" stroke="#059669" strokeWidth="2" />
+                  <svg
+                    viewBox="0 0 64 64"
+                    width="52"
+                    height="52"
+                    className="shrink-0 rounded-lg border border-[#D4AF37]/40 bg-[#0B2B20] shadow-xs"
+                  >
+                    {wktIsoPreview ? (
+                      <>
+                        <polygon points={wktIsoPreview.shadowPoints} fill="rgba(7, 29, 22, 0.7)" />
+                        {wktIsoPreview.sideFaces.map((pts, idx) => (
+                          <polygon
+                            key={idx}
+                            points={pts}
+                            fill="rgba(16, 185, 129, 0.25)"
+                            stroke="rgba(212, 175, 55, 0.55)"
+                            strokeWidth="0.9"
+                          />
+                        ))}
+                        <polygon
+                          points={wktIsoPreview.topPoints}
+                          fill="rgba(16, 185, 129, 0.28)"
+                          stroke="#D4AF37"
+                          strokeWidth="2.1"
+                        />
+                        {wktIsoPreview.vertices.slice(0, 6).map((v, idx) => (
+                          <circle key={idx} cx={v.x} cy={v.y} r="2.2" fill="#F5D77A" />
+                        ))}
+                      </>
+                    ) : (
+                      <polygon
+                        points={wktSvgPreview || undefined}
+                        fill="rgba(16, 185, 129, 0.22)"
+                        stroke="#D4AF37"
+                        strokeWidth="2"
+                      />
+                    )}
                   </svg>
                 </div>
               ) : null}

@@ -1,4 +1,5 @@
 import { useMemo, useState, type FormEvent } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowLeft,
   Building2,
@@ -11,7 +12,7 @@ import {
 } from "lucide-react";
 import { Link, Navigate } from "react-router-dom";
 import { Badge, Button } from "../components/design-system";
-import { CadastralMapIllustration } from "../components/geospatial/CadastralMapIllustration";
+import { CadastralShowcase3D } from "../components/geospatial/CadastralShowcase3D";
 import { useAuth } from "../context/AuthContext";
 import { INDIAN_STATES, STATE_DISTRICTS } from "../data/indianRegions";
 import { registerUser, type RegisterResponse, type UserRole } from "../services/api";
@@ -44,6 +45,7 @@ const ROLE_OPTIONS: Array<{
 
 export function RegisterPage() {
   const { isAuthenticated } = useAuth();
+  const prefersReduced = useReducedMotion();
 
   const [accountType, setAccountType] = useState<UserRole>("citizen");
   const [fullName, setFullName] = useState("");
@@ -115,35 +117,45 @@ export function RegisterPage() {
     }
   };
 
+  const selectedRoleOption =
+    ROLE_OPTIONS.find((opt) => opt.role === accountType) || ROLE_OPTIONS[0];
+
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-[#f8fbff] text-slate-900">
-      {/* Bright Left Brand Panel */}
-      <aside className="lg:col-span-5 bg-gradient-to-br from-blue-50 via-[#f4f9ff] to-emerald-50 text-slate-900 border-b lg:border-b-0 lg:border-r border-blue-200/70 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
-        <CadastralMapIllustration />
+    <div className="min-h-screen grid grid-cols-1 grid-rows-[auto_1fr] lg:grid-rows-1 lg:grid-cols-[48%_52%] bg-[#071D16] text-[#F8FAF5]">
+      {/* Left Forest & Gold 3D Showcase (collapses to compact header on mobile) */}
+      <aside className="lg:bg-[#071D16] lg:border-r lg:border-[#D4AF37]/22">
+        <div className="lg:sticky lg:top-0 lg:h-screen">
+          <CadastralShowcase3D variant="register" activeRole={accountType} />
+        </div>
       </aside>
 
-      {/* Registration Form Panel */}
-      <main className="lg:col-span-7 flex flex-col justify-center px-4 sm:px-8 lg:px-12 py-10 bg-white">
-        <div className="w-full max-w-xl mx-auto space-y-5">
-          <div className="flex items-center justify-between text-xs font-medium text-slate-500">
-            <Link to="/" className="inline-flex items-center gap-1.5 text-slate-600 hover:text-slate-900 no-underline">
+      {/* Rich Forest Glass Registration Workspace */}
+      <main className="flex flex-col justify-center px-5 sm:px-10 lg:px-12 py-7 sm:py-10 bg-[#08221A]">
+        <div className="w-full max-w-[540px] mx-auto space-y-5">
+          <div className="flex items-center justify-between text-xs font-medium text-[#A7B8AC]">
+            <Link to="/" className="inline-flex items-center gap-1.5 text-[#A7B8AC] hover:text-[#F5D77A] no-underline">
               <ArrowLeft size={14} /> Back to Home
             </Link>
-            <Link to="/login" className="text-emerald-700 hover:underline no-underline">
+            <Link to="/login" className="text-[#10B981] hover:text-[#F5D77A] hover:underline no-underline font-semibold">
               Already registered? Sign In
             </Link>
           </div>
 
           {createdResult ? (
-            <div className="bg-white border border-slate-200 rounded-2xl shadow-card p-6 sm:p-8 space-y-5">
+            <motion.div
+              initial={prefersReduced ? false : { opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.25 }}
+              className="rounded-2xl border border-[#D4AF37]/26 bg-[#0B2B20]/90 backdrop-blur-md p-6 sm:p-8 shadow-[0_20px_50px_-15px_rgba(2,10,7,0.75)] space-y-5"
+            >
               <div className="flex items-start justify-between gap-3 flex-wrap">
                 <div className="flex items-center gap-3">
-                  <span className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 grid place-items-center shrink-0">
+                  <span className="w-11 h-11 rounded-xl bg-[#10B981]/15 border border-[#10B981]/35 text-[#10B981] grid place-items-center shrink-0">
                     <CheckCircle2 size={22} />
                   </span>
                   <div>
-                    <h1 className="text-xl font-bold text-slate-900">Registration Complete</h1>
-                    <p className="text-xs text-slate-500">Account provisioned for {createdResult.user.email}</p>
+                    <h1 className="text-xl font-bold text-[#F8FAF5]">Registration Complete</h1>
+                    <p className="text-xs text-[#A7B8AC]">Account provisioned for {createdResult.user.email}</p>
                   </div>
                 </div>
                 <Badge
@@ -157,20 +169,20 @@ export function RegisterPage() {
                 </Badge>
               </div>
 
-              <p className="text-sm text-slate-700 leading-relaxed bg-slate-50 border border-slate-200 rounded-lg p-3.5">
+              <p className="text-sm text-[#F8FAF5] leading-relaxed bg-[#071D16]/85 border border-[#D4AF37]/22 rounded-lg p-3.5">
                 {createdResult.message}
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="p-3 rounded-lg border border-slate-200">
-                  <div className="text-slate-500">Assigned Base Role</div>
-                  <div className="font-semibold text-slate-900 mt-0.5 uppercase">
+                <div className="p-3 rounded-lg border border-[#D4AF37]/22 bg-[#071D16]/80">
+                  <div className="text-[#A7B8AC]">Assigned Base Role</div>
+                  <div className="font-semibold text-[#F5D77A] mt-0.5 uppercase">
                     {createdResult.user.role.replace("_", " ")}
                   </div>
                 </div>
-                <div className="p-3 rounded-lg border border-slate-200">
-                  <div className="text-slate-500">Jurisdiction</div>
-                  <div className="font-semibold text-slate-900 mt-0.5">
+                <div className="p-3 rounded-lg border border-[#D4AF37]/22 bg-[#071D16]/80">
+                  <div className="text-[#A7B8AC]">Jurisdiction</div>
+                  <div className="font-semibold text-[#F8FAF5] mt-0.5">
                     {createdResult.user.district}, {createdResult.user.state}
                   </div>
                 </div>
@@ -178,27 +190,36 @@ export function RegisterPage() {
 
               <div className="pt-2 flex flex-wrap gap-3">
                 <Link to="/login" className="no-underline flex-1">
-                  <Button variant="primary" size="md" className="w-full justify-center py-2.5 text-sm">
+                  <Button variant="primary" size="md" className="w-full justify-center min-h-[46px] text-sm">
                     Proceed to Sign In
                   </Button>
                 </Link>
               </div>
-            </div>
+            </motion.div>
           ) : (
-            <div className="bg-white border border-slate-200 rounded-2xl shadow-card p-6 sm:p-8 space-y-6">
+            <motion.div
+              initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+              className="rounded-2xl border border-[#D4AF37]/24 bg-[#0B2B20]/85 backdrop-blur-md p-6 sm:p-7 shadow-[0_20px_50px_-15px_rgba(2,10,7,0.75)] space-y-5"
+            >
               <div>
-                <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+                <h1 className="text-[28px] leading-tight font-bold tracking-tight text-[#F8FAF5]">
                   Create LandTrace AI Account
                 </h1>
-                <p className="text-sm text-slate-600 mt-1">
+                <p className="text-sm text-[#A7B8AC] mt-1">
                   Select your workspace role and jurisdiction to register securely.
                 </p>
               </div>
 
-              {/* Account Type Cards */}
-              <div className="space-y-2">
+              {/* Clean Segmented Role Switcher */}
+              <div className="space-y-2.5">
                 <div className="lt-label">Workspace Role</div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div
+                  className="grid grid-cols-1 sm:grid-cols-3 gap-1 p-1 rounded-xl bg-[#071D16] border border-[#D4AF37]/25"
+                  role="group"
+                  aria-label="Workspace role selector"
+                >
                   {ROLE_OPTIONS.map((opt) => {
                     const Icon = opt.icon;
                     const active = accountType === opt.role;
@@ -206,25 +227,40 @@ export function RegisterPage() {
                       <button
                         key={opt.role}
                         type="button"
+                        aria-pressed={active}
                         onClick={() => setAccountType(opt.role)}
-                        className={`lt-role-card ${active ? "is-selected" : ""}`}
+                        className={`relative flex items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors border-0 bg-transparent cursor-pointer ${
+                          active ? "text-[#042419]" : "text-[#A7B8AC] hover:text-[#F5D77A]"
+                        }`}
                       >
-                        <div className="flex items-center gap-2 font-semibold text-xs text-slate-900 mb-1">
-                          <Icon size={14} className={active ? "text-emerald-700" : "text-slate-500"} />
-                          <span>{opt.label}</span>
-                        </div>
-                        <p className="text-[11px] text-slate-500 leading-snug">{opt.description}</p>
+                        {active ? (
+                          <motion.span
+                            layoutId="active-role-pill"
+                            transition={{ type: "spring", stiffness: 450, damping: 34 }}
+                            aria-hidden="true"
+                            className="absolute inset-0 rounded-lg bg-[#10B981] shadow-sm border border-[#F5D77A]/40"
+                          />
+                        ) : null}
+                        <Icon
+                          size={14}
+                          className={`relative z-10 shrink-0 ${active ? "text-[#042419]" : "text-[#A7B8AC]"}`}
+                        />
+                        <span className="relative z-10 truncate">{opt.label}</span>
                       </button>
                     );
                   })}
                 </div>
+                <p className="text-xs text-[#A7B8AC] bg-[#071D16]/85 border border-[#D4AF37]/20 rounded-lg px-3 py-2 leading-snug">
+                  <span className="font-semibold text-[#F5D77A]">{selectedRoleOption.label}:</span>{" "}
+                  {selectedRoleOption.description}
+                </p>
               </div>
 
               {(accountType === "revenue_officer" || accountType === "administrator") && (
-                <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950 flex items-start gap-2.5">
-                  <ShieldAlert size={16} className="text-amber-700 shrink-0 mt-0.5" />
+                <div className="rounded-xl border border-amber-500/45 bg-amber-950/45 p-3 text-xs text-amber-100 flex items-start gap-2.5">
+                  <ShieldAlert size={16} className="text-amber-400 shrink-0 mt-0.5" />
                   <div>
-                    <strong>Governance Notice:</strong> Elevated{" "}
+                    <strong className="text-amber-200">Governance Notice:</strong> Elevated{" "}
                     {accountType === "revenue_officer" ? "Revenue Officer" : "Administrator"} privileges require
                     administrative review. Your account activates immediately with Citizen access while your request
                     remains in pending verification status.
@@ -235,7 +271,7 @@ export function RegisterPage() {
               {errorMsg && (
                 <div
                   role="alert"
-                  className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-800"
+                  className="rounded-xl border border-rose-500/45 bg-rose-950/45 px-3.5 py-2.5 text-xs font-medium text-rose-200"
                 >
                   {errorMsg}
                 </div>
@@ -250,7 +286,7 @@ export function RegisterPage() {
                     <input
                       id="reg-fullname"
                       type="text"
-                      className="lt-input"
+                      className="lt-input lt-input--auth"
                       placeholder="e.g. Vikram Rao"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
@@ -263,7 +299,7 @@ export function RegisterPage() {
                     <input
                       id="reg-mobile"
                       type="tel"
-                      className="lt-input"
+                      className="lt-input lt-input--auth"
                       placeholder="+919876543210"
                       value={mobileNumber}
                       onChange={(e) => setMobileNumber(e.target.value)}
@@ -278,7 +314,8 @@ export function RegisterPage() {
                   <input
                     id="reg-email"
                     type="email"
-                    className="lt-input"
+                    autoComplete="email"
+                    className="lt-input lt-input--auth"
                     placeholder="name@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -292,7 +329,7 @@ export function RegisterPage() {
                     </label>
                     <select
                       id="reg-state"
-                      className="lt-select"
+                      className="lt-select lt-input--auth"
                       value={stateName}
                       onChange={(e) => handleStateChange(e.target.value)}
                     >
@@ -309,7 +346,7 @@ export function RegisterPage() {
                     </label>
                     <select
                       id="reg-district"
-                      className="lt-select"
+                      className="lt-select lt-input--auth"
                       value={district}
                       onChange={(e) => setDistrict(e.target.value)}
                     >
@@ -331,7 +368,8 @@ export function RegisterPage() {
                       <input
                         id="reg-password"
                         type={showPassword ? "text" : "password"}
-                        className="lt-input pr-10"
+                        autoComplete="new-password"
+                        className="lt-input lt-input--auth pr-10"
                         placeholder="Min 10 characters"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
@@ -340,7 +378,7 @@ export function RegisterPage() {
                         type="button"
                         aria-label={showPassword ? "Hide password" : "Show password"}
                         onClick={() => setShowPassword((prev) => !prev)}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-slate-500 hover:text-slate-900 border-0 bg-transparent cursor-pointer"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-[#A7B8AC] hover:text-[#F5D77A] border-0 bg-transparent cursor-pointer"
                       >
                         {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                       </button>
@@ -354,7 +392,8 @@ export function RegisterPage() {
                       <input
                         id="reg-confirm-password"
                         type={showConfirmPassword ? "text" : "password"}
-                        className="lt-input pr-10"
+                        autoComplete="new-password"
+                        className="lt-input lt-input--auth pr-10"
                         placeholder="Re-enter password"
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
@@ -363,7 +402,7 @@ export function RegisterPage() {
                         type="button"
                         aria-label={showConfirmPassword ? "Hide confirmation password" : "Show confirmation password"}
                         onClick={() => setShowConfirmPassword((prev) => !prev)}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-slate-500 hover:text-slate-900 border-0 bg-transparent cursor-pointer"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-[#A7B8AC] hover:text-[#F5D77A] border-0 bg-transparent cursor-pointer"
                       >
                         {showConfirmPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                       </button>
@@ -371,12 +410,12 @@ export function RegisterPage() {
                   </div>
                 </div>
 
-                <label className="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer pt-1">
+                <label className="flex items-start gap-2.5 text-xs text-[#A7B8AC] cursor-pointer pt-1">
                   <input
                     type="checkbox"
                     checked={termsAccepted}
                     onChange={(e) => setTermsAccepted(e.target.checked)}
-                    className="mt-0.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-600"
+                    className="mt-0.5 rounded border-[#D4AF37]/40 bg-[#071D16] text-[#10B981] focus:ring-[#D4AF37]"
                   />
                   <span>
                     I acknowledge that AI OCR extraction assists manual review and does not substitute for statutory
@@ -388,13 +427,13 @@ export function RegisterPage() {
                   type="submit"
                   variant="primary"
                   size="md"
-                  className="w-full justify-center py-2.5 text-sm"
+                  className="w-full justify-center min-h-[46px] text-sm"
                   isLoading={submitting}
                 >
                   Register Account
                 </Button>
               </form>
-            </div>
+            </motion.div>
           )}
         </div>
       </main>

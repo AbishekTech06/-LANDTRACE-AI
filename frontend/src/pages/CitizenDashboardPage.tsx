@@ -23,7 +23,7 @@ import {
 import { useAuth } from "../context/AuthContext";
 import { INDIAN_STATES, STATE_DISTRICTS } from "../data/indianRegions";
 import { DashboardShell } from "../layouts/DashboardShell";
-import { wktToSvgPoints } from "../lib/wktPreview";
+import { wktToIsometricSvg, wktToSvgPoints } from "../lib/wktPreview";
 import {
   attachCitizenDocument,
   createCitizenRecord,
@@ -525,7 +525,7 @@ export function CitizenDashboardPage() {
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="relative">
-                  <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#A7B8AC]" />
                   <input
                     aria-label="Search land records"
                     className="lt-input pl-9"
@@ -614,52 +614,73 @@ export function CitizenDashboardPage() {
             >
               <div className="space-y-4">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                    <div className="text-slate-500">Submitted Holder</div>
-                    <div className="text-slate-900 font-semibold mt-0.5 truncate">
+                  <div className="rounded-lg border border-[#D4AF37]/22 bg-[#071D16]/75 p-3">
+                    <div className="text-[#A7B8AC]">Submitted Holder</div>
+                    <div className="text-[#F8FAF5] font-semibold mt-0.5 truncate">
                       {selectedRecord.ownership_summary}
                     </div>
                   </div>
-                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                    <div className="text-slate-500">Land Extent</div>
-                    <div className="font-mono text-emerald-700 font-semibold mt-0.5">
+                  <div className="rounded-lg border border-[#D4AF37]/22 bg-[#071D16]/75 p-3">
+                    <div className="text-[#A7B8AC]">Land Extent</div>
+                    <div className="font-mono text-[#F5D77A] font-semibold mt-0.5">
                       {selectedRecord.extent_acres.toFixed(2)} ac ({selectedRecord.extent_hectares.toFixed(2)} ha)
                     </div>
                   </div>
-                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                    <div className="text-slate-500">Centroid</div>
-                    <div className="font-mono text-slate-700 mt-0.5">
+                  <div className="rounded-lg border border-[#D4AF37]/22 bg-[#071D16]/75 p-3">
+                    <div className="text-[#A7B8AC]">Centroid</div>
+                    <div className="font-mono text-[#F8FAF5] mt-0.5">
                       {selectedRecord.centroid_lat != null && selectedRecord.centroid_lng != null
                         ? `${selectedRecord.centroid_lat.toFixed(4)}°, ${selectedRecord.centroid_lng.toFixed(4)}°`
                         : "EPSG:4326"}
                     </div>
                   </div>
-                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 flex items-center justify-between">
+                  <div className="rounded-lg border border-[#D4AF37]/22 bg-[#071D16]/75 p-3 flex items-center justify-between">
                     <div>
-                      <div className="text-slate-500 mb-1">Status</div>
+                      <div className="text-[#A7B8AC] mb-1">Status</div>
                       <Badge variant={statusBadgeVariant(selectedRecord.verification_status)}>
                         {selectedRecord.verification_status.toUpperCase()}
                       </Badge>
                     </div>
                     {selectedRecord.geometry ? (
-                      <svg viewBox="0 0 64 64" width="40" height="40" className="rounded border border-slate-200 bg-white">
-                        <polygon
-                          points={wktToSvgPoints(selectedRecord.geometry) || undefined}
-                          fill="rgba(5,150,105,0.18)"
-                          stroke="#059669"
-                          strokeWidth="2"
-                        />
-                      </svg>
+                      (() => {
+                        const iso = wktToIsometricSvg(selectedRecord.geometry);
+                        const flat = wktToSvgPoints(selectedRecord.geometry);
+                        return (
+                          <svg
+                            viewBox="0 0 64 64"
+                            width="44"
+                            height="44"
+                            className="rounded-lg border border-[#D4AF37]/35 bg-[#071D16] shadow-xs"
+                          >
+                            {iso ? (
+                              <>
+                                <polygon points={iso.shadowPoints} fill="rgba(2, 10, 7, 0.55)" />
+                                {iso.sideFaces.map((pts, idx) => (
+                                  <polygon key={idx} points={pts} fill="rgba(212, 175, 55, 0.22)" stroke="rgba(245, 215, 122, 0.5)" strokeWidth="0.8" />
+                                ))}
+                                <polygon points={iso.topPoints} fill="rgba(16, 185, 129, 0.28)" stroke="#D4AF37" strokeWidth="2" />
+                              </>
+                            ) : (
+                              <polygon
+                                points={flat || undefined}
+                                fill="rgba(16,185,129,0.2)"
+                                stroke="#D4AF37"
+                                strokeWidth="2"
+                              />
+                            )}
+                          </svg>
+                        );
+                      })()
                     ) : null}
                   </div>
                 </div>
 
                 <div>
-                  <div className="text-xs font-semibold text-slate-700 mb-2">
+                  <div className="text-xs font-semibold text-[#F8FAF5] mb-2">
                     Associated Documents ({selectedDocs.length})
                   </div>
                   {loadingDetail ? (
-                    <div className="text-xs text-slate-500">Loading documents...</div>
+                    <div className="text-xs text-[#A7B8AC]">Loading documents...</div>
                   ) : selectedDocs.length === 0 ? (
                     <EmptyState
                       icon={<FileText size={18} />}
@@ -671,11 +692,11 @@ export function CitizenDashboardPage() {
                       {selectedDocs.map((doc) => (
                         <div
                           key={doc.id}
-                          className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3"
+                          className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#D4AF37]/22 bg-[#071D16]/75 px-4 py-3"
                         >
                           <div>
-                            <div className="text-sm font-semibold text-slate-900">{doc.file_name}</div>
-                            <div className="text-xs font-mono text-slate-500">
+                            <div className="text-sm font-semibold text-[#F8FAF5]">{doc.file_name}</div>
+                            <div className="text-xs font-mono text-[#A7B8AC]">
                               {doc.document_type.replace(/_/g, " ").toUpperCase()} · SHA-256: {doc.document_hash.slice(0, 14)}...
                             </div>
                           </div>
@@ -683,7 +704,7 @@ export function CitizenDashboardPage() {
                             <Badge variant={doc.comparison_status === "matched" ? "emerald" : "amber"}>
                               {doc.comparison_status.replace(/_/g, " ").toUpperCase()}
                             </Badge>
-                            <Link to={`/documents/ocr?doc=${doc.id}`} className="text-xs font-medium text-emerald-700 hover:underline">
+                            <Link to={`/documents/ocr?doc=${doc.id}`} className="text-xs font-medium text-[#F5D77A] hover:underline">
                               Inspect
                             </Link>
                           </div>
@@ -702,13 +723,13 @@ export function CitizenDashboardPage() {
             description="Status of parcels submitted for review"
           >
             {applications.length === 0 ? (
-              <div className="text-xs text-slate-500">
+              <div className="text-xs text-[#A7B8AC]">
                 No active verification requests yet.
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-slate-200 text-slate-500 font-semibold">
+                  <thead className="border-b border-[#D4AF37]/25 text-[#F5D77A] font-semibold">
                     <tr>
                       <th className="py-2 pr-3">Code</th>
                       <th className="py-2 pr-3">Survey #</th>
@@ -717,18 +738,18 @@ export function CitizenDashboardPage() {
                       <th className="py-2">Review Comments</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-[#A7B8AC]/15">
                     {applications.map((app) => (
                       <tr key={app.id}>
-                        <td className="py-2.5 pr-3 font-mono text-emerald-700 font-semibold">{app.request_code}</td>
-                        <td className="py-2.5 pr-3 font-mono text-slate-900">{app.survey_number}</td>
+                        <td className="py-2.5 pr-3 font-mono text-[#F5D77A] font-semibold">{app.request_code}</td>
+                        <td className="py-2.5 pr-3 font-mono text-[#F8FAF5]">{app.survey_number}</td>
                         <td className="py-2.5 pr-3">
                           <Badge variant={statusBadgeVariant(app.status)}>
                             {app.status.replace(/_/g, " ").toUpperCase()}
                           </Badge>
                         </td>
-                        <td className="py-2.5 pr-3 uppercase text-slate-600">{app.priority}</td>
-                        <td className="py-2.5 text-slate-600">{app.review_comments || "Pending officer review"}</td>
+                        <td className="py-2.5 pr-3 uppercase text-[#A7B8AC]">{app.priority}</td>
+                        <td className="py-2.5 text-[#A7B8AC]">{app.review_comments || "Pending officer review"}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -744,24 +765,24 @@ export function CitizenDashboardPage() {
             eyebrow="ACCOUNT SUMMARY"
             title="Citizen Account"
             description={`${user?.district}, ${user?.state}`}
-            actions={<UserIcon size={16} className="text-slate-500" />}
+            actions={<UserIcon size={16} className="text-[#F5D77A]" />}
           >
-            <div className="space-y-3 text-xs pb-4 mb-4 border-b border-slate-200">
+            <div className="space-y-3 text-xs pb-4 mb-4 border-b border-[#D4AF37]/20">
               <div className="flex justify-between gap-2">
-                <span className="text-slate-500">Full Name</span>
-                <span className="font-semibold text-slate-900">{user?.full_name}</span>
+                <span className="text-[#A7B8AC]">Full Name</span>
+                <span className="font-semibold text-[#F8FAF5]">{user?.full_name}</span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-slate-500">Email</span>
-                <span className="font-mono text-slate-900 truncate">{user?.email}</span>
+                <span className="text-[#A7B8AC]">Email</span>
+                <span className="font-mono text-[#F8FAF5] truncate">{user?.email}</span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-slate-500">Role</span>
+                <span className="text-[#A7B8AC]">Role</span>
                 <Badge variant="emerald">{user?.role.toUpperCase()}</Badge>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-slate-500">Location</span>
-                <span className="text-slate-800">{user?.district}, {user?.state}</span>
+                <span className="text-[#A7B8AC]">Location</span>
+                <span className="text-[#F8FAF5]">{user?.district}, {user?.state}</span>
               </div>
             </div>
 

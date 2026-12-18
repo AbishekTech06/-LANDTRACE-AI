@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { MotionConfig } from "framer-motion";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Badge } from "./components/design-system";
 import { AuthProvider, useAuth } from "./context/AuthContext";
@@ -270,11 +271,13 @@ export function AppRoutes() {
 
 export function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
-        <AppRoutes />
-      </BrowserRouter>
-    </AuthProvider>
+    <MotionConfig reducedMotion="user">
+      <AuthProvider>
+        <BrowserRouter>
+          <AppRoutes />
+        </BrowserRouter>
+      </AuthProvider>
+    </MotionConfig>
   );
 }
 

@@ -378,7 +378,7 @@ export function AiAssistantPage() {
     if (items.length === 0) return null;
     return (
       <div className="space-y-1.5">
-        <div className="px-1 text-[10.5px] font-bold uppercase tracking-wider text-slate-400">
+        <div className="px-1 text-[10.5px] font-bold uppercase tracking-wider text-[#D4AF37]">
           {label}
         </div>
         {items.map((c) => {
@@ -389,8 +389,8 @@ export function AiAssistantPage() {
               key={c.id}
               className={`group flex items-center justify-between gap-2 min-w-0 rounded-xl border px-3 py-2 text-xs transition-all ${
                 isActive
-                  ? "border-emerald-500 bg-emerald-50/90 text-slate-900 font-semibold shadow-card"
-                  : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
+                  ? "border-[#D4AF37] bg-[#10382A] text-[#F8FAF5] font-semibold shadow-card"
+                  : "border-[#D4AF37]/20 bg-[#071D16]/75 text-[#A7B8AC] hover:border-[#D4AF37]/50 hover:text-[#F8FAF5]"
               }`}
             >
               {renamingId === c.id ? (
@@ -410,7 +410,7 @@ export function AiAssistantPage() {
                     type="button"
                     onClick={() => handleSaveRename(c.id)}
                     aria-label="Save chat title"
-                    className="p-1 text-emerald-700 hover:bg-emerald-100 rounded"
+                    className="p-1 text-[#10B981] hover:bg-[#10B981]/20 rounded"
                   >
                     <Check size={13} />
                   </button>
@@ -433,7 +433,7 @@ export function AiAssistantPage() {
                         setRenameText(displayTitle);
                       }}
                       aria-label={`Rename conversation ${displayTitle}`}
-                      className="p-1 rounded text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                      className="p-1 rounded text-[#A7B8AC] hover:text-[#F5D77A] hover:bg-[#0B2B20]"
                     >
                       <Pencil size={12} />
                     </button>
@@ -441,7 +441,7 @@ export function AiAssistantPage() {
                       type="button"
                       onClick={() => setDeleteTarget(c)}
                       aria-label={`Delete conversation ${displayTitle}`}
-                      className="p-1 rounded text-slate-400 hover:text-red-600 hover:bg-red-50"
+                      className="p-1 rounded text-[#A7B8AC] hover:text-rose-400 hover:bg-rose-950/60"
                     >
                       <Trash2 size={12} />
                     </button>
@@ -475,17 +475,17 @@ export function AiAssistantPage() {
         whatHappensNext="Private citizen holdings & uploaded files stay inside your backend session (never sent to Gemini), while general queries return source-cited answers."
       />
 
-      {/* Bright AI Capability & Strict Privacy Intelligence Strip */}
-      <div className="rounded-2xl border border-blue-200/80 bg-gradient-to-r from-blue-50 via-cyan-50/80 to-emerald-50 p-4 text-slate-800 shadow-card">
+      {/* Forest & Gold AI Capability & Strict Privacy Intelligence Strip */}
+      <div className="rounded-2xl border border-[#D4AF37]/28 bg-[#0B2B20]/90 p-4 text-[#F8FAF5] shadow-card">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex items-start sm:items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white border border-emerald-200 grid place-items-center text-emerald-700 shrink-0 shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#071D16] border border-[#10B981]/38 grid place-items-center text-[#10B981] shrink-0 shadow-xs">
               <ShieldCheck size={18} />
             </div>
-            <div className="text-xs leading-relaxed text-slate-700">
-              <span className="font-bold text-slate-900">Strict Privacy Isolation:</span> Personal land records,
+            <div className="text-xs leading-relaxed text-[#A7B8AC]">
+              <span className="font-bold text-[#F8FAF5]">Strict Privacy Isolation:</span> Personal land records,
               citizens&apos; holdings &amp; uploaded OCR text stay strictly inside your local backend session and are{" "}
-              <span className="text-emerald-700 font-semibold">never transmitted</span> automatically to Gemini AI.
+              <span className="text-[#10B981] font-semibold">never transmitted</span> automatically to Gemini AI.
             </div>
           </div>
 
@@ -535,7 +535,7 @@ export function AiAssistantPage() {
             </div>
 
             <div className="relative">
-              <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#A7B8AC]" />
               <input
                 type="search"
                 aria-label="Search conversations"
@@ -547,7 +547,7 @@ export function AiAssistantPage() {
             </div>
 
             {filteredConversations.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 p-4 text-center text-xs text-slate-500">
+              <div className="rounded-xl border border-dashed border-[#D4AF37]/30 bg-[#071D16]/70 p-4 text-center text-xs text-[#A7B8AC]">
                 {conversations.length === 0
                   ? "No previous chats yet. Start with a land question or suggested card."
                   : "No chats match your search."}
@@ -564,7 +564,7 @@ export function AiAssistantPage() {
             <div>
               <div className="lt-card-eyebrow">VERIFIED GROUNDING</div>
               <h2 className="lt-card-title">Official Land Sources</h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-[#A7B8AC] mt-0.5">
                 Authoritative Tamil Nadu &amp; Indian government references used for RAG citations.
               </p>
             </div>
@@ -572,11 +572,11 @@ export function AiAssistantPage() {
               {sources.map((src) => (
                 <div
                   key={src.url + src.title}
-                  className="rounded-xl border border-slate-200 bg-slate-50/80 p-3 space-y-1.5 hover:border-emerald-300 transition-colors"
+                  className="rounded-xl lt-3d-card lt-3d-card--hover p-3 space-y-1.5"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <div className="font-bold text-slate-900 flex items-center gap-1.5 min-w-0">
-                      <BookOpen size={13} className="text-emerald-600 shrink-0" />
+                    <div className="font-bold text-[#F8FAF5] flex items-center gap-1.5 min-w-0">
+                      <BookOpen size={13} className="text-[#10B981] shrink-0" />
                       <span className="truncate">{src.title}</span>
                     </div>
                     {src.url.startsWith("http") ? (
@@ -584,16 +584,16 @@ export function AiAssistantPage() {
                         href={src.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1 font-semibold shrink-0"
+                        className="text-[#F5D77A] hover:text-[#10B981] inline-flex items-center gap-1 font-semibold shrink-0"
                       >
                         Portal <ExternalLink size={11} />
                       </a>
                     ) : null}
                   </div>
-                  <div className="text-slate-600 text-[11.5px] leading-snug">{src.authority}</div>
-                  <div className="flex items-center justify-between text-[10.5px] text-slate-500 pt-0.5 border-t border-slate-200/70">
+                  <div className="text-[#A7B8AC] text-[11.5px] leading-snug">{src.authority}</div>
+                  <div className="flex items-center justify-between text-[10.5px] text-[#A7B8AC] pt-0.5 border-t border-[#D4AF37]/15">
                     <span className="font-mono">Verified: {src.retrieved_date}</span>
-                    <span className="text-emerald-700 font-medium">Official Ref</span>
+                    <span className="text-[#10B981] font-medium">Official Ref</span>
                   </div>
                 </div>
               ))}
@@ -611,30 +611,30 @@ export function AiAssistantPage() {
             onDragLeave={() => setDragActive(false)}
             onDrop={handleDrop}
             className={`lt-card overflow-hidden flex flex-col transition-all ${
-              dragActive ? "ring-2 ring-emerald-500 border-emerald-500" : ""
+              dragActive ? "ring-2 ring-[#D4AF37] border-[#D4AF37]" : ""
             }`}
           >
             {/* Workspace Sub-header */}
-            <div className="px-5 py-3.5 border-b border-slate-200 bg-slate-50/80 flex flex-wrap items-center justify-between gap-3">
+            <div className="px-5 py-3.5 border-b border-[#D4AF37]/20 bg-[#071D16]/75 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 via-teal-600 to-emerald-500 text-white grid place-items-center shrink-0 shadow-xs">
+                <div className="w-9 h-9 rounded-xl bg-[#10B981] text-[#042419] grid place-items-center shrink-0 shadow-xs">
                   <Bot size={18} />
                 </div>
                 <div>
-                  <div className="text-sm font-bold text-slate-900">Ask LandTrace AI Assistant</div>
-                  <div className="text-[11.5px] text-slate-500">
+                  <div className="text-sm font-bold text-[#F8FAF5]">Ask LandTrace AI Assistant</div>
+                  <div className="text-[11.5px] text-[#A7B8AC]">
                     Educational &amp; workflow guidance only — verify official legal title at Taluk/Sub-Registrar offices.
                   </div>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-3 text-xs">
-                <label className="inline-flex items-center gap-1.5 text-slate-700 cursor-pointer">
+                <label className="inline-flex items-center gap-1.5 text-[#F8FAF5] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={includeRecords}
                     onChange={(e) => setIncludeRecords(e.target.checked)}
-                    className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                    className="rounded border-[#D4AF37]/40 bg-[#071D16] text-[#10B981] focus:ring-[#D4AF37]"
                   />
                   <span>Include my local records</span>
                 </label>
@@ -653,20 +653,20 @@ export function AiAssistantPage() {
             </div>
 
             {/* Conversation Messages Stream */}
-            <div className="flex-1 p-4 sm:p-5 space-y-4 min-h-[380px] max-h-[560px] overflow-y-auto bg-slate-50/60">
+            <div className="flex-1 p-4 sm:p-5 space-y-4 min-h-[380px] max-h-[560px] overflow-y-auto bg-[#071D16]/75">
               {messages.length === 0 ? (
                 <div className="space-y-5 py-1">
-                  <div className="rounded-2xl border border-emerald-200/80 bg-white p-4 sm:p-5 shadow-card flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 grid place-items-center text-emerald-700 shrink-0">
+                  <div className="rounded-2xl border border-[#D4AF37]/25 bg-[#0B2B20] p-4 sm:p-5 shadow-card flex items-start gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/35 grid place-items-center text-[#F5D77A] shrink-0">
                       <Sparkles size={19} />
                     </div>
-                    <div className="space-y-1.5 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
-                      <div className="text-sm font-bold text-slate-900">
+                    <div className="space-y-1.5 text-xs sm:text-[13px] text-[#A7B8AC] leading-relaxed">
+                      <div className="text-sm font-bold text-[#F8FAF5]">
                         {user?.full_name ? `Vanakkam, ${user.full_name}! ` : ""}
                         Land Intelligence Research Workspace
                       </div>
                       <p>
-                        Ask questions in <strong>English, தமிழ், or Tanglish</strong> about Patta, Chitta, Adangal,
+                        Ask questions in <strong className="text-[#F8FAF5]">English, தமிழ், or Tanglish</strong> about Patta, Chitta, Adangal,
                         FMB sketches, Encumbrance Certificates (EC), acre/cent conversions, PostGIS spatial checks,
                         or drop a land document below for private OCR summary.
                       </p>
@@ -675,13 +675,13 @@ export function AiAssistantPage() {
 
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
                         Suggested Questions
                       </span>
                       <button
                         type="button"
                         onClick={() => void handleSend(TAMIL_PROMPT)}
-                        className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 hover:underline"
+                        className="text-xs font-semibold text-[#F5D77A] hover:text-[#10B981] hover:underline"
                       >
                         தமிழில் கேட்க →
                       </button>
@@ -694,16 +694,16 @@ export function AiAssistantPage() {
                             key={card.title}
                             type="button"
                             onClick={() => void handleSend(card.prompt)}
-                            className="group text-left rounded-xl border border-slate-200 bg-white p-3.5 hover:border-emerald-500 hover:bg-emerald-50/35 transition-all shadow-card flex items-start gap-3"
+                            className="group w-full text-left rounded-xl lt-3d-card lt-3d-card--hover p-3.5 hover:border-[#D4AF37] flex items-start gap-3 cursor-pointer"
                           >
-                            <div className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200 group-hover:bg-emerald-50 group-hover:border-emerald-200 grid place-items-center text-slate-600 group-hover:text-emerald-700 shrink-0 transition-colors">
+                            <div className="w-8 h-8 rounded-lg bg-[#071D16] border border-[#D4AF37]/28 group-hover:border-[#F5D77A] grid place-items-center text-[#F5D77A] group-hover:text-[#10B981] shrink-0 transition-colors shadow-xs">
                               <Icon size={15} />
                             </div>
                             <div className="min-w-0">
-                              <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-700 font-semibold">
+                              <div className="text-[10px] font-mono uppercase tracking-wider text-[#10B981] font-semibold">
                                 {card.category}
                               </div>
-                              <div className="text-xs font-bold text-slate-900 mt-0.5 leading-snug">
+                              <div className="text-xs font-bold text-[#F8FAF5] mt-0.5 leading-snug">
                                 {card.title}
                               </div>
                             </div>
@@ -724,8 +724,8 @@ export function AiAssistantPage() {
                     <div
                       className={`max-w-[92%] sm:max-w-[85%] rounded-2xl p-4 break-words overflow-hidden ${
                         m.role === "user"
-                          ? "bg-gradient-to-br from-blue-600 via-teal-600 to-emerald-600 text-white shadow-card rounded-br-sm"
-                          : "bg-white border border-slate-200 text-slate-800 shadow-card rounded-bl-sm space-y-3"
+                          ? "bg-[#10B981] text-[#042419] font-medium lt-3d-pill rounded-br-sm"
+                          : "lt-3d-card text-[#F8FAF5] rounded-bl-sm space-y-3"
                       }`}
                     >
                       {m.role === "user" ? (
@@ -736,7 +736,7 @@ export function AiAssistantPage() {
                         <>
                           <MarkdownRenderer content={m.content} />
 
-                          <div className="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                          <div className="pt-2.5 border-t border-[#D4AF37]/18 flex flex-wrap items-center justify-between gap-2">
                             <div className="flex flex-wrap items-center gap-1.5">
                               <Badge variant={m.provider_used === "gemini_api" ? "emerald" : "neutral"}>
                                 {m.provider_used === "gemini_api"
@@ -744,7 +744,7 @@ export function AiAssistantPage() {
                                   : "Offline Official RAG"}
                               </Badge>
                               {m.private_records_used ? (
-                                <Badge variant="cyan">Private Records Checked Locally</Badge>
+                                <Badge variant="gold">Private Records Checked Locally</Badge>
                               ) : null}
                               {(m.source_references || []).map((ref, rIdx) =>
                                 ref.url.startsWith("http") ? (
@@ -753,7 +753,7 @@ export function AiAssistantPage() {
                                     href={ref.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-medium text-slate-700 hover:border-emerald-300 hover:text-emerald-700 transition-colors"
+                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#071D16] border border-[#D4AF37]/25 text-[11px] font-medium text-[#F5D77A] hover:border-[#F5D77A] transition-colors"
                                   >
                                     {ref.title} <ExternalLink size={10} />
                                   </a>
@@ -766,7 +766,7 @@ export function AiAssistantPage() {
                                 type="button"
                                 onClick={() => handleRetry(idx)}
                                 disabled={sending}
-                                className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100"
+                                className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium text-[#A7B8AC] hover:text-[#F5D77A] hover:bg-[#071D16]"
                               >
                                 <RotateCcw size={12} />
                                 Retry
@@ -774,10 +774,10 @@ export function AiAssistantPage() {
                               <button
                                 type="button"
                                 onClick={() => void handleCopy(m.id, m.content)}
-                                className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100"
+                                className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium text-[#A7B8AC] hover:text-[#F5D77A] hover:bg-[#071D16]"
                               >
                                 {copiedId === m.id ? (
-                                  <Check size={12} className="text-emerald-600" />
+                                  <Check size={12} className="text-[#10B981]" />
                                 ) : (
                                   <Copy size={12} />
                                 )}
@@ -793,11 +793,11 @@ export function AiAssistantPage() {
               )}
 
               {sending ? (
-                <div className="flex items-center gap-3 max-w-md rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-card text-xs text-slate-600">
+                <div className="flex items-center gap-3 max-w-md rounded-2xl border border-[#D4AF37]/25 bg-[#0B2B20] px-4 py-3 shadow-card text-xs text-[#A7B8AC]">
                   <div className="flex items-center gap-1">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-bounce" />
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-bounce [animation-delay:120ms]" />
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-bounce [animation-delay:240ms]" />
+                    <span className="w-2 h-2 rounded-full bg-[#10B981] animate-bounce" />
+                    <span className="w-2 h-2 rounded-full bg-[#10B981] animate-bounce [animation-delay:120ms]" />
+                    <span className="w-2 h-2 rounded-full bg-[#10B981] animate-bounce [animation-delay:240ms]" />
                   </div>
                   <span>Synthesizing grounded English/Tamil response...</span>
                 </div>
@@ -807,23 +807,23 @@ export function AiAssistantPage() {
             </div>
 
             {/* Composer with Document Drag-and-Drop & Attachment */}
-            <form onSubmit={handleSubmit} className="p-4 border-t border-slate-200 bg-white space-y-2.5">
+            <form onSubmit={handleSubmit} className="p-4 border-t border-[#D4AF37]/20 bg-[#0B2B20] space-y-2.5">
               {dragActive ? (
-                <div className="rounded-xl border-2 border-dashed border-emerald-500 bg-emerald-50/70 p-3 text-center text-xs font-semibold text-emerald-800 flex items-center justify-center gap-2">
+                <div className="rounded-xl border-2 border-dashed border-[#D4AF37] bg-[#10382A] p-3 text-center text-xs font-semibold text-[#F5D77A] flex items-center justify-center gap-2">
                   <Upload size={15} />
                   Drop PDF, PNG, JPG, or TIFF land document to process privately via OCR
                 </div>
               ) : null}
 
               {uploadProgress !== null ? (
-                <div className="rounded-lg border border-emerald-200 bg-emerald-50/60 p-2.5 space-y-1.5">
-                  <div className="flex justify-between text-xs font-medium text-emerald-900">
+                <div className="rounded-lg border border-[#10B981]/38 bg-[#071D16] p-2.5 space-y-1.5">
+                  <div className="flex justify-between text-xs font-medium text-[#F8FAF5]">
                     <span>Uploading &amp; running local OCR extraction...</span>
-                    <span className="font-mono">{uploadProgress}%</span>
+                    <span className="font-mono text-[#F5D77A]">{uploadProgress}%</span>
                   </div>
-                  <div className="h-1.5 w-full rounded-full bg-emerald-100 overflow-hidden">
+                  <div className="h-1.5 w-full rounded-full bg-[#0B2B20] overflow-hidden">
                     <div
-                      className="h-full bg-emerald-600 transition-all"
+                      className="h-full bg-[#10B981] transition-all"
                       style={{ width: `${uploadProgress}%` }}
                     />
                   </div>
@@ -831,18 +831,18 @@ export function AiAssistantPage() {
               ) : null}
 
               {attachedDoc ? (
-                <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50/50 px-3 py-2 text-xs">
+                <div className="flex items-center justify-between gap-2 rounded-xl border border-[#10B981]/35 bg-[#071D16]/80 px-3 py-2 text-xs">
                   <div className="flex items-center gap-2 min-w-0">
-                    <FileText size={15} className="text-emerald-700 shrink-0" />
-                    <span className="font-semibold text-slate-900 truncate">{attachedDoc.fileName}</span>
+                    <FileText size={15} className="text-[#10B981] shrink-0" />
+                    <span className="font-semibold text-[#F8FAF5] truncate">{attachedDoc.fileName}</span>
                     <Badge variant="emerald">Doc #{attachedDoc.id}</Badge>
-                    <Badge variant="cyan">{attachedDoc.status.toUpperCase()}</Badge>
+                    <Badge variant="gold">{attachedDoc.status.toUpperCase()}</Badge>
                   </div>
                   <button
                     type="button"
                     aria-label="Remove attached document"
                     onClick={() => setAttachedDoc(null)}
-                    className="p-1 rounded text-slate-500 hover:text-slate-900"
+                    className="p-1 rounded text-[#A7B8AC] hover:text-[#F5D77A]"
                   >
                     <X size={14} />
                   </button>
@@ -861,7 +861,7 @@ export function AiAssistantPage() {
                 }}
               />
 
-              <div className="rounded-2xl border border-slate-300 bg-slate-50/60 focus-within:border-emerald-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-emerald-500/15 transition-all p-2.5 space-y-2">
+              <div className="rounded-2xl border border-[#D4AF37]/28 bg-[#071D16] focus-within:border-[#D4AF37] focus-within:ring-2 focus-within:ring-[#D4AF37]/20 transition-all p-2.5 space-y-2">
                 <textarea
                   ref={textareaRef}
                   rows={2}
@@ -873,21 +873,21 @@ export function AiAssistantPage() {
                     e.target.style.height = `${Math.min(e.target.scrollHeight, 160)}px`;
                   }}
                   placeholder="Ask a land question in English or தமிழ்..."
-                  className="w-full resize-none bg-transparent border-0 outline-none text-sm text-slate-900 placeholder:text-slate-400 px-1.5 py-1 leading-relaxed"
+                  className="w-full resize-none bg-transparent border-0 outline-none text-sm text-[#F8FAF5] placeholder:text-[#7E9687] px-1.5 py-1 leading-relaxed"
                 />
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-200/70">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[#D4AF37]/15">
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
                       disabled={uploadProgress !== null}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 hover:border-emerald-400 hover:text-emerald-700 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#D4AF37]/28 bg-[#0B2B20] text-xs font-medium text-[#F8FAF5] hover:border-[#D4AF37] hover:text-[#F5D77A] transition-colors"
                     >
                       <Paperclip size={13} />
                       <span>Attach Deed / PDF</span>
                     </button>
-                    <span className="hidden sm:inline text-[11px] text-slate-400">
+                    <span className="hidden sm:inline text-[11px] text-[#A7B8AC]">
                       Enter to send · Shift+Enter for new line
                     </span>
                   </div>

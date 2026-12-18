@@ -132,15 +132,15 @@ export function DocumentProcessingMonitorPage() {
                     key={doc.id}
                     className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border p-3.5 ${
                       selectedDocId === doc.id
-                        ? "border-emerald-600 bg-emerald-50"
-                        : "border-slate-200 bg-slate-50"
+                        ? "border-[#D4AF37] bg-[#10382A]"
+                        : "border-[#D4AF37]/20 bg-[#071D16]/75"
                     }`}
                   >
                     <div>
-                      <div className="text-sm font-semibold text-slate-900">
+                      <div className="text-sm font-semibold text-[#F8FAF5]">
                         #{doc.id} · {doc.original_filename || doc.file_name}
                       </div>
-                      <div className="text-xs font-mono text-slate-400 mt-0.5">
+                      <div className="text-xs font-mono text-[#A7B8AC] mt-0.5">
                         Confidence: {doc.ocr_confidence !== null ? `${Math.round(doc.ocr_confidence * 100)}%` : "—"} · Languages:{" "}
                         {doc.detected_languages.length ? doc.detected_languages.join(", ") : "pending"}
                       </div>
@@ -187,24 +187,24 @@ export function DocumentProcessingMonitorPage() {
             {latestJob ? (
               <div className="space-y-3 text-xs">
                 <div className="flex justify-between">
-                  <span className="text-slate-600">Job Status</span>
+                  <span className="text-[#A7B8AC]">Job Status</span>
                   <Badge variant={statusBadgeVariant(latestJob.status)}>
                     {latestJob.status.toUpperCase()}
                   </Badge>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-600">OCR Engine</span>
-                  <span className="font-mono text-slate-900 flex items-center gap-1">
-                    <Cpu size={13} className="text-emerald-600" />
+                  <span className="text-[#A7B8AC]">OCR Engine</span>
+                  <span className="font-mono text-[#F8FAF5] flex items-center gap-1">
+                    <Cpu size={13} className="text-[#10B981]" />
                     {latestJob.ocr_engine}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-600">Pages Processed</span>
-                  <span className="font-mono font-semibold text-emerald-700">{latestJob.pages_processed}</span>
+                  <span className="text-[#A7B8AC]">Pages Processed</span>
+                  <span className="font-mono font-semibold text-[#F5D77A]">{latestJob.pages_processed}</span>
                 </div>
                 <div>
-                  <div className="text-slate-600 mb-1.5">OpenCV & PDF Preprocessing Steps</div>
+                  <div className="text-[#A7B8AC] mb-1.5">OpenCV & PDF Preprocessing Steps</div>
                   <div className="flex flex-wrap gap-1.5">
                     {latestJob.preprocessing_applied.map((step) => (
                       <Badge key={step} variant="teal">
@@ -214,13 +214,13 @@ export function DocumentProcessingMonitorPage() {
                   </div>
                 </div>
                 {latestJob.dependency_warning ? (
-                  <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-amber-900">
+                  <div className="rounded-lg border border-amber-500/40 bg-amber-950/45 p-3 text-amber-200">
                     {latestJob.dependency_warning}
                   </div>
                 ) : null}
               </div>
             ) : (
-              <div className="text-xs text-slate-500 flex items-center gap-2">
+              <div className="text-xs text-[#A7B8AC] flex items-center gap-2">
                 <Activity size={14} /> No processing job executed for the selected document yet.
               </div>
             )}

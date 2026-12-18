@@ -80,7 +80,7 @@ export function DocumentClassificationPage() {
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
         <div className="xl:col-span-7">
-          <Card eyebrow="CLASSIFICATION PIPELINE" title="All Document Predictions">
+          <Card elevated3d eyebrow="CLASSIFICATION PIPELINE" title="All Document Predictions">
             <div className="space-y-3">
               {documents.map((doc) => {
                 const pred = doc.predicted_document_type || doc.document_type;
@@ -90,14 +90,14 @@ export function DocumentClassificationPage() {
                     key={doc.id}
                     type="button"
                     onClick={() => setSelectedDocId(doc.id)}
-                    className={`w-full text-left rounded-xl border p-4 space-y-2 transition-all ${
+                    className={`w-full text-left rounded-xl border p-4 space-y-2 transition-all cursor-pointer lt-3d-card lt-3d-card--hover ${
                       selectedDocId === doc.id
-                        ? "border-emerald-600 bg-emerald-50"
-                        : "border-slate-200 bg-slate-50"
+                        ? "border-[#D4AF37] bg-[#10382A] ring-2 ring-[#D4AF37]/20"
+                        : "border-[#D4AF37]/22 bg-[#071D16]/75"
                     }`}
                   >
                     <div className="flex justify-between items-center gap-2 flex-wrap">
-                      <strong className="text-sm text-slate-900">
+                      <strong className="text-sm text-[#F8FAF5]">
                         #{doc.id} · {doc.original_filename || doc.file_name}
                       </strong>
                       <div className="flex items-center gap-2">
@@ -111,7 +111,7 @@ export function DocumentClassificationPage() {
                         ) : null}
                       </div>
                     </div>
-                    <p className="text-xs text-slate-700">
+                    <p className="text-xs text-[#A7B8AC]">
                       {doc.classification_explanation || "Pending OCR classification run."}
                     </p>
                   </button>
@@ -161,7 +161,7 @@ export function DocumentClassificationPage() {
                 </Button>
               </div>
             ) : (
-              <div className="text-xs text-slate-400">Select a document to review classification.</div>
+              <div className="text-xs text-[#A7B8AC]">Select a document to review classification.</div>
             )}
           </Card>
         </div>

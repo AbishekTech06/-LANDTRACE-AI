@@ -85,7 +85,7 @@ export function DuplicateDetectionPage() {
         description="Records are never auto-merged. Authorized officers review flagged pairs."
       >
         {loading ? (
-          <div className="text-xs text-slate-400">Scanning SHA-256 and OCR similarity...</div>
+          <div className="text-xs text-[#A7B8AC]">Scanning SHA-256 and OCR similarity...</div>
         ) : matches.length === 0 ? (
           <EmptyState
             icon={<CopyCheck size={20} />}
@@ -97,7 +97,7 @@ export function DuplicateDetectionPage() {
             {matches.map((m) => (
               <div
                 key={m.id}
-                className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2.5"
+                className="rounded-xl border border-[#D4AF37]/24 bg-[#071D16]/75 p-4 space-y-2.5"
               >
                 <div className="flex flex-wrap justify-between items-center gap-2">
                   <div className="flex items-center gap-2">
@@ -112,7 +112,7 @@ export function DuplicateDetectionPage() {
                     >
                       {m.match_category.replace("_", " ").toUpperCase()}
                     </Badge>
-                    <span className="font-mono text-xs text-slate-900">
+                    <span className="font-mono text-xs text-[#F8FAF5]">
                       Matches Document #{m.matched_document_id}
                       {m.matched_filename ? ` (${m.matched_filename})` : ""} ·{" "}
                       {Math.round(m.similarity_score * 100)}% Similarity
@@ -121,7 +121,7 @@ export function DuplicateDetectionPage() {
                   <div className="flex items-center gap-2">
                     <Link
                       to={`/documents/compare?doc=${selectedDocId ?? ""}`}
-                      className="text-xs font-medium text-emerald-700 hover:underline inline-flex items-center gap-1"
+                      className="text-xs font-medium text-[#F5D77A] hover:underline inline-flex items-center gap-1"
                     >
                       <GitCompare size={12} />
                       Compare Side-by-Side
@@ -130,7 +130,7 @@ export function DuplicateDetectionPage() {
                   </div>
                 </div>
 
-                <ul className="list-disc pl-5 text-xs text-slate-700 space-y-1">
+                <ul className="list-disc pl-5 text-xs text-[#A7B8AC] space-y-1">
                   {m.match_reasons.map((r, i) => (
                     <li key={i}>{r}</li>
                   ))}

@@ -181,9 +181,9 @@ export function DocumentUploadCenterPage() {
       />
 
       <div className="lt-callout-legal" role="note">
-        <AlertCircle size={16} className="shrink-0 mt-0.5 text-amber-600" />
+        <AlertCircle size={16} className="shrink-0 mt-0.5 text-amber-400" />
         <div>
-          <strong className="text-slate-900">Workflow:</strong> (1) Select or drag a PDF/image file &rarr; (2) Click Upload &rarr; (3) Watch progress &rarr; (4) Inspect OCR extracted text &rarr; (5) Review fields &rarr; (6) Confirm values &rarr; (7) Preview document. <strong>OCR output is never legally verified ownership.</strong>
+          <strong className="text-amber-200">Workflow:</strong> (1) Select or drag a PDF/image file &rarr; (2) Click Upload &rarr; (3) Watch progress &rarr; (4) Inspect OCR extracted text &rarr; (5) Review fields &rarr; (6) Confirm values &rarr; (7) Preview document. <strong>OCR output is never legally verified ownership.</strong>
         </div>
       </div>
 
@@ -204,6 +204,7 @@ export function DocumentUploadCenterPage() {
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
         <div className="xl:col-span-7 space-y-6 min-w-0">
           <Card
+            elevated3d
             eyebrow="SECURE BINARY INGESTION"
             title="Upload Land Documents"
             description="Supports multi-file drag & drop for PDF, JPG, JPEG, PNG, and TIFF up to 15 MB."
@@ -222,17 +223,19 @@ export function DocumentUploadCenterPage() {
                 }}
                 onDragLeave={() => setDragActive(false)}
                 onDrop={handleDrop}
-                className={`rounded-2xl border-2 border-dashed p-8 text-center transition-all ${
+                className={`rounded-2xl border-2 border-dashed p-8 text-center transition-all shadow-[inset_0_1px_0_rgba(245,215,122,0.12),0_12px_28px_-14px_rgba(2,10,7,0.65)] ${
                   dragActive
-                    ? "border-emerald-600 bg-emerald-50"
-                    : "border-slate-300 bg-slate-50 hover:border-emerald-500/50"
+                    ? "border-[#10B981] bg-[#10382A]"
+                    : "border-[#D4AF37]/35 bg-[#071D16]/75 hover:border-[#D4AF37]/75"
                 }`}
               >
-                <UploadCloud size={32} className="mx-auto text-emerald-700 mb-3" />
-                <div className="text-sm font-semibold text-slate-900">
+                <div className="w-12 h-12 mx-auto mb-3 rounded-2xl lt-3d-card grid place-items-center text-[#F5D77A] lt-3d-float">
+                  <UploadCloud size={26} />
+                </div>
+                <div className="text-sm font-semibold text-[#F8FAF5]">
                   Drag and drop land documents here
                 </div>
-                <p className="text-xs text-slate-600 mt-1">
+                <p className="text-xs text-[#A7B8AC] mt-1">
                   Server validates binary signatures, generates UUID storage keys, and computes SHA-256 hashes.
                 </p>
                 <label className="mt-4 inline-flex lt-btn lt-btn--secondary lt-btn--sm cursor-pointer">
@@ -269,33 +272,33 @@ export function DocumentUploadCenterPage() {
                   </select>
                 </div>
 
-                <label className="inline-flex items-center gap-2 text-xs text-slate-800 cursor-pointer pb-2.5">
+                <label className="inline-flex items-center gap-2 text-xs text-[#F8FAF5] cursor-pointer pb-2.5">
                   <input
                     type="checkbox"
                     checked={autoProcess}
                     onChange={(e) => setAutoProcess(e.target.checked)}
-                    className="accent-emerald-600"
+                    className="accent-[#10B981]"
                   />
                   Automatically run OpenCV preprocessing & OCR after upload
                 </label>
               </div>
 
               {queuedFiles.length > 0 ? (
-                <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3.5">
-                  <div className="text-xs font-mono text-emerald-700">
+                <div className="space-y-2 rounded-xl border border-[#D4AF37]/24 bg-[#071D16]/80 p-3.5">
+                  <div className="text-xs font-mono text-[#F5D77A]">
                     STAGED FOR UPLOAD ({queuedFiles.length})
                   </div>
                   {queuedFiles.map((f, idx) => (
                     <div
                       key={`${f.name}-${idx}`}
-                      className="flex items-center justify-between text-xs text-slate-700"
+                      className="flex items-center justify-between text-xs text-[#F8FAF5]"
                     >
                       <span className="font-mono truncate">{f.name}</span>
                       <div className="flex items-center gap-3">
-                        <span>{Math.max(1, Math.round(f.size / 1024))} KB</span>
+                        <span className="text-[#A7B8AC]">{Math.max(1, Math.round(f.size / 1024))} KB</span>
                         <button
                           type="button"
-                          className="text-rose-600 hover:underline bg-transparent border-0 cursor-pointer text-xs font-medium"
+                          className="text-rose-400 hover:underline bg-transparent border-0 cursor-pointer text-xs font-medium"
                           onClick={() =>
                             setQueuedFiles((prev) => prev.filter((_, i) => i !== idx))
                           }
@@ -310,13 +313,13 @@ export function DocumentUploadCenterPage() {
 
               {uploading || uploadProgress > 0 ? (
                 <div className="space-y-1">
-                  <div className="flex justify-between text-xs font-mono text-emerald-700 font-semibold">
+                  <div className="flex justify-between text-xs font-mono text-[#10B981] font-semibold">
                     <span>{uploading ? "UPLOADING & HASHING..." : "UPLOAD COMPLETE"}</span>
                     <span>{uploadProgress}%</span>
                   </div>
-                  <div className="h-2 rounded-full bg-slate-200 overflow-hidden">
+                  <div className="h-2 rounded-full bg-[#071D16] border border-[#D4AF37]/20 overflow-hidden">
                     <div
-                      className="h-full bg-gradient-to-r from-emerald-600 to-teal-500 transition-all"
+                      className="h-full bg-[#10B981] transition-all"
                       style={{ width: `${uploadProgress}%` }}
                     />
                   </div>
@@ -348,15 +351,15 @@ export function DocumentUploadCenterPage() {
                     key={doc.id}
                     className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border p-3.5 transition-all ${
                       selectedDocId === doc.id
-                        ? "border-emerald-600 bg-emerald-50"
-                        : "border-slate-200 bg-slate-50"
+                        ? "border-[#D4AF37] bg-[#10382A]"
+                        : "border-[#D4AF37]/20 bg-[#071D16]/75"
                     }`}
                   >
                     <div className="min-w-0">
-                      <div className="text-sm font-semibold text-slate-900 truncate">
+                      <div className="text-sm font-semibold text-[#F8FAF5] truncate">
                         {doc.original_filename || doc.file_name}
                       </div>
-                      <div className="text-xs font-mono text-slate-500 mt-0.5">
+                      <div className="text-xs font-mono text-[#A7B8AC] mt-0.5">
                         SHA-256: {doc.document_hash.slice(0, 16)}… ·{" "}
                         {Math.round(doc.file_size_bytes / 1024)} KB
                       </div>
@@ -446,7 +449,7 @@ export function DocumentUploadCenterPage() {
                 fileName={selectedDoc.original_filename || selectedDoc.file_name}
               />
             ) : (
-              <div className="text-xs text-slate-500">
+              <div className="text-xs text-[#A7B8AC]">
                 Select an uploaded document to inspect its streamed binary preview.
               </div>
             )}

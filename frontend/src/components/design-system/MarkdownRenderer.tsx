@@ -7,7 +7,7 @@ function renderInline(text: string): ReactNode[] {
       return (
         <code
           key={i}
-          className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200/80 font-mono text-[12px] text-emerald-800 break-words"
+          className="px-1.5 py-0.5 rounded bg-[#071D16] border border-[#D4AF37]/30 font-mono text-[12px] text-[#F5D77A] break-words"
         >
           {tok.slice(1, -1)}
         </code>
@@ -15,14 +15,14 @@ function renderInline(text: string): ReactNode[] {
     }
     if (tok.startsWith("**") && tok.endsWith("**") && tok.length >= 4) {
       return (
-        <strong key={i} className="font-semibold text-slate-900">
+        <strong key={i} className="font-semibold text-[#F8FAF5]">
           {tok.slice(2, -2)}
         </strong>
       );
     }
     if (tok.startsWith("*") && tok.endsWith("*") && tok.length >= 2) {
       return (
-        <em key={i} className="italic text-slate-700">
+        <em key={i} className="italic text-[#A7B8AC]">
           {tok.slice(1, -1)}
         </em>
       );
@@ -81,10 +81,10 @@ export function MarkdownRenderer({
       blocks.push(
         <div
           key={`code-${idx}`}
-          className="my-2 rounded-xl border border-blue-200 bg-slate-50 text-slate-800 overflow-hidden"
+          className="my-2 rounded-xl border border-[#D4AF37]/30 bg-[#071D16] text-[#F8FAF5] overflow-hidden"
         >
           {lang ? (
-            <div className="px-3 py-1 bg-blue-50/80 border-b border-blue-200 text-[10px] font-mono uppercase tracking-wider text-blue-700 font-semibold">
+            <div className="px-3 py-1 bg-[#0B2B20] border-b border-[#D4AF37]/25 text-[10px] font-mono uppercase tracking-wider text-[#F5D77A] font-semibold">
               {lang}
             </div>
           ) : null}
@@ -112,10 +112,10 @@ export function MarkdownRenderer({
       blocks.push(
         <div
           key={`tbl-${idx}`}
-          className="my-2.5 w-full overflow-x-auto rounded-xl border border-slate-200 bg-white"
+          className="my-2.5 w-full overflow-x-auto rounded-xl border border-[#D4AF37]/25 bg-[#071D16]"
         >
           <table className="w-full text-left text-xs border-collapse">
-            <thead className="bg-slate-50 border-b border-slate-200 text-slate-700">
+            <thead className="bg-[#0B2B20] border-b border-[#D4AF37]/25 text-[#F5D77A]">
               <tr>
                 {headers.map((h, hIdx) => (
                   <th key={hIdx} className="px-3 py-2 font-semibold whitespace-nowrap">
@@ -124,11 +124,11 @@ export function MarkdownRenderer({
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#A7B8AC]/15">
               {rows.map((r, rIdx) => (
-                <tr key={rIdx} className="hover:bg-slate-50/70">
+                <tr key={rIdx} className="hover:bg-[#0B2B20]/60">
                   {headers.map((_, cIdx) => (
-                    <td key={cIdx} className="px-3 py-2 text-slate-700 align-top">
+                    <td key={cIdx} className="px-3 py-2 text-[#F8FAF5] align-top">
                       {renderInline(r[cIdx] ?? "")}
                     </td>
                   ))}
@@ -143,7 +143,7 @@ export function MarkdownRenderer({
 
     // Horizontal rule
     if (/^---+$/.test(trimmed)) {
-      blocks.push(<hr key={`hr-${idx}`} className="my-2.5 border-slate-200/80" />);
+      blocks.push(<hr key={`hr-${idx}`} className="my-2.5 border-[#D4AF37]/20" />);
       idx += 1;
       continue;
     }
@@ -155,10 +155,10 @@ export function MarkdownRenderer({
       const body = headingMatch[2];
       const cls =
         level === 1
-          ? "text-base font-bold text-slate-950 mt-2.5 mb-1"
+          ? "text-base font-bold text-[#F8FAF5] mt-2.5 mb-1"
           : level === 2
-          ? "text-sm font-bold text-slate-900 mt-2 mb-1"
-          : "text-[13.5px] font-semibold text-emerald-800 mt-2 mb-0.5";
+          ? "text-sm font-bold text-[#F5D77A] mt-2 mb-1"
+          : "text-[13.5px] font-semibold text-[#10B981] mt-2 mb-0.5";
       blocks.push(
         <div key={`h-${idx}`} className={cls}>
           {renderInline(body)}
@@ -176,7 +176,7 @@ export function MarkdownRenderer({
         idx += 1;
       }
       blocks.push(
-        <ul key={`ul-${idx}`} className="my-1.5 pl-4 space-y-1 list-disc text-slate-800">
+        <ul key={`ul-${idx}`} className="my-1.5 pl-4 space-y-1 list-disc text-[#F8FAF5]">
           {items.map((item, iIdx) => (
             <li key={iIdx} className="leading-relaxed">
               {renderInline(item)}
@@ -195,7 +195,7 @@ export function MarkdownRenderer({
         idx += 1;
       }
       blocks.push(
-        <ol key={`ol-${idx}`} className="my-1.5 pl-5 space-y-1 list-decimal text-slate-800">
+        <ol key={`ol-${idx}`} className="my-1.5 pl-5 space-y-1 list-decimal text-[#F8FAF5]">
           {items.map((item, iIdx) => (
             <li key={iIdx} className="leading-relaxed">
               {renderInline(item)}
@@ -222,7 +222,7 @@ export function MarkdownRenderer({
       idx += 1;
     }
     blocks.push(
-      <p key={`p-${idx}`} className="my-1 leading-relaxed text-slate-800">
+      <p key={`p-${idx}`} className="my-1 leading-relaxed text-[#F8FAF5]">
         {renderInline(paraLines.join(" "))}
       </p>
     );

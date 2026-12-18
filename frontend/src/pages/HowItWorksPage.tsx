@@ -15,6 +15,7 @@ import {
   Search,
   SlidersHorizontal,
 } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Badge, Button, Card } from "../components/design-system";
 import { useAuth } from "../context/AuthContext";
@@ -115,26 +116,27 @@ const STEPS = [
 
 export function HowItWorksPage() {
   const { isAuthenticated } = useAuth();
+  const prefersReduced = useReducedMotion();
 
   const content = (
     <div className="space-y-6 lt-page-enter max-w-5xl mx-auto">
-      {/* Bright Header Banner */}
-      <div className="rounded-2xl bg-gradient-to-r from-blue-600 via-teal-600 to-emerald-600 text-white border border-blue-500/30 shadow-elevated p-6 sm:p-8">
+      {/* Forest & Gold Header Banner */}
+      <div className="rounded-2xl bg-[#0B2B20] text-[#F8FAF5] border border-[#D4AF37]/30 shadow-elevated p-6 sm:p-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <Badge className="!bg-white/15 !border-white/25 !text-white">
+            <Badge variant="gold">
               FIRST-TIME USER ONBOARDING
             </Badge>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F8FAF5]">
               How LandTrace AI Works
             </h1>
-            <p className="text-sm text-blue-50 leading-relaxed">
+            <p className="text-sm text-[#A7B8AC] leading-relaxed">
               Follow these 9 steps to digitize land records, verify extracted OCR data, inspect PostGIS parcel
               boundaries, and ask bilingual questions using our grounded AI Land Assistant.
             </p>
           </div>
           <Link to={isAuthenticated ? "/dashboard" : "/register"} className="no-underline shrink-0">
-            <Button variant="secondary" size="md" className="px-5 py-2.5 text-sm shadow-sm">
+            <Button variant="primary" size="md" className="px-5 py-2.5 text-sm shadow-sm">
               {isAuthenticated ? "Return to Dashboard" : "Get Started Free"} <ArrowRight size={16} />
             </Button>
           </Link>
@@ -142,11 +144,11 @@ export function HowItWorksPage() {
       </div>
 
       {/* Mandatory Legal Notice */}
-      <div className="rounded-xl border border-amber-300 bg-amber-50 p-5 flex items-start gap-3.5 text-amber-950">
-        <AlertTriangle size={20} className="text-amber-700 shrink-0 mt-0.5" />
+      <div className="rounded-xl border border-amber-500/40 bg-amber-950/40 p-5 flex items-start gap-3.5 text-amber-100">
+        <AlertTriangle size={20} className="text-amber-400 shrink-0 mt-0.5" />
         <div className="space-y-1 text-sm">
-          <div className="font-bold">OCR Assistance vs. Official Land Ownership</div>
-          <p className="text-xs sm:text-sm text-amber-900 leading-relaxed">
+          <div className="font-bold text-amber-200">OCR Assistance vs. Official Land Ownership</div>
+          <p className="text-xs sm:text-sm text-amber-100/90 leading-relaxed">
             AI OCR extraction, automated risk scoring, and AI Land Assistant explanations assist citizen review and
             preliminary analysis only. They do <strong>not</strong> grant statutory ownership title or replace
             verification by an authorized Revenue Officer, licensed surveyor, or Sub-Registrar office.
@@ -155,27 +157,35 @@ export function HowItWorksPage() {
       </div>
 
       {/* 9-Step Timeline — responsive vertical rail at 390px and multi-col grid above */}
-      <div className="relative pl-5 sm:pl-8 space-y-4 before:content-[''] before:absolute before:left-2.5 sm:before:left-4 before:top-4 before:bottom-4 before:w-0.5 before:bg-gradient-to-b before:from-blue-300 before:via-cyan-300 before:to-emerald-300">
+      <div className="relative pl-5 sm:pl-8 space-y-4 before:content-[''] before:absolute before:left-2.5 sm:before:left-4 before:top-4 before:bottom-4 before:w-0.5 before:bg-[#D4AF37]/35">
         {STEPS.map((step) => {
           const Icon = step.icon;
           const targetRoute = !isAuthenticated && step.number > 1 ? "/login" : step.route;
+          const useScrollAnim = !prefersReduced && typeof IntersectionObserver !== "undefined";
           return (
-            <div key={step.number} className="relative">
+            <motion.div
+              key={step.number}
+              initial={useScrollAnim ? { opacity: 0, y: 12 } : false}
+              whileInView={useScrollAnim ? { opacity: 1, y: 0 } : undefined}
+              viewport={useScrollAnim ? { once: true, amount: 0.15 } : undefined}
+              transition={{ duration: 0.25, ease: "easeOut" }}
+              className="relative"
+            >
               <span
-                className="absolute -left-5 sm:-left-8 top-5 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-blue-600 to-emerald-500 text-white font-mono text-xs font-bold grid place-items-center shadow-sm ring-4 ring-[#f8fbff]"
+                className="absolute -left-5 sm:-left-8 top-5 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#10B981] text-[#042419] font-mono text-xs font-bold grid place-items-center lt-3d-pill ring-4 ring-[#071D16]"
                 aria-hidden="true"
               >
                 {step.number}
               </span>
-              <Card>
+              <Card interactive elevated3d>
                 <div className="lt-card-body flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-1.5 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <Icon size={16} className="text-emerald-700 shrink-0" />
-                      <h2 className="text-base font-bold text-slate-900">{step.title}</h2>
+                      <Icon size={16} className="text-[#F5D77A] shrink-0" />
+                      <h2 className="text-base font-bold text-[#F8FAF5]">{step.title}</h2>
                     </div>
-                    <p className="text-sm font-medium text-slate-700">{step.summary}</p>
-                    <p className="text-xs text-slate-600 leading-relaxed">{step.detail}</p>
+                    <p className="text-sm font-medium text-[#F8FAF5]">{step.summary}</p>
+                    <p className="text-xs text-[#A7B8AC] leading-relaxed">{step.detail}</p>
                   </div>
 
                   <Link to={targetRoute} className="no-underline shrink-0 self-start sm:self-center">
@@ -185,7 +195,7 @@ export function HowItWorksPage() {
                   </Link>
                 </div>
               </Card>
-            </div>
+            </motion.div>
           );
         })}
       </div>
@@ -194,7 +204,7 @@ export function HowItWorksPage() {
       <Card
         title="Bilingual AI Land Assistant (English & தமிழ்)"
         eyebrow="SOURCE-GROUNDED GUIDANCE"
-        icon={<Bot size={18} className="text-emerald-700" />}
+        icon={<Bot size={18} className="text-[#10B981]" />}
         actions={
           <Link to={isAuthenticated ? "/assistant" : "/login"} className="no-underline">
             <Button variant="primary" size="sm">
@@ -203,10 +213,10 @@ export function HowItWorksPage() {
           </Link>
         }
       >
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-700">
-          <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
-            <div className="font-semibold text-slate-900 flex items-center gap-1.5">
-              <CheckCircle2 size={14} className="text-emerald-700" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-[#A7B8AC]">
+          <div className="p-3.5 rounded-lg bg-[#071D16]/85 border border-[#D4AF37]/22 space-y-1.5">
+            <div className="font-semibold text-[#F8FAF5] flex items-center gap-1.5">
+              <CheckCircle2 size={14} className="text-[#10B981]" />
               Authoritative Tamil Nadu &amp; India Sources
             </div>
             <p className="leading-relaxed">
@@ -214,9 +224,9 @@ export function HowItWorksPage() {
               conversions in English, தமிழ், or Tanglish with citations to TN e-Services &amp; TNREGINET.
             </p>
           </div>
-          <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
-            <div className="font-semibold text-slate-900 flex items-center gap-1.5">
-              <CheckCircle2 size={14} className="text-emerald-700" />
+          <div className="p-3.5 rounded-lg bg-[#071D16]/85 border border-[#D4AF37]/22 space-y-1.5">
+            <div className="font-semibold text-[#F8FAF5] flex items-center gap-1.5">
+              <CheckCircle2 size={14} className="text-[#10B981]" />
               Zero Automatic External Data Sharing
             </div>
             <p className="leading-relaxed">
@@ -241,11 +251,11 @@ export function HowItWorksPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f8fbff] text-slate-900">
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md">
+    <div className="min-h-screen flex flex-col bg-[#071D16] text-[#F8FAF5]">
+      <header className="sticky top-0 z-40 border-b border-[#D4AF37]/22 bg-[#071D16]/90 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <Link to="/" className="inline-flex items-center gap-2.5 text-slate-900 no-underline">
-            <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-emerald-500 text-white grid place-items-center shadow-sm">
+          <Link to="/" className="inline-flex items-center gap-2.5 text-[#F8FAF5] no-underline">
+            <span className="w-8 h-8 rounded-lg bg-[#10B981] text-[#042419] grid place-items-center shadow-sm">
               <Compass size={17} />
             </span>
             <span className="font-bold text-sm tracking-tight">LandTrace AI</span>

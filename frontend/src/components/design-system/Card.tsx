@@ -7,6 +7,7 @@ export interface CardProps {
   icon?: ReactNode;
   actions?: ReactNode;
   interactive?: boolean;
+  elevated3d?: boolean;
   children: ReactNode;
   className?: string;
 }
@@ -18,19 +19,22 @@ export function Card({
   icon,
   actions,
   interactive = false,
+  elevated3d = false,
   children,
   className = "",
 }: CardProps) {
   const hasHeader = Boolean(eyebrow || title || description || icon || actions);
   return (
     <section
-      className={`lt-card min-w-0 overflow-hidden ${interactive ? "lt-card--interactive" : ""} ${className}`.trim()}
+      className={`lt-card min-w-0 overflow-hidden ${interactive ? "lt-card--interactive" : ""} ${
+        elevated3d ? "lt-card--elevated-3d" : ""
+      } ${className}`.trim()}
     >
       {hasHeader ? (
         <header className="lt-card-header">
           <div className="flex items-start gap-2.5 min-w-0">
             {icon ? (
-              <div className="w-8 h-8 shrink-0 rounded-lg bg-emerald-50 border border-emerald-200/70 grid place-items-center text-emerald-700 mt-0.5">
+              <div className="w-8 h-8 shrink-0 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/35 grid place-items-center text-[#F5D77A] mt-0.5 shadow-xs">
                 {icon}
               </div>
             ) : null}

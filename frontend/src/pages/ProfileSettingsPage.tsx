@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { motion } from "framer-motion";
 import { CheckCircle2, Globe2, RefreshCw, ShieldCheck, Sparkles, User as UserIcon } from "lucide-react";
 import { Badge, Button, Card } from "../components/design-system";
 import { ModuleGuideBanner } from "../components/dashboard/ModuleGuideBanner";
@@ -134,7 +135,7 @@ export function ProfileSettingsPage() {
                   <input
                     id="prof-email"
                     disabled
-                    className="lt-input bg-slate-100 text-slate-600"
+                    className="lt-input bg-[#071D16]/60 text-[#A7B8AC]"
                     value={user?.email || ""}
                   />
                 </div>
@@ -153,7 +154,7 @@ export function ProfileSettingsPage() {
                   <input
                     id="prof-role"
                     disabled
-                    className="lt-input bg-slate-100 text-slate-600 uppercase"
+                    className="lt-input bg-[#071D16]/60 text-[#F5D77A] uppercase"
                     value={(user?.role || "citizen").replace("_", " ")}
                   />
                 </div>
@@ -198,6 +199,7 @@ export function ProfileSettingsPage() {
           </Card>
 
           <Card
+            elevated3d
             eyebrow="WORKSPACE PREFERENCES"
             title="Language & Onboarding Controls"
             description="Configure default AI Assistant language and reopen first-time orientation anytime."
@@ -211,25 +213,36 @@ export function ProfileSettingsPage() {
                     { id: "auto" as const, label: "Auto-Detect (EN / தமிழ்)" },
                     { id: "en" as const, label: "English" },
                     { id: "ta" as const, label: "தமிழ் (Tamil)" },
-                  ].map((opt) => (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => handleLanguageChange(opt.id)}
-                      className={`px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition-colors ${
-                        preferredLang === opt.id
-                          ? "bg-gradient-to-r from-blue-600 to-emerald-600 text-white border-transparent shadow-xs"
-                          : "bg-white text-slate-700 border-slate-200 hover:border-blue-300"
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
+                  ].map((opt) => {
+                    const active = preferredLang === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => handleLanguageChange(opt.id)}
+                        className={`relative px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition-colors ${
+                          active
+                            ? "text-[#042419] font-semibold border-transparent"
+                            : "bg-[#071D16]/75 text-[#A7B8AC] border-[#D4AF37]/25 hover:border-[#D4AF37] hover:text-[#F5D77A]"
+                        }`}
+                      >
+                        {active ? (
+                          <motion.span
+                            layoutId="pref-lang-pill"
+                            transition={{ type: "spring", stiffness: 440, damping: 32 }}
+                            aria-hidden="true"
+                            className="absolute inset-0 rounded-lg bg-[#10B981] lt-3d-pill -z-0"
+                          />
+                        ) : null}
+                        <span className="relative z-10">{opt.label}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-                <div className="text-slate-600">
+              <div className="pt-3 border-t border-[#D4AF37]/18 flex flex-wrap items-center justify-between gap-3">
+                <div className="text-[#A7B8AC]">
                   Want to revisit the welcome walkthrough popup on your next dashboard load?
                 </div>
                 <Button
@@ -252,25 +265,25 @@ export function ProfileSettingsPage() {
         </div>
 
         <div className="lg:col-span-5 space-y-4">
-          <Card eyebrow="SECURITY & PRIVACY" title="Access & Session Status" icon={<ShieldCheck size={16} />}>
-            <div className="space-y-3 text-xs text-slate-700">
-              <div className="flex items-center justify-between py-2 border-b border-slate-100">
+          <Card elevated3d eyebrow="SECURITY & PRIVACY" title="Access & Session Status" icon={<ShieldCheck size={16} />}>
+            <div className="space-y-3 text-xs text-[#A7B8AC]">
+              <div className="flex items-center justify-between py-2 border-b border-[#D4AF37]/18">
                 <span>Role Status</span>
                 <Badge variant="emerald">{(user?.verification_status || "verified").replace("_", " ").toUpperCase()}</Badge>
               </div>
-              <div className="flex items-center justify-between py-2 border-b border-slate-100">
+              <div className="flex items-center justify-between py-2 border-b border-[#D4AF37]/18">
                 <span>AI Privacy Protection</span>
-                <span className="inline-flex items-center gap-1 font-semibold text-emerald-700">
+                <span className="inline-flex items-center gap-1 font-semibold text-[#10B981]">
                   <ShieldCheck size={14} /> Local DB Isolation
                 </span>
               </div>
-              <div className="flex items-center justify-between py-2 border-b border-slate-100">
+              <div className="flex items-center justify-between py-2 border-b border-[#D4AF37]/18">
                 <span>Member Since</span>
-                <span className="font-mono text-slate-800">
+                <span className="font-mono text-[#F5D77A]">
                   {user?.created_at ? new Date(user.created_at).toLocaleDateString() : "Active"}
                 </span>
               </div>
-              <p className="text-slate-600 leading-relaxed pt-1">
+              <p className="text-[#A7B8AC] leading-relaxed pt-1">
                 Sessions use short-lived 15-minute access tokens paired with rotating SHA-256 refresh tokens.
                 Private documents and records never leave your authenticated backend session automatically.
               </p>

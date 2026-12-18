@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, Eye, EyeOff, Lock, ShieldCheck } from "lucide-react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "../components/design-system";
-import { CadastralMapIllustration } from "../components/geospatial/CadastralMapIllustration";
+import { CadastralShowcase3D } from "../components/geospatial/CadastralShowcase3D";
 import { useAuth } from "../context/AuthContext";
 
 interface LocationState {
@@ -13,6 +14,7 @@ export function LoginPage() {
   const { isAuthenticated, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const prefersReduced = useReducedMotion();
   const state = (location.state as LocationState | null) || null;
 
   const [email, setEmail] = useState("");
@@ -68,36 +70,43 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-[#f8fbff] text-slate-900">
-      {/* Bright Geospatial Brand Panel */}
-      <aside className="lg:col-span-5 xl:col-span-5 bg-gradient-to-br from-blue-50 via-[#f4f9ff] to-emerald-50 text-slate-900 border-b lg:border-b-0 lg:border-r border-blue-200/70 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
-        <CadastralMapIllustration />
+    <div className="min-h-screen grid grid-cols-1 grid-rows-[auto_1fr] lg:grid-rows-1 lg:grid-cols-[48%_52%] bg-[#071D16] text-[#F8FAF5]">
+      {/* Left Forest & Gold 3D Cadastral Showcase (compact header strip below lg) */}
+      <aside className="lg:bg-[#071D16] lg:border-r lg:border-[#D4AF37]/22">
+        <div className="lg:sticky lg:top-0 lg:h-screen">
+          <CadastralShowcase3D variant="login" />
+        </div>
       </aside>
 
-      {/* Elevated Sign-In Form Workspace */}
-      <main className="lg:col-span-7 xl:col-span-7 flex flex-col justify-center px-4 sm:px-8 lg:px-14 py-10 bg-white">
-        <div className="w-full max-w-md mx-auto space-y-6">
-          <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+      {/* Rich Forest Glass Auth Workspace */}
+      <main className="flex flex-col justify-center px-5 sm:px-10 lg:px-14 py-7 sm:py-10 bg-[#08221A]">
+        <div className="w-full max-w-[440px] mx-auto space-y-6">
+          <div className="flex items-center justify-between text-xs font-medium text-[#A7B8AC]">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 text-slate-600 hover:text-slate-900 no-underline"
+              className="inline-flex items-center gap-1.5 text-[#A7B8AC] hover:text-[#F5D77A] no-underline"
             >
               <ArrowLeft size={14} /> Back to Home
             </Link>
-            <Link to="/how-it-works" className="text-emerald-700 hover:underline no-underline">
+            <Link to="/how-it-works" className="text-[#10B981] hover:text-[#F5D77A] hover:underline no-underline font-semibold">
               How It Works
             </Link>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl shadow-card p-6 sm:p-8 space-y-6">
-            <div className="space-y-2">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-semibold tracking-wide">
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+            className="rounded-2xl border border-[#D4AF37]/24 bg-[#0B2B20]/85 backdrop-blur-md p-6 sm:p-7 shadow-[0_20px_50px_-15px_rgba(2,10,7,0.75)] space-y-6"
+          >
+            <div className="space-y-2.5">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/38 text-[#F5D77A] text-[11px] font-semibold tracking-wide">
                 <Lock size={12} /> AUTHENTICATED ACCESS
               </div>
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+              <h1 className="text-[28px] leading-tight font-bold tracking-tight text-[#F8FAF5]">
                 Sign In to LandTrace AI
               </h1>
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-[#A7B8AC] leading-relaxed">
                 Enter your registered credentials to access your citizen portfolio, OCR pipeline, and GIS workspace.
               </p>
             </div>
@@ -105,7 +114,7 @@ export function LoginPage() {
             {formError && (
               <div
                 role="alert"
-                className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-800"
+                className="rounded-xl border border-rose-500/45 bg-rose-950/45 px-3.5 py-2.5 text-xs font-medium text-rose-200"
               >
                 {formError}
               </div>
@@ -120,7 +129,7 @@ export function LoginPage() {
                   id="login-email"
                   type="email"
                   autoComplete="email"
-                  className="lt-input"
+                  className="lt-input lt-input--auth"
                   placeholder="name@example.com"
                   value={email}
                   onChange={(e) => {
@@ -138,7 +147,7 @@ export function LoginPage() {
                   </label>
                   <Link
                     to="/forgot-password"
-                    className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 no-underline"
+                    className="text-xs font-semibold text-[#F5D77A] hover:text-[#10B981] no-underline"
                   >
                     Forgot password?
                   </Link>
@@ -148,7 +157,7 @@ export function LoginPage() {
                     id="login-password"
                     type={showPassword ? "text" : "password"}
                     autoComplete="current-password"
-                    className="lt-input pr-11"
+                    className="lt-input lt-input--auth pr-11"
                     placeholder="Enter your password"
                     value={password}
                     onChange={(e) => {
@@ -160,7 +169,7 @@ export function LoginPage() {
                     type="button"
                     aria-label={showPassword ? "Hide password" : "Show password"}
                     onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-slate-500 hover:text-slate-900 hover:bg-slate-100 border-0 bg-transparent cursor-pointer"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-[#A7B8AC] hover:text-[#F5D77A] hover:bg-[#071D16] border-0 bg-transparent cursor-pointer"
                   >
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
@@ -168,12 +177,12 @@ export function LoginPage() {
                 {passwordError && <div className="lt-field-error">{passwordError}</div>}
               </div>
 
-              <label className="inline-flex items-center gap-2 text-xs text-slate-700 cursor-pointer select-none">
+              <label className="inline-flex items-center gap-2 text-xs text-[#A7B8AC] cursor-pointer select-none pt-0.5">
                 <input
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-600"
+                  className="rounded border-[#D4AF37]/40 bg-[#071D16] text-[#10B981] focus:ring-[#D4AF37]"
                 />
                 <span>Remember me (30-day session)</span>
               </label>
@@ -182,26 +191,26 @@ export function LoginPage() {
                 type="submit"
                 variant="primary"
                 size="md"
-                className="w-full justify-center py-2.5 text-sm"
+                className="w-full justify-center min-h-[46px] text-sm"
                 isLoading={submitting}
               >
                 Sign In to Registry
               </Button>
             </form>
 
-            <div className="pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
+            <div className="pt-4 border-t border-[#D4AF37]/18 flex items-center justify-between text-xs text-[#A7B8AC]">
               <span>New to LandTrace AI?</span>
               <Link
                 to="/register"
-                className="font-semibold text-emerald-700 hover:text-emerald-800 no-underline"
+                className="font-semibold text-[#F5D77A] hover:text-[#10B981] no-underline"
               >
                 Register Account
               </Link>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="flex items-center justify-center gap-2 text-xs text-slate-500">
-            <ShieldCheck size={14} className="text-emerald-700" />
+          <div className="flex items-center gap-2 text-xs text-[#A7B8AC] pt-1">
+            <ShieldCheck size={14} className="text-[#10B981] shrink-0" />
             <span>Protected with Argon2id hashing and isolated PostgreSQL sessions.</span>
           </div>
         </div>

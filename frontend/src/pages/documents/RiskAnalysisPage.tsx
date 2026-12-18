@@ -71,7 +71,7 @@ export function RiskAnalysisPage() {
             />
           </section>
 
-          <Card eyebrow="EXPLAINABLE FLAGS" title="Detected Risk Indicators">
+          <Card elevated3d eyebrow="EXPLAINABLE FLAGS" title="Detected Risk Indicators">
             {bundle.indicators.length === 0 ? (
               <EmptyState
                 icon={<ShieldCheck size={20} />}
@@ -83,10 +83,10 @@ export function RiskAnalysisPage() {
                 {bundle.indicators.map((ind) => (
                   <div
                     key={ind.id}
-                    className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2"
+                    className="rounded-xl lt-3d-card lt-3d-card--hover p-4 space-y-2"
                   >
                     <div className="flex justify-between items-center gap-2 flex-wrap">
-                      <span className="font-mono text-xs text-emerald-700">
+                      <span className="font-mono text-xs text-[#F5D77A]">
                         {ind.risk_category.toUpperCase()}
                       </span>
                       <div className="flex gap-2">
@@ -103,8 +103,8 @@ export function RiskAnalysisPage() {
                         </Badge>
                       </div>
                     </div>
-                    <p className="text-sm text-slate-800">{ind.reason}</p>
-                    <div className="text-xs font-medium text-emerald-700">
+                    <p className="text-sm text-[#F8FAF5]">{ind.reason}</p>
+                    <div className="text-xs font-medium text-[#10B981]">
                       Recommended Review Action: {ind.recommended_action}
                     </div>
                   </div>

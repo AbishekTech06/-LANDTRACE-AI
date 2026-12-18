@@ -21,13 +21,13 @@ import { useAuth } from "../context/AuthContext";
 import { DashboardShell } from "../layouts/DashboardShell";
 import { fetchLandAnalytics, type LandAnalyticsResponse } from "../services/api";
 
-const RISK_COLORS = ["#059669", "#7c3aed", "#dc2626"];
+const RISK_COLORS = ["#10B981", "#D4AF37", "#ef4444"];
 
 const TOOLTIP_STYLE = {
-  backgroundColor: "#ffffff",
-  border: "1px solid #cbd5e1",
+  backgroundColor: "#0B2B20",
+  border: "1px solid rgba(212, 175, 55, 0.42)",
   borderRadius: "8px",
-  color: "#0f172a",
+  color: "#F8FAF5",
   fontSize: "12px",
 };
 
@@ -239,11 +239,11 @@ export function LandAnalyticsPage() {
           {/* Clean Empty State if Zero Real Data Exists — No Empty Chart Panels */}
           {!hasAnyChartData ? (
             <div className="lt-empty-panel space-y-3">
-              <BarChart3 size={28} className="mx-auto text-emerald-600" />
-              <div className="text-base font-semibold text-slate-900">
+              <BarChart3 size={28} className="mx-auto text-[#F5D77A]" />
+              <div className="text-base font-semibold text-[#F8FAF5]">
                 No analytics data available yet
               </div>
-              <p className="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#A7B8AC] max-w-lg mx-auto leading-relaxed">
                 Charts appear once real land parcels or documents match the selected filters. Register a land parcel or upload a document to see live metrics.
               </p>
               <div className="flex flex-wrap justify-center gap-2 pt-1">
@@ -260,6 +260,7 @@ export function LandAnalyticsPage() {
               {/* 4. Geographic Distribution */}
               {hasDistrictData ? (
                 <Card
+                  elevated3d
                   eyebrow="GEOGRAPHIC DISTRIBUTION"
                   title="District-Wise Land Records"
                   description="Total, verified, and flagged parcels by district."
@@ -267,14 +268,14 @@ export function LandAnalyticsPage() {
                   <div style={{ width: "100%", height: "250px" }}>
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={analytics.district_records}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                        <XAxis dataKey="district" stroke="#475569" fontSize={11} />
-                        <YAxis stroke="#475569" fontSize={11} allowDecimals={false} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(167, 184, 172, 0.18)" />
+                        <XAxis dataKey="district" stroke="#A7B8AC" fontSize={11} />
+                        <YAxis stroke="#A7B8AC" fontSize={11} allowDecimals={false} />
                         <Tooltip contentStyle={TOOLTIP_STYLE} />
                         <Legend />
-                        <Bar dataKey="total_records" name="Total" fill="#2563eb" radius={[4, 4, 0, 0]} />
-                        <Bar dataKey="verified_count" name="Verified" fill="#059669" radius={[4, 4, 0, 0]} />
-                        <Bar dataKey="flagged_count" name="Flagged" fill="#dc2626" radius={[4, 4, 0, 0]} />
+                        <Bar dataKey="total_records" name="Total" fill="#D4AF37" radius={[4, 4, 0, 0]} />
+                        <Bar dataKey="verified_count" name="Verified" fill="#10B981" radius={[4, 4, 0, 0]} />
+                        <Bar dataKey="flagged_count" name="Flagged" fill="#ef4444" radius={[4, 4, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -284,6 +285,7 @@ export function LandAnalyticsPage() {
               {/* 5. Document Matching Information */}
               {hasDocData ? (
                 <Card
+                  elevated3d
                   eyebrow="DOCUMENT MATCHING"
                   title="Document Processing & Registry Match"
                   description="Uploaded documents vs matched parcel validations."
@@ -291,13 +293,13 @@ export function LandAnalyticsPage() {
                   <div style={{ width: "100%", height: "250px" }}>
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={analytics.document_processing}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                        <XAxis dataKey="label" stroke="#475569" fontSize={11} />
-                        <YAxis stroke="#475569" fontSize={11} allowDecimals={false} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(167, 184, 172, 0.18)" />
+                        <XAxis dataKey="label" stroke="#A7B8AC" fontSize={11} />
+                        <YAxis stroke="#A7B8AC" fontSize={11} allowDecimals={false} />
                         <Tooltip contentStyle={TOOLTIP_STYLE} />
                         <Legend />
-                        <Bar dataKey="count" name="Uploaded" fill="#7c3aed" radius={[4, 4, 0, 0]} />
-                        <Bar dataKey="secondary_count" name="Matched" fill="#059669" radius={[4, 4, 0, 0]} />
+                        <Bar dataKey="count" name="Uploaded" fill="#D4AF37" radius={[4, 4, 0, 0]} />
+                        <Bar dataKey="secondary_count" name="Matched" fill="#10B981" radius={[4, 4, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -307,6 +309,7 @@ export function LandAnalyticsPage() {
               {/* 6. Spatial Analysis / Risk Breakdown */}
               {hasRiskData ? (
                 <Card
+                  elevated3d
                   eyebrow="SPATIAL ANALYSIS"
                   title="Risk Distribution"
                   description="Low, medium, and high risk classification."
@@ -341,6 +344,7 @@ export function LandAnalyticsPage() {
 
               {hasVerificationData ? (
                 <Card
+                  elevated3d
                   eyebrow="VERIFICATION STATUS"
                   title="Parcel Verification Breakdown"
                   description="Verified, pending, correction, and flagged holdings."
@@ -348,11 +352,11 @@ export function LandAnalyticsPage() {
                   <div style={{ width: "100%", height: "250px" }}>
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={analytics.verification_trends}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                        <XAxis dataKey="label" stroke="#475569" fontSize={11} />
-                        <YAxis stroke="#475569" fontSize={11} allowDecimals={false} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(167, 184, 172, 0.18)" />
+                        <XAxis dataKey="label" stroke="#A7B8AC" fontSize={11} />
+                        <YAxis stroke="#A7B8AC" fontSize={11} allowDecimals={false} />
                         <Tooltip contentStyle={TOOLTIP_STYLE} />
-                        <Bar dataKey="count" name="Parcels" fill="#2563eb" radius={[4, 4, 0, 0]} />
+                        <Bar dataKey="count" name="Parcels" fill="#10B981" radius={[4, 4, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>

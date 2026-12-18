@@ -84,9 +84,9 @@ export function OcrExtractionWorkspacePage() {
       />
 
       <div className="lt-callout-legal" role="note">
-        <AlertTriangle size={16} className="shrink-0 mt-0.5 text-emerald-700" />
+        <AlertTriangle size={16} className="shrink-0 mt-0.5 text-amber-300" />
         <div>
-          <strong className="text-slate-900">OCR Output Notice:</strong> Extracted survey numbers, owner text, and land areas below are generated automatically from document text and require human review. Original OCR evidence is always preserved beside manual corrections.
+          <strong className="text-[#F8FAF5]">OCR Output Notice:</strong> Extracted survey numbers, owner text, and land areas below are generated automatically from document text and require human review. Original OCR evidence is always preserved beside manual corrections.
         </div>
       </div>
 
@@ -126,7 +126,7 @@ export function OcrExtractionWorkspacePage() {
               title={`Page-Wise Recognition (${bundle.pages.length} page(s))`}
             >
               {bundle.pages.length === 0 ? (
-                <div className="text-xs text-slate-400 flex items-center gap-2">
+                <div className="text-xs text-[#A7B8AC] flex items-center gap-2">
                   <ScanText size={14} /> Run OCR from the Processing Monitor to view page text.
                 </div>
               ) : (
@@ -134,17 +134,17 @@ export function OcrExtractionWorkspacePage() {
                   {bundle.pages.map((p) => (
                     <div
                       key={p.id}
-                      className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-1.5"
+                      className="rounded-xl border border-[#D4AF37]/22 bg-[#071D16]/75 p-3 space-y-1.5"
                     >
                       <div className="flex justify-between items-center text-xs">
-                        <span className="font-mono text-emerald-700">
+                        <span className="font-mono text-[#F5D77A]">
                           PAGE {p.page_number} · {p.ocr_engine}
                         </span>
                         <Badge variant={p.low_confidence_flag ? "amber" : "emerald"}>
                           {Math.round(p.confidence * 100)}% · {p.detected_language.toUpperCase()}
                         </Badge>
                       </div>
-                      <pre className="text-xs text-slate-800 whitespace-pre-wrap font-mono leading-relaxed">
+                      <pre className="text-xs text-[#F8FAF5] whitespace-pre-wrap font-mono leading-relaxed">
                         {p.raw_text || "(No text recognized on this page)"}
                       </pre>
                     </div>
@@ -177,20 +177,20 @@ export function OcrExtractionWorkspacePage() {
                     key={field.id}
                     className={`rounded-xl border p-3.5 space-y-2 ${
                       field.is_low_confidence
-                        ? "border-amber-500/45 bg-amber-500/5"
-                        : "border-slate-200 bg-slate-50"
+                        ? "border-amber-500/45 bg-amber-950/35"
+                        : "border-[#D4AF37]/22 bg-[#071D16]/75"
                     }`}
                   >
                     <div className="flex flex-wrap justify-between items-center gap-2">
                       <label
                         htmlFor={`field-${field.field_key}`}
-                        className="text-xs font-semibold text-slate-900"
+                        className="text-xs font-semibold text-[#F8FAF5]"
                       >
                         {field.field_label}
                       </label>
                       <div className="flex items-center gap-2">
                         {field.source_page ? (
-                          <span className="font-mono text-[11px] text-slate-400">
+                          <span className="font-mono text-[11px] text-[#A7B8AC]">
                             Page {field.source_page}
                           </span>
                         ) : null}
@@ -226,7 +226,7 @@ export function OcrExtractionWorkspacePage() {
                     />
 
                     {field.text_evidence || field.original_ocr_value ? (
-                      <div className="text-[11px] text-slate-400 font-mono">
+                      <div className="text-[11px] text-[#A7B8AC] font-mono">
                         Original OCR: {field.original_ocr_value || "null"} · Evidence:{" "}
                         {field.text_evidence || "—"}
                       </div>

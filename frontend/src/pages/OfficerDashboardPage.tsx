@@ -242,12 +242,12 @@ export function OfficerDashboardPage() {
                   <option value="normal">Normal</option>
                 </select>
               </div>
-              <label className="inline-flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-xs text-[#A7B8AC] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={assignedOnly}
                   onChange={(e) => setAssignedOnly(e.target.checked)}
-                  className="accent-emerald-600"
+                  className="accent-[#10B981]"
                 />
                 Show only cases assigned to me
               </label>
@@ -269,12 +269,12 @@ export function OfficerDashboardPage() {
                         onClick={() => setSelectedId(item.id)}
                         className={`w-full text-left rounded-xl border p-3.5 transition-all cursor-pointer ${
                           active
-                            ? "border-emerald-600 bg-emerald-50/70 shadow-xs"
-                            : "border-slate-200 bg-white hover:border-slate-400"
+                            ? "border-[#D4AF37] bg-[#10382A] shadow-xs"
+                            : "border-[#D4AF37]/20 bg-[#071D16]/75 hover:border-[#D4AF37]/55"
                         }`}
                       >
                         <div className="flex justify-between items-center gap-2">
-                          <span className="font-mono text-xs text-emerald-700">
+                          <span className="font-mono text-xs text-[#F5D77A]">
                             {item.request_code}
                           </span>
                           <Badge
@@ -289,10 +289,10 @@ export function OfficerDashboardPage() {
                             {item.priority.toUpperCase()}
                           </Badge>
                         </div>
-                        <div className="text-sm font-semibold text-slate-900 mt-1">
+                        <div className="text-sm font-semibold text-[#F8FAF5] mt-1">
                           {item.survey_number} · {item.parcel_title}
                         </div>
-                        <div className="flex justify-between items-center mt-2 text-xs text-slate-500">
+                        <div className="flex justify-between items-center mt-2 text-xs text-[#A7B8AC]">
                           <span>
                             {item.district}, {item.state}
                           </span>
@@ -313,16 +313,16 @@ export function OfficerDashboardPage() {
               {(stats?.district_stats ?? []).map((d) => (
                 <div
                   key={`${d.state}-${d.district}`}
-                  className="flex items-center justify-between text-xs rounded-lg border border-slate-200 bg-slate-50 px-3 py-2"
+                  className="flex items-center justify-between text-xs rounded-lg border border-[#D4AF37]/20 bg-[#071D16]/75 px-3 py-2"
                 >
                   <div>
-                    <strong className="text-slate-900">{d.district}</strong>{" "}
-                    <span className="text-slate-500">({d.state})</span>
+                    <strong className="text-[#F8FAF5]">{d.district}</strong>{" "}
+                    <span className="text-[#A7B8AC]">({d.state})</span>
                   </div>
                   <div className="font-mono flex gap-3 font-semibold">
-                    <span className="text-emerald-700">{d.verified_count}V</span>
-                    <span className="text-amber-700">{d.pending_count}P</span>
-                    <span className="text-rose-700">{d.flagged_count}F</span>
+                    <span className="text-[#10B981]">{d.verified_count}V</span>
+                    <span className="text-amber-300">{d.pending_count}P</span>
+                    <span className="text-rose-400">{d.flagged_count}F</span>
                   </div>
                 </div>
               ))}
@@ -333,8 +333,8 @@ export function OfficerDashboardPage() {
         {/* Right: Dedicated Verification Workspace */}
         <div className="xl:col-span-7 space-y-5">
           {loadingWorkspace || !workspace ? (
-            <Card eyebrow="VERIFICATION WORKSPACE" title="Case Inspection Desk">
-              <div className="text-sm text-slate-600">
+            <Card elevated3d eyebrow="VERIFICATION WORKSPACE" title="Case Inspection Desk">
+              <div className="text-sm text-[#A7B8AC]">
                 {loadingWorkspace
                   ? "Loading parcel record, extracted document fields, and audit log..."
                   : "Select a verification request from the queue to begin review."}
@@ -365,9 +365,9 @@ export function OfficerDashboardPage() {
               >
                 <div className="space-y-5">
                   {/* AI Risk Indicators */}
-                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+                  <div className="rounded-xl border border-[#D4AF37]/24 bg-[#071D16]/75 p-4 space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono uppercase tracking-wider text-emerald-700">
+                      <span className="text-xs font-mono uppercase tracking-wider text-[#F5D77A]">
                         AI Risk Indicators · Score {(workspace.land_record.risk_score * 100).toFixed(0)}%
                       </span>
                       <Badge
@@ -383,7 +383,7 @@ export function OfficerDashboardPage() {
                       </Badge>
                     </div>
                     {workspace.request.ai_risk_indicators.length === 0 ? (
-                      <div className="text-xs font-medium text-emerald-700">
+                      <div className="text-xs font-medium text-[#10B981]">
                         No automated boundary or document discrepancies flagged.
                       </div>
                     ) : (
@@ -391,9 +391,9 @@ export function OfficerDashboardPage() {
                         {workspace.request.ai_risk_indicators.map((ind, idx) => (
                           <div
                             key={idx}
-                            className="flex items-start gap-2.5 text-xs rounded-lg border border-rose-200 bg-rose-50 p-3 text-rose-900"
+                            className="flex items-start gap-2.5 text-xs rounded-lg border border-rose-500/40 bg-rose-950/45 p-3 text-rose-200"
                           >
-                            <AlertTriangle size={14} className="shrink-0 mt-0.5 text-rose-600" />
+                            <AlertTriangle size={14} className="shrink-0 mt-0.5 text-rose-400" />
                             <div>
                               <strong className="font-mono">{ind.code}</strong>: {ind.detail}
                             </div>
@@ -405,17 +405,17 @@ export function OfficerDashboardPage() {
 
                   {/* Document Comparison Table */}
                   <div>
-                    <div className="text-xs font-mono uppercase tracking-wider text-slate-600 mb-2">
+                    <div className="text-xs font-mono uppercase tracking-wider text-[#D4AF37] mb-2">
                       Submitted Document vs Registry Field Comparison
                     </div>
                     {workspace.field_comparisons.length === 0 ? (
-                      <div className="text-xs text-slate-500">
+                      <div className="text-xs text-[#A7B8AC]">
                         No supporting document uploaded for field comparison yet.
                       </div>
                     ) : (
-                      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+                      <div className="overflow-x-auto rounded-xl border border-[#D4AF37]/25 bg-[#071D16]">
                         <table className="w-full text-left text-xs border-collapse">
-                          <thead className="bg-slate-50 text-slate-600 font-mono uppercase border-b border-slate-200">
+                          <thead className="bg-[#0B2B20] text-[#F5D77A] font-mono uppercase border-b border-[#D4AF37]/25">
                             <tr>
                               <th className="p-3">Field</th>
                               <th className="p-3">Land Record</th>
@@ -423,14 +423,14 @@ export function OfficerDashboardPage() {
                               <th className="p-3">Match</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-slate-200 bg-white">
+                          <tbody className="divide-y divide-[#A7B8AC]/15 bg-[#071D16]">
                             {workspace.field_comparisons.map((cmp) => (
                               <tr key={cmp.field_name}>
-                                <td className="p-3 font-semibold text-slate-800">
+                                <td className="p-3 font-semibold text-[#F8FAF5]">
                                   {cmp.field_name}
                                 </td>
-                                <td className="p-3 font-mono text-slate-700">{cmp.record_value}</td>
-                                <td className="p-3 font-mono text-slate-700">
+                                <td className="p-3 font-mono text-[#A7B8AC]">{cmp.record_value}</td>
+                                <td className="p-3 font-mono text-[#A7B8AC]">
                                   {cmp.document_value}
                                 </td>
                                 <td className="p-3">
@@ -448,20 +448,20 @@ export function OfficerDashboardPage() {
 
                   {/* Submitted Documents List */}
                   <div>
-                    <div className="text-xs font-mono uppercase tracking-wider text-slate-600 mb-2">
+                    <div className="text-xs font-mono uppercase tracking-wider text-[#D4AF37] mb-2">
                       Submitted Documents ({workspace.documents.length})
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                       {workspace.documents.map((doc) => (
                         <div
                           key={doc.id}
-                          className="rounded-xl border border-slate-200 bg-white p-3 text-xs"
+                          className="rounded-xl border border-[#D4AF37]/22 bg-[#071D16]/75 p-3 text-xs"
                         >
-                          <div className="font-semibold text-slate-900">{doc.file_name}</div>
-                          <div className="font-mono text-slate-500 mt-1">
+                          <div className="font-semibold text-[#F8FAF5]">{doc.file_name}</div>
+                          <div className="font-mono text-[#A7B8AC] mt-1">
                             {doc.document_type.toUpperCase()} · {Math.round(doc.file_size_bytes / 1024)} KB
                           </div>
-                          <div className="font-mono text-[11px] text-emerald-700 mt-1 truncate">
+                          <div className="font-mono text-[11px] text-[#10B981] mt-1 truncate">
                             SHA-256: {doc.document_hash}
                           </div>
                         </div>
@@ -472,7 +472,7 @@ export function OfficerDashboardPage() {
                   {/* Review & Approval Decision Form */}
                   <form
                     onSubmit={(e) => void handleDecision("approve", e)}
-                    className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 space-y-3"
+                    className="rounded-xl border border-[#10B981]/38 bg-[#071D16]/75 p-4 space-y-3"
                   >
                     <label className="lt-label" htmlFor="officer-comments">
                       Officer Review Remarks (Recorded in Immutable Audit Log)
@@ -528,13 +528,13 @@ export function OfficerDashboardPage() {
                   ).map((log) => (
                     <div
                       key={log.id}
-                      className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs"
+                      className="flex items-center justify-between gap-3 rounded-lg border border-[#D4AF37]/20 bg-[#071D16]/75 px-3 py-2 text-xs"
                     >
                       <div>
-                        <span className="font-mono text-emerald-700">{log.action}</span>{" "}
-                        <span className="text-slate-600">by {log.actor_email}</span>
+                        <span className="font-mono text-[#10B981]">{log.action}</span>{" "}
+                        <span className="text-[#A7B8AC]">by {log.actor_email}</span>
                       </div>
-                      <span className="font-mono text-[11px] text-slate-500">
+                      <span className="font-mono text-[11px] text-[#A7B8AC]">
                         {new Date(log.created_at).toLocaleString()}
                       </span>
                     </div>

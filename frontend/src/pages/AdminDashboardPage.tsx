@@ -175,7 +175,7 @@ export function AdminDashboardPage() {
             description="Only Administrators may promote verified applicants to Revenue Officer or Administrator."
           >
             {pendingAccounts.length === 0 ? (
-              <div className="text-sm font-medium text-emerald-700 flex items-center gap-2">
+              <div className="text-sm font-medium text-[#10B981] flex items-center gap-2">
                 <ShieldCheck size={16} />
                 All privileged account requests have been processed.
               </div>
@@ -184,13 +184,13 @@ export function AdminDashboardPage() {
                 {pendingAccounts.map((u) => (
                   <div
                     key={u.id}
-                    className="rounded-xl border border-emerald-300 bg-emerald-50/70 p-3.5 space-y-2.5"
+                    className="rounded-xl border border-[#10B981]/38 bg-[#071D16]/75 p-3.5 space-y-2.5"
                   >
                     <div className="flex justify-between items-start gap-2">
                       <div>
-                        <div className="text-sm font-semibold text-slate-900">{u.full_name}</div>
-                        <div className="font-mono text-xs text-slate-600">{u.email}</div>
-                        <div className="text-xs text-slate-500 mt-0.5">
+                        <div className="text-sm font-semibold text-[#F8FAF5]">{u.full_name}</div>
+                        <div className="font-mono text-xs text-[#F5D77A]">{u.email}</div>
+                        <div className="text-xs text-[#A7B8AC] mt-0.5">
                           {u.district}, {u.state}
                         </div>
                       </div>
@@ -234,22 +234,22 @@ export function AdminDashboardPage() {
             <div style={{ width: "100%", height: "280px" }}>
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={stats?.district_analytics ?? []}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="district" stroke="#64748b" fontSize={12} />
-                  <YAxis stroke="#64748b" fontSize={12} allowDecimals={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(167, 184, 172, 0.18)" />
+                  <XAxis dataKey="district" stroke="#A7B8AC" fontSize={12} />
+                  <YAxis stroke="#A7B8AC" fontSize={12} allowDecimals={false} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#ffffff",
-                      border: "1px solid #e2e8f0",
+                      backgroundColor: "#0B2B20",
+                      border: "1px solid rgba(212, 175, 55, 0.4)",
                       borderRadius: "10px",
-                      color: "#0f172a",
+                      color: "#F8FAF5",
                       fontSize: "12px",
                     }}
                   />
                   <Legend />
-                  <Bar dataKey="verified_count" name="Verified" fill="#059669" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="pending_count" name="Pending" fill="#2563eb" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="flagged_count" name="Flagged" fill="#e11d48" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="verified_count" name="Verified" fill="#10B981" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="pending_count" name="Pending" fill="#D4AF37" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="flagged_count" name="Flagged" fill="#ef4444" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -290,19 +290,19 @@ export function AdminDashboardPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-200 font-mono text-slate-600 uppercase">
+                    <tr className="border-b border-[#D4AF37]/25 font-mono text-[#F5D77A] uppercase">
                       <th className="py-2.5 pr-3">User</th>
                       <th className="py-2.5 pr-3">Role</th>
                       <th className="py-2.5 pr-3">Status</th>
                       <th className="py-2.5">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-200/70">
+                  <tbody className="divide-y divide-[#A7B8AC]/15">
                     {users.map((u) => (
                       <tr key={u.id}>
                         <td className="py-3 pr-3">
-                          <div className="font-semibold text-slate-900">{u.full_name}</div>
-                          <div className="font-mono text-slate-500">{u.email}</div>
+                          <div className="font-semibold text-[#F8FAF5]">{u.full_name}</div>
+                          <div className="font-mono text-[#A7B8AC]">{u.email}</div>
                         </td>
                         <td className="py-3 pr-3">
                           <Badge variant={u.role === "administrator" ? "gold" : u.role === "revenue_officer" ? "cyan" : "emerald"}>
@@ -371,19 +371,19 @@ export function AdminDashboardPage() {
                 {auditLogs.map((log) => (
                   <div
                     key={log.id}
-                    className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs space-y-1"
+                    className="rounded-xl border border-[#D4AF37]/20 bg-[#071D16]/75 p-3 text-xs space-y-1"
                   >
                     <div className="flex justify-between items-center gap-2">
-                      <span className="font-mono text-emerald-700 flex items-center gap-1.5">
+                      <span className="font-mono text-[#10B981] flex items-center gap-1.5">
                         <Activity size={12} /> {log.action}
                       </span>
-                      <span className="font-mono text-[11px] text-slate-500">
+                      <span className="font-mono text-[11px] text-[#A7B8AC]">
                         {new Date(log.created_at).toLocaleString()}
                       </span>
                     </div>
-                    <div className="text-slate-700">
+                    <div className="text-[#A7B8AC]">
                       {log.actor_email} ({log.actor_role}) →{" "}
-                      <span className="font-mono text-slate-800">{log.target_id}</span>
+                      <span className="font-mono text-[#F5D77A]">{log.target_id}</span>
                     </div>
                   </div>
                 ))}

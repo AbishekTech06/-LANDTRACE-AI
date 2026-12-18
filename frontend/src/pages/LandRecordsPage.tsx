@@ -360,10 +360,10 @@ export function LandRecordsPage() {
               const chosenPrimary = mergePrimaryChoice[cand.id] || cand.source_record.id;
               const isConfirmed = !!mergeConfirm[cand.id];
               return (
-                <div key={cand.id} className="rounded-xl border border-amber-200 bg-amber-50/40 p-4 space-y-3">
+                <div key={cand.id} className="rounded-xl border border-amber-500/40 bg-amber-950/35 p-4 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-amber-900">
-                      <AlertTriangle size={15} className="text-amber-600" />
+                    <div className="flex items-center gap-2 text-xs font-semibold text-amber-200">
+                      <AlertTriangle size={15} className="text-amber-400" />
                       <span>{cand.match_reason}</span>
                     </div>
                     <Badge variant="amber">{Math.round(cand.confidence_score * 100)}% Match Confidence</Badge>
@@ -375,15 +375,15 @@ export function LandRecordsPage() {
                         key={rec.id}
                         className={`block rounded-lg border p-3 cursor-pointer ${
                           chosenPrimary === rec.id
-                            ? "border-emerald-600 bg-white ring-1 ring-emerald-500"
-                            : "border-slate-200 bg-white"
+                            ? "border-[#10B981] bg-[#0B2B20] ring-1 ring-[#10B981]"
+                            : "border-[#D4AF37]/25 bg-[#071D16]/85"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono font-bold text-slate-900">
+                          <span className="font-mono font-bold text-[#F8FAF5]">
                             #{rec.id} · {rec.survey_number}
                           </span>
-                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700">
+                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#10B981]">
                             <input
                               type="radio"
                               name={`primary-${cand.id}`}
@@ -395,8 +395,8 @@ export function LandRecordsPage() {
                             Keep as Primary
                           </span>
                         </div>
-                        <div className="font-semibold text-slate-800 mt-1">{rec.title}</div>
-                        <div className="text-slate-600 mt-0.5">
+                        <div className="font-semibold text-[#F8FAF5] mt-1">{rec.title}</div>
+                        <div className="text-[#A7B8AC] mt-0.5">
                           {rec.village}, {rec.taluk}, {rec.district} · {rec.extent_acres} ac · {rec.document_count} doc(s)
                         </div>
                       </label>
@@ -404,7 +404,7 @@ export function LandRecordsPage() {
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                    <label className="inline-flex items-center gap-2 text-xs text-slate-700">
+                    <label className="inline-flex items-center gap-2 text-xs text-[#F8FAF5]">
                       <input
                         type="checkbox"
                         checked={isConfirmed}
@@ -449,10 +449,10 @@ export function LandRecordsPage() {
       ) : null}
 
       {/* Filter Bar */}
-      <Card eyebrow="SEARCH & FILTERS" title={`Registered Holdings (${total})`}>
+      <Card elevated3d eyebrow="SEARCH & FILTERS" title={`Registered Holdings (${total})`}>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4 text-xs">
           <div className="relative">
-            <Search size={14} className="absolute left-3 top-2.5 text-slate-400" />
+            <Search size={14} className="absolute left-3 top-2.5 text-[#A7B8AC]" />
             <input
               type="text"
               className="lt-input pl-8"
@@ -506,15 +506,15 @@ export function LandRecordsPage() {
         ) : (
           <div className="grid lg:grid-cols-12 gap-5 items-start">
             <div className="lg:col-span-7 space-y-3">
-              <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+              <div className="overflow-x-auto rounded-xl border border-[#D4AF37]/25 bg-[#071D16]">
                 <table className="w-full text-left text-xs border-collapse">
-                  <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold uppercase tracking-wide text-[11px]">
+                  <thead className="bg-[#0B2B20] border-b border-[#D4AF37]/25 text-[#F5D77A] font-semibold uppercase tracking-wide text-[11px]">
                     <tr>
                       <th className="py-2.5 px-3">
                         <button
                           type="button"
                           onClick={() => toggleSort("survey_number")}
-                          className="inline-flex items-center gap-1 hover:text-slate-900 bg-transparent border-0 p-0 cursor-pointer font-semibold text-slate-700"
+                          className="inline-flex items-center gap-1 hover:text-[#F8FAF5] bg-transparent border-0 p-0 cursor-pointer font-semibold text-[#F5D77A]"
                         >
                           Survey # <ArrowUpDown size={11} />
                         </button>
@@ -524,7 +524,7 @@ export function LandRecordsPage() {
                         <button
                           type="button"
                           onClick={() => toggleSort("district")}
-                          className="inline-flex items-center gap-1 hover:text-slate-900 bg-transparent border-0 p-0 cursor-pointer font-semibold text-slate-700"
+                          className="inline-flex items-center gap-1 hover:text-[#F8FAF5] bg-transparent border-0 p-0 cursor-pointer font-semibold text-[#F5D77A]"
                         >
                           District <ArrowUpDown size={11} />
                         </button>
@@ -533,7 +533,7 @@ export function LandRecordsPage() {
                         <button
                           type="button"
                           onClick={() => toggleSort("extent_acres")}
-                          className="inline-flex items-center gap-1 hover:text-slate-900 bg-transparent border-0 p-0 cursor-pointer font-semibold text-slate-700"
+                          className="inline-flex items-center gap-1 hover:text-[#F8FAF5] bg-transparent border-0 p-0 cursor-pointer font-semibold text-[#F5D77A]"
                         >
                           Extent <ArrowUpDown size={11} />
                         </button>
@@ -542,14 +542,14 @@ export function LandRecordsPage() {
                         <button
                           type="button"
                           onClick={() => toggleSort("verification_status")}
-                          className="inline-flex items-center gap-1 hover:text-slate-900 bg-transparent border-0 p-0 cursor-pointer font-semibold text-slate-700"
+                          className="inline-flex items-center gap-1 hover:text-[#F8FAF5] bg-transparent border-0 p-0 cursor-pointer font-semibold text-[#F5D77A]"
                         >
                           Status <ArrowUpDown size={11} />
                         </button>
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-[#A7B8AC]/15">
                     {pageRecords.map((rec) => {
                       const active = selectedRecord?.id === rec.id;
                       return (
@@ -557,21 +557,21 @@ export function LandRecordsPage() {
                           key={rec.id}
                           onClick={() => setSelectedRecord(rec)}
                           className={`cursor-pointer transition-colors ${
-                            active ? "bg-emerald-50/70" : "hover:bg-slate-50"
+                            active ? "bg-[#10382A]" : "hover:bg-[#0B2B20]/70"
                           }`}
                         >
-                          <td className="py-3 px-3 font-mono font-bold text-emerald-700 whitespace-nowrap">
+                          <td className="py-3 px-3 font-mono font-bold text-[#F5D77A] whitespace-nowrap">
                             {rec.survey_number}
                           </td>
                           <td className="py-3 px-3 min-w-[160px]">
-                            <div className="font-semibold text-slate-900">{rec.title}</div>
-                            <div className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
-                              <MapPin size={11} className="text-slate-400 shrink-0" />
+                            <div className="font-semibold text-[#F8FAF5]">{rec.title}</div>
+                            <div className="text-[11px] text-[#A7B8AC] flex items-center gap-1 mt-0.5">
+                              <MapPin size={11} className="text-[#10B981] shrink-0" />
                               {rec.village}, {rec.taluk}
                             </div>
                           </td>
-                          <td className="py-3 px-3 text-slate-700 whitespace-nowrap">{rec.district}</td>
-                          <td className="py-3 px-3 text-right font-mono text-slate-800 whitespace-nowrap">
+                          <td className="py-3 px-3 text-[#F8FAF5] whitespace-nowrap">{rec.district}</td>
+                          <td className="py-3 px-3 text-right font-mono text-[#F5D77A] whitespace-nowrap">
                             {rec.extent_acres} ac
                           </td>
                           <td className="py-3 px-3 whitespace-nowrap">
@@ -587,7 +587,7 @@ export function LandRecordsPage() {
               </div>
 
               {totalPages > 1 ? (
-                <div className="flex items-center justify-between text-xs text-slate-600 px-1">
+                <div className="flex items-center justify-between text-xs text-[#A7B8AC] px-1">
                   <span className="font-mono">
                     Page {safePage} of {totalPages} · {sortedRecords.length} loaded
                   </span>
@@ -615,13 +615,13 @@ export function LandRecordsPage() {
 
             <div className="lg:col-span-5">
               {selectedRecord ? (
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 space-y-4 text-xs">
+                <div className="rounded-lg border border-[#D4AF37]/25 bg-[#071D16]/85 p-4 space-y-4 text-xs">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className="font-mono font-bold text-emerald-700">
+                      <div className="font-mono font-bold text-[#F5D77A]">
                         Survey {selectedRecord.survey_number}
                       </div>
-                      <h3 className="text-base font-bold text-slate-900 mt-0.5">
+                      <h3 className="text-base font-bold text-[#F8FAF5] mt-0.5">
                         {selectedRecord.title}
                       </h3>
                     </div>
@@ -630,16 +630,16 @@ export function LandRecordsPage() {
                     </Link>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2.5 bg-white border border-slate-200 rounded-lg p-3">
-                    <div><span className="text-slate-500">District:</span> <b>{selectedRecord.district}</b></div>
-                    <div><span className="text-slate-500">Taluk:</span> <b>{selectedRecord.taluk}</b></div>
-                    <div><span className="text-slate-500">Village:</span> <b>{selectedRecord.village}</b></div>
+                  <div className="grid grid-cols-2 gap-2.5 bg-[#0B2B20] border border-[#D4AF37]/22 rounded-lg p-3 text-[#F8FAF5]">
+                    <div><span className="text-[#A7B8AC]">District:</span> <b>{selectedRecord.district}</b></div>
+                    <div><span className="text-[#A7B8AC]">Taluk:</span> <b>{selectedRecord.taluk}</b></div>
+                    <div><span className="text-[#A7B8AC]">Village:</span> <b>{selectedRecord.village}</b></div>
                     <div>
-                      <span className="text-slate-500">Extent:</span>{" "}
+                      <span className="text-[#A7B8AC]">Extent:</span>{" "}
                       <b>{selectedRecord.extent_acres} ac ({selectedRecord.extent_hectares} ha)</b>
                     </div>
                     <div className="col-span-2">
-                      <span className="text-slate-500">Declared Summary:</span>{" "}
+                      <span className="text-[#A7B8AC]">Declared Summary:</span>{" "}
                       <b>{selectedRecord.ownership_summary}</b>
                     </div>
                   </div>
@@ -659,15 +659,15 @@ export function LandRecordsPage() {
 
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-slate-800">
+                      <span className="font-semibold text-[#F8FAF5]">
                         Attached Documents ({linkedDocs.length})
                       </span>
-                      <Link to="/documents/upload" className="text-emerald-700 hover:underline">
+                      <Link to="/documents/upload" className="text-[#F5D77A] hover:underline">
                         Upload Document →
                       </Link>
                     </div>
                     {linkedDocs.length === 0 ? (
-                      <div className="rounded-lg border border-dashed border-slate-300 bg-white p-3 text-slate-500 text-center">
+                      <div className="rounded-lg border border-dashed border-[#D4AF37]/30 bg-[#0B2B20]/70 p-3 text-[#A7B8AC] text-center">
                         No documents linked to this record yet.
                       </div>
                     ) : (
@@ -675,15 +675,15 @@ export function LandRecordsPage() {
                         {linkedDocs.map((doc) => (
                           <div
                             key={doc.id}
-                            className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2"
+                            className="flex items-center justify-between gap-2 rounded-lg border border-[#D4AF37]/22 bg-[#0B2B20] px-3 py-2"
                           >
                             <div className="flex items-center gap-2 min-w-0">
-                              <FileText size={13} className="text-emerald-600 shrink-0" />
-                              <span className="truncate font-medium text-slate-800">{doc.file_name}</span>
+                              <FileText size={13} className="text-[#10B981] shrink-0" />
+                              <span className="truncate font-medium text-[#F8FAF5]">{doc.file_name}</span>
                             </div>
                             <Link
                               to={`/documents/ocr?doc=${doc.id}`}
-                              className="text-emerald-700 hover:underline shrink-0"
+                              className="text-[#F5D77A] hover:underline shrink-0"
                             >
                               Inspect OCR
                             </Link>

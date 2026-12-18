@@ -126,28 +126,37 @@ export function CommandCenterPage() {
         </div>
       ) : null}
 
-      {/* Bright Luminous Workspace Banner */}
-      <section className="rounded-2xl bg-gradient-to-r from-blue-600 via-teal-600 to-emerald-600 text-white border border-blue-500/20 p-5 sm:p-6 shadow-elevated flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-cyan-100">
-            <Sparkles size={13} />
+      {/* Forest & Gold 3D Workspace Banner */}
+      <section className="relative overflow-hidden rounded-2xl bg-[#0B2B20] text-[#F8FAF5] border border-[#D4AF37]/30 p-5 sm:p-6 shadow-[inset_0_1px_0_rgba(245,215,122,0.18),0_20px_40px_-14px_rgba(2,10,7,0.7)] flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(212,175,55,0.28) 1px, transparent 1px), linear-gradient(to bottom, rgba(212,175,55,0.28) 1px, transparent 1px)",
+            backgroundSize: "26px 26px",
+          }}
+        />
+        <div className="relative z-10 space-y-1">
+          <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-[#F5D77A]">
+            <Sparkles size={13} className="text-[#10B981]" />
             ACTIVE WORKSPACE · {user?.district}, {user?.state}
           </div>
-          <div className="text-lg sm:text-xl font-bold text-white">
+          <div className="text-lg sm:text-xl font-bold text-[#F8FAF5]">
             Land Intelligence Workspace
           </div>
-          <p className="text-xs text-blue-50 max-w-2xl">
+          <p className="text-xs text-[#A7B8AC] max-w-2xl">
             Real-time workspace connected strictly to your private PostgreSQL/PostGIS ledger. Zero synthetic demo data is shown.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-xs font-semibold">
+        <div className="relative z-10 flex flex-wrap items-center gap-2 shrink-0">
+          <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#071D16]/85 border border-[#10B981]/38 text-[#10B981] text-xs font-semibold backdrop-blur-sm lt-3d-pill">
             {health?.database.postgis_enabled
               ? `PostGIS ${health.database.postgis_version || "Active"}`
               : "Spatial DB Ready"}
           </span>
-          <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-xs font-semibold">
+          <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#071D16]/85 border border-[#D4AF37]/38 text-[#F5D77A] text-xs font-semibold backdrop-blur-sm lt-3d-pill">
             {aiStatus?.external_ai_configured ? "Gemini + Offline RAG" : "Offline TN/India RAG"}
           </span>
         </div>
@@ -191,11 +200,12 @@ export function CommandCenterPage() {
 
       {/* Quick Actions */}
       <Card
+        elevated3d
         eyebrow="QUICK ACTIONS"
         title="Start a Land Intelligence Workflow"
         description="Jump straight into your daily tasks across documents, parcels, maps, and bilingual AI."
         actions={
-          <Link to="/how-it-works" className="text-xs font-semibold text-emerald-700 hover:underline no-underline">
+          <Link to="/how-it-works" className="text-xs font-semibold text-[#F5D77A] hover:underline no-underline">
             Read 9-Step Guide
           </Link>
         }
@@ -203,58 +213,58 @@ export function CommandCenterPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <Link
             to="/documents/upload"
-            className="rounded-xl border border-slate-200 bg-blue-50/40 p-4 hover:border-blue-500 hover:bg-blue-50 transition-all flex items-start justify-between gap-2 no-underline"
+            className="rounded-xl border border-[#D4AF37]/24 bg-[#071D16]/75 p-4 hover:border-[#D4AF37] lt-3d-card lt-3d-card--hover flex items-start justify-between gap-2 no-underline h-full"
           >
             <div>
-              <span className="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 grid place-items-center mb-2.5">
+              <span className="w-9 h-9 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-[#F5D77A] grid place-items-center mb-2.5 shadow-xs">
                 <UploadCloud size={18} />
               </span>
-              <div className="text-sm font-semibold text-slate-900">Upload Land Document</div>
-              <p className="text-xs text-slate-600 mt-0.5">Extract text using AI OCR</p>
+              <div className="text-sm font-semibold text-[#F8FAF5]">Upload Land Document</div>
+              <p className="text-xs text-[#A7B8AC] mt-0.5">Extract text using AI OCR</p>
             </div>
-            <ArrowRight size={14} className="text-slate-400 mt-1 shrink-0" />
+            <ArrowRight size={14} className="text-[#A7B8AC] mt-1 shrink-0" />
           </Link>
 
           <Link
             to="/citizen"
-            className="rounded-xl border border-slate-200 bg-emerald-50/40 p-4 hover:border-emerald-500 hover:bg-emerald-50 transition-all flex items-start justify-between gap-2 no-underline"
+            className="rounded-xl border border-[#D4AF37]/24 bg-[#071D16]/75 p-4 hover:border-[#10B981] lt-3d-card lt-3d-card--hover flex items-start justify-between gap-2 no-underline h-full"
           >
             <div>
-              <span className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 grid place-items-center mb-2.5">
+              <span className="w-9 h-9 rounded-xl bg-[#10B981]/15 border border-[#10B981]/35 text-[#10B981] grid place-items-center mb-2.5 shadow-xs">
                 <FolderKanban size={18} />
               </span>
-              <div className="text-sm font-semibold text-slate-900">Open Citizen Portfolio</div>
-              <p className="text-xs text-slate-600 mt-0.5">Search or register land records</p>
+              <div className="text-sm font-semibold text-[#F8FAF5]">Open Citizen Portfolio</div>
+              <p className="text-xs text-[#A7B8AC] mt-0.5">Search or register land records</p>
             </div>
-            <ArrowRight size={14} className="text-slate-400 mt-1 shrink-0" />
+            <ArrowRight size={14} className="text-[#A7B8AC] mt-1 shrink-0" />
           </Link>
 
           <Link
             to="/gis-map"
-            className="rounded-xl border border-slate-200 bg-cyan-50/40 p-4 hover:border-cyan-500 hover:bg-cyan-50 transition-all flex items-start justify-between gap-2 no-underline"
+            className="rounded-xl border border-[#D4AF37]/24 bg-[#071D16]/75 p-4 hover:border-[#D4AF37] lt-3d-card lt-3d-card--hover flex items-start justify-between gap-2 no-underline h-full"
           >
             <div>
-              <span className="w-9 h-9 rounded-xl bg-cyan-100 text-cyan-700 grid place-items-center mb-2.5">
+              <span className="w-9 h-9 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-[#F5D77A] grid place-items-center mb-2.5 shadow-xs">
                 <MapIcon size={18} />
               </span>
-              <div className="text-sm font-semibold text-slate-900">Explore GIS Map</div>
-              <p className="text-xs text-slate-600 mt-0.5">View saved parcel boundaries</p>
+              <div className="text-sm font-semibold text-[#F8FAF5]">Explore GIS Map</div>
+              <p className="text-xs text-[#A7B8AC] mt-0.5">View saved parcel boundaries</p>
             </div>
-            <ArrowRight size={14} className="text-slate-400 mt-1 shrink-0" />
+            <ArrowRight size={14} className="text-[#A7B8AC] mt-1 shrink-0" />
           </Link>
 
           <Link
             to="/workbench"
-            className="rounded-xl border border-slate-200 bg-violet-50/40 p-4 hover:border-violet-500 hover:bg-violet-50 transition-all flex items-start justify-between gap-2 no-underline"
+            className="rounded-xl border border-[#D4AF37]/24 bg-[#071D16]/75 p-4 hover:border-[#10B981] lt-3d-card lt-3d-card--hover flex items-start justify-between gap-2 no-underline h-full"
           >
             <div>
-              <span className="w-9 h-9 rounded-xl bg-violet-100 text-violet-700 grid place-items-center mb-2.5">
+              <span className="w-9 h-9 rounded-xl bg-[#10B981]/15 border border-[#10B981]/35 text-[#10B981] grid place-items-center mb-2.5 shadow-xs">
                 <SlidersHorizontal size={18} />
               </span>
-              <div className="text-sm font-semibold text-slate-900">Spatial Workbench</div>
-              <p className="text-xs text-slate-600 mt-0.5">Validate boundaries &amp; area</p>
+              <div className="text-sm font-semibold text-[#F8FAF5]">Spatial Workbench</div>
+              <p className="text-xs text-[#A7B8AC] mt-0.5">Validate boundaries &amp; area</p>
             </div>
-            <ArrowRight size={14} className="text-slate-400 mt-1 shrink-0" />
+            <ArrowRight size={14} className="text-[#A7B8AC] mt-1 shrink-0" />
           </Link>
         </div>
       </Card>
@@ -266,7 +276,7 @@ export function CommandCenterPage() {
           title="Registered Parcels"
           description="Records scoped to your account"
           actions={
-            <Link to="/citizen" className="text-xs font-semibold text-emerald-700 hover:underline no-underline">
+            <Link to="/citizen" className="text-xs font-semibold text-[#F5D77A] hover:underline no-underline">
               View All
             </Link>
           }
@@ -288,12 +298,12 @@ export function CommandCenterPage() {
                 <Link
                   key={rec.id}
                   to={`/land-records/${rec.id}`}
-                  className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 p-3 hover:border-emerald-500 hover:bg-slate-50 transition-colors no-underline"
+                  className="flex items-center justify-between gap-3 rounded-lg border border-[#D4AF37]/22 bg-[#071D16]/60 p-3 hover:border-[#D4AF37] hover:bg-[#10382A]/80 transition-colors no-underline"
                 >
                   <div className="min-w-0">
-                    <div className="font-mono text-xs font-semibold text-emerald-700">{rec.survey_number}</div>
-                    <div className="text-sm font-semibold text-slate-900 truncate">{rec.title}</div>
-                    <div className="text-xs text-slate-500">
+                    <div className="font-mono text-xs font-semibold text-[#F5D77A]">{rec.survey_number}</div>
+                    <div className="text-sm font-semibold text-[#F8FAF5] truncate">{rec.title}</div>
+                    <div className="text-xs text-[#A7B8AC]">
                       {rec.village}, {rec.district} · {rec.extent_acres.toFixed(2)} ac
                     </div>
                   </div>
@@ -311,7 +321,7 @@ export function CommandCenterPage() {
           title="Uploaded Land Documents"
           description="Files uploaded for OCR text extraction"
           actions={
-            <Link to="/documents/upload" className="text-xs font-semibold text-emerald-700 hover:underline no-underline">
+            <Link to="/documents/upload" className="text-xs font-semibold text-[#F5D77A] hover:underline no-underline">
               Open Upload Center
             </Link>
           }
@@ -333,13 +343,13 @@ export function CommandCenterPage() {
                 <Link
                   key={d.id}
                   to={`/documents/ocr?doc=${d.id}`}
-                  className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 p-3 hover:border-emerald-500 hover:bg-slate-50 transition-colors no-underline"
+                  className="flex items-center justify-between gap-3 rounded-lg border border-[#D4AF37]/22 bg-[#071D16]/60 p-3 hover:border-[#D4AF37] hover:bg-[#10382A]/80 transition-colors no-underline"
                 >
                   <div className="min-w-0">
-                    <div className="text-sm font-semibold text-slate-900 truncate">
+                    <div className="text-sm font-semibold text-[#F8FAF5] truncate">
                       {d.original_filename || d.file_name}
                     </div>
-                    <div className="text-xs text-slate-500">
+                    <div className="text-xs text-[#A7B8AC]">
                       {d.document_type.replace(/_/g, " ").toUpperCase()} ·{" "}
                       {Math.max(1, Math.round(d.file_size_bytes / 1024))} KB
                     </div>
@@ -361,16 +371,16 @@ export function CommandCenterPage() {
           title="Workspace Distribution"
           description="Live record, document, and GIS readiness counts from PostgreSQL"
           actions={
-            <Link to="/analytics" className="text-xs font-semibold text-emerald-700 hover:underline no-underline">
+            <Link to="/analytics" className="text-xs font-semibold text-[#F5D77A] hover:underline no-underline">
               Full Analytics
             </Link>
           }
         >
           {!hasRealTelemetry ? (
-            <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="rounded-lg border border-[#D4AF37]/24 bg-[#071D16]/75 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-1">
-                <div className="text-sm font-semibold text-slate-900">Ready for your first dataset</div>
-                <p className="text-xs text-slate-600">
+                <div className="text-sm font-semibold text-[#F8FAF5]">Ready for your first dataset</div>
+                <p className="text-xs text-[#A7B8AC]">
                   Register a parcel or upload a deed to populate live portfolio telemetry charts.
                 </p>
               </div>
@@ -384,19 +394,19 @@ export function CommandCenterPage() {
             <div className="h-[220px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={overviewChartData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="metric" stroke="#64748b" fontSize={11} />
-                  <YAxis stroke="#64748b" fontSize={11} allowDecimals={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(167, 184, 172, 0.18)" />
+                  <XAxis dataKey="metric" stroke="#A7B8AC" fontSize={11} />
+                  <YAxis stroke="#A7B8AC" fontSize={11} allowDecimals={false} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#ffffff",
-                      border: "1px solid #e2e8f0",
+                      backgroundColor: "#0B2B20",
+                      border: "1px solid rgba(212, 175, 55, 0.4)",
                       borderRadius: "8px",
-                      color: "#0f172a",
+                      color: "#F8FAF5",
                       fontSize: "12px",
                     }}
                   />
-                  <Bar dataKey="count" name="Records" fill="#2563eb" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="count" name="Records" fill="#10B981" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -413,15 +423,15 @@ export function CommandCenterPage() {
               {stats!.recent_activities.slice(0, 5).map((act) => (
                 <div
                   key={act.id}
-                  className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 px-3 py-2 text-xs"
+                  className="flex items-center justify-between gap-3 rounded-lg border border-[#D4AF37]/20 bg-[#071D16]/60 px-3 py-2 text-xs"
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <Clock size={13} className="text-emerald-700 shrink-0" />
-                    <span className="font-medium text-slate-800 truncate">
+                    <Clock size={13} className="text-[#10B981] shrink-0" />
+                    <span className="font-medium text-[#F8FAF5] truncate">
                       {act.action.replace(/_/g, " ")}
                     </span>
                   </div>
-                  <span className="font-mono text-slate-500 shrink-0">#{act.target_id}</span>
+                  <span className="font-mono text-[#F5D77A] shrink-0">#{act.target_id}</span>
                 </div>
               ))}
             </div>
@@ -432,7 +442,7 @@ export function CommandCenterPage() {
             title="Recent Activity"
             description="Actions taken in your workspace appear here"
           >
-            <div className="text-xs text-slate-500 py-3">
+            <div className="text-xs text-[#A7B8AC] py-3">
               No recent activity recorded yet. Uploading a document or registering a land record creates an activity
               entry.
             </div>

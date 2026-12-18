@@ -487,7 +487,7 @@ export function GisMapPage() {
           <div>
             <label className="lt-label" htmlFor="gis-search">Search Survey / Title</label>
             <div className="relative">
-              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#A7B8AC]" />
               <input
                 id="gis-search"
                 className="lt-input pl-8 lt-mono text-xs"
@@ -581,20 +581,20 @@ export function GisMapPage() {
       {/* Main Map Area + Selected Parcel Side Panel */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
         <div className="xl:col-span-8 space-y-2.5">
-          <div className="relative isolate z-0 rounded-lg border border-slate-200 overflow-hidden bg-slate-100 shadow-sm">
+          <div className="relative isolate z-0 rounded-lg border border-[#D4AF37]/25 overflow-hidden bg-slate-100 shadow-sm">
             <div
               ref={mapContainerRef}
               aria-label="Interactive India GIS land map"
               className="w-full h-[520px] xl:h-[610px]"
             />
 
-            {/* Clean White Map Controls (Zoom In, Zoom Out, Reset Map) */}
+            {/* Elevated Frosted Map Controls (Zoom In, Zoom Out, Reset Map) — never applied to map container */}
             <div className="absolute top-3 right-3 z-[400] flex flex-col gap-1.5">
               <button
                 type="button"
                 aria-label="Zoom in"
                 onClick={() => mapInstanceRef.current?.zoomIn()}
-                className="w-9 h-9 rounded-md border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 grid place-items-center shadow-sm"
+                className="w-9 h-9 rounded-lg bg-[#071D16]/90 border border-[#D4AF37]/35 text-[#F8FAF5] hover:bg-[#0B2B20] shadow-md grid place-items-center cursor-pointer"
               >
                 <Plus size={16} />
               </button>
@@ -602,7 +602,7 @@ export function GisMapPage() {
                 type="button"
                 aria-label="Zoom out"
                 onClick={() => mapInstanceRef.current?.zoomOut()}
-                className="w-9 h-9 rounded-md border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 grid place-items-center shadow-sm"
+                className="w-9 h-9 rounded-lg bg-[#071D16]/90 border border-[#D4AF37]/35 text-[#F8FAF5] hover:bg-[#0B2B20] shadow-md grid place-items-center cursor-pointer"
               >
                 <Minus size={16} />
               </button>
@@ -611,28 +611,28 @@ export function GisMapPage() {
                 aria-label="Reset map"
                 title="Reset map extent"
                 onClick={handleResetMap}
-                className="w-9 h-9 rounded-md border border-slate-300 bg-white text-emerald-700 hover:bg-slate-50 grid place-items-center shadow-sm"
+                className="w-9 h-9 rounded-lg bg-[#071D16]/90 border border-[#D4AF37]/35 text-[#10B981] hover:bg-[#0B2B20] shadow-md grid place-items-center cursor-pointer"
               >
                 <RotateCcw size={15} />
               </button>
             </div>
 
             {loading ? (
-              <div className="absolute top-3 left-3 z-[400] rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm">
+              <div className="absolute top-3 left-3 z-[400] rounded-md border border-[#D4AF37]/30 bg-[#071D16]/90 px-3 py-1.5 text-xs font-medium text-[#F8FAF5] shadow-sm">
                 Loading parcels...
               </div>
             ) : null}
 
             {!loading && parcels.length === 0 ? (
               <div className="absolute inset-0 z-[390] flex items-center justify-center p-6 pointer-events-none">
-                <div className="pointer-events-auto max-w-md rounded-xl border border-slate-200 bg-white/95 p-6 text-center space-y-3 shadow-lg">
-                  <div className="w-10 h-10 rounded-lg bg-emerald-50 border border-emerald-200 grid place-items-center mx-auto text-emerald-700">
+                <div className="pointer-events-auto max-w-md rounded-xl border border-[#D4AF37]/30 bg-[#0B2B20]/95 p-6 text-center space-y-3 shadow-lg backdrop-blur-md">
+                  <div className="w-10 h-10 rounded-lg bg-[#10B981]/15 border border-[#D4AF37]/30 grid place-items-center mx-auto text-[#F5D77A]">
                     <MapPin size={20} />
                   </div>
-                  <h3 className="text-base font-bold text-slate-900">
+                  <h3 className="text-base font-bold text-[#F8FAF5]">
                     No real parcel data available
                   </h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  <p className="text-xs text-[#A7B8AC] leading-relaxed">
                     No land parcels match your active filters or exist in PostGIS yet. Register a parcel in Citizen Portfolio to display it here.
                   </p>
                   <div className="flex flex-wrap justify-center gap-2 pt-1">
@@ -648,9 +648,9 @@ export function GisMapPage() {
             ) : null}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs text-slate-600">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl lt-3d-glass px-4 py-2.5 text-xs text-[#A7B8AC]">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="font-semibold text-slate-800">Legend:</span>
+              <span className="font-semibold text-[#F8FAF5]">Legend:</span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-600" /> Verified / Low Risk
               </span>
@@ -664,8 +664,8 @@ export function GisMapPage() {
                 <span className="w-2.5 h-2.5 rounded-full bg-sky-600" /> History / Bounds
               </span>
             </div>
-            <div className="font-mono text-slate-600 flex items-center gap-2">
-              <Compass size={13} className="text-emerald-600" />
+            <div className="font-mono text-[#A7B8AC] flex items-center gap-2">
+              <Compass size={13} className="text-[#10B981]" />
               <span>Z{zoomLevel}</span>
               <span>·</span>
               <span>
@@ -682,11 +682,12 @@ export function GisMapPage() {
         {/* Selected Parcel Side Panel */}
         <div className="xl:col-span-4 space-y-4">
           <Card
+            elevated3d
             eyebrow={`PARCELS (${parcels.length})`}
             title={loading ? "Loading Parcels..." : "Available Parcels"}
           >
             {parcels.length === 0 ? (
-              <div className="text-xs text-slate-500 py-1">
+              <div className="text-xs text-[#A7B8AC] py-1">
                 Zero mapped parcels in this view.
               </div>
             ) : (
@@ -698,21 +699,21 @@ export function GisMapPage() {
                     onClick={() => handleFocusParcel(p)}
                     className={`w-full text-left rounded-lg border p-2.5 transition-colors ${
                       selectedParcel?.id === p.id
-                        ? "border-emerald-600 bg-emerald-50/50"
-                        : "border-slate-200 bg-white hover:border-slate-400"
+                        ? "border-[#10B981] bg-[#10B981]/15"
+                        : "border-[#D4AF37]/20 bg-[#071D16]/60 hover:border-[#D4AF37]/45"
                     }`}
                   >
                     <div className="flex justify-between items-center gap-2">
-                      <span className="font-mono text-xs font-semibold text-emerald-700">{p.survey_number}</span>
+                      <span className="font-mono text-xs font-semibold text-[#F5D77A]">{p.survey_number}</span>
                       <Badge variant={statusBadgeVariant(p.verification_status)}>
                         {p.verification_status.toUpperCase()}
                       </Badge>
                     </div>
-                    <div className="text-xs font-semibold text-slate-900 mt-1">
+                    <div className="text-xs font-semibold text-[#F8FAF5] mt-1">
                       {p.village}, {p.district}
                     </div>
-                    <div className="text-[11px] text-slate-500 mt-0.5 flex items-center gap-1">
-                      <MapPin size={11} className="text-emerald-600" />
+                    <div className="text-[11px] text-[#A7B8AC] mt-0.5 flex items-center gap-1">
+                      <MapPin size={11} className="text-[#10B981]" />
                       {p.state} · {p.extent_acres.toFixed(2)} ac
                     </div>
                   </button>
@@ -757,28 +758,28 @@ export function GisMapPage() {
 
                 {drawerTab === "spatial" && spatialBundle ? (
                   <div className="space-y-3 text-xs">
-                    <div className="grid grid-cols-2 gap-2.5 rounded-lg border border-slate-200 bg-slate-50 p-3">
+                    <div className="grid grid-cols-2 gap-2.5 rounded-lg border border-[#D4AF37]/20 bg-[#071D16]/60 p-3">
                       <div>
-                        <div className="text-slate-500">Projected CRS</div>
-                        <div className="font-mono font-semibold text-slate-900">
+                        <div className="text-[#A7B8AC]">Projected CRS</div>
+                        <div className="font-mono font-semibold text-[#F8FAF5]">
                           EPSG:{spatialBundle.projected_metrics.utm_epsg}
                         </div>
                       </div>
                       <div>
-                        <div className="text-slate-500">Metric Area</div>
-                        <div className="font-mono font-semibold text-slate-900">
+                        <div className="text-[#A7B8AC]">Metric Area</div>
+                        <div className="font-mono font-semibold text-[#F8FAF5]">
                           {spatialBundle.projected_metrics.area_sq_meters.toLocaleString()} m² (
                           {spatialBundle.projected_metrics.area_acres.toFixed(2)} ac)
                         </div>
                       </div>
                       <div>
-                        <div className="text-slate-500">Perimeter</div>
-                        <div className="font-mono text-slate-800">
+                        <div className="text-[#A7B8AC]">Perimeter</div>
+                        <div className="font-mono text-[#F8FAF5]">
                           {spatialBundle.projected_metrics.perimeter_meters.toFixed(1)} m
                         </div>
                       </div>
                       <div>
-                        <div className="text-slate-500">Geometry</div>
+                        <div className="text-[#A7B8AC]">Geometry</div>
                         <Badge variant={spatialBundle.projected_metrics.is_valid ? "emerald" : "rose"}>
                           {spatialBundle.projected_metrics.is_valid ? "VALID" : "INVALID"}
                         </Badge>
@@ -786,7 +787,7 @@ export function GisMapPage() {
                     </div>
 
                     {spatialBundle.validation_issues.length === 0 ? (
-                      <div className="text-emerald-700 font-medium">
+                      <div className="text-[#10B981] font-medium">
                         No geometry errors or overlap issues detected.
                       </div>
                     ) : (
@@ -794,7 +795,7 @@ export function GisMapPage() {
                         {spatialBundle.validation_issues.map((iss, idx) => (
                           <div
                             key={iss.id ?? `${iss.issue_type}-${idx}`}
-                            className="rounded-lg border border-amber-200 bg-amber-50 p-2.5 space-y-1 text-amber-900"
+                            className="rounded-lg border border-amber-500/35 bg-amber-950/40 p-2.5 space-y-1 text-amber-200"
                           >
                             <div className="flex justify-between">
                               <strong className="font-mono">{iss.issue_type.toUpperCase()}</strong>
@@ -806,7 +807,7 @@ export function GisMapPage() {
                       </div>
                     )}
 
-                    <div className="space-y-2 pt-2 border-t border-slate-200">
+                    <div className="space-y-2 pt-2 border-t border-[#D4AF37]/15">
                       <input
                         aria-label="Spatial review comments"
                         className="lt-input text-xs"
@@ -863,27 +864,27 @@ export function GisMapPage() {
                         ) : null}
 
                         {matchBundle.candidates.length === 0 ? (
-                          <div className="text-slate-500">
+                          <div className="text-[#A7B8AC]">
                             No candidate GIS parcels matched the extracted document fields.
                           </div>
                         ) : (
                           matchBundle.candidates.map((c) => (
                             <div
                               key={c.land_record_id}
-                              className="rounded-lg border border-slate-200 bg-slate-50 p-2.5 space-y-1"
+                              className="rounded-lg border border-[#D4AF37]/20 bg-[#071D16]/60 p-2.5 space-y-1"
                             >
                               <div className="flex justify-between">
-                                <strong className="font-mono text-emerald-700">{c.survey_number}</strong>
+                                <strong className="font-mono text-[#F5D77A]">{c.survey_number}</strong>
                                 <Badge variant={c.is_ambiguous ? "amber" : "emerald"}>
                                   {Math.round(c.match_confidence * 100)}% ·{" "}
                                   {c.match_status.replace(/_/g, " ").toUpperCase()}
                                 </Badge>
                               </div>
-                              <div className="text-slate-700">
+                              <div className="text-[#F8FAF5]">
                                 Matched: {c.matched_fields.join(", ") || "none"}
                               </div>
                               {c.conflicting_fields.length > 0 ? (
-                                <div className="text-red-700">
+                                <div className="text-rose-300">
                                   Conflicts:{" "}
                                   {c.conflicting_fields
                                     .map((cf) => `${cf.field} (${cf.document_value} vs ${cf.parcel_value})`)
@@ -895,7 +896,7 @@ export function GisMapPage() {
                         )}
                       </div>
                     ) : (
-                      <div className="text-slate-500">
+                      <div className="text-[#A7B8AC]">
                         Select an OCR-processed document and click Match to inspect candidate parcels.
                       </div>
                     )}
@@ -905,8 +906,8 @@ export function GisMapPage() {
                 {drawerTab === "history" && historicalBundle ? (
                   <div className="space-y-3 text-xs">
                     {!historicalBundle.history_available ? (
-                      <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-slate-600 flex items-start gap-2">
-                        <History size={15} className="shrink-0 mt-0.5 text-slate-500" />
+                      <div className="rounded-lg border border-[#D4AF37]/20 bg-[#071D16]/60 p-3 text-[#A7B8AC] flex items-start gap-2">
+                        <History size={15} className="shrink-0 mt-0.5 text-[#F5D77A]" />
                         <span>{historicalBundle.message}</span>
                       </div>
                     ) : (
@@ -914,28 +915,28 @@ export function GisMapPage() {
                         {historicalBundle.timeline.map((snap) => (
                           <div
                             key={snap.id}
-                            className="rounded-lg border border-slate-200 bg-slate-50 p-2.5 space-y-1"
+                            className="rounded-lg border border-[#D4AF37]/20 bg-[#071D16]/60 p-2.5 space-y-1"
                           >
-                            <div className="flex justify-between font-mono font-semibold text-emerald-700">
+                            <div className="flex justify-between font-mono font-semibold text-[#F5D77A]">
                               <span>VERSION {snap.version_number}</span>
                               <span>{new Date(snap.effective_date).toLocaleDateString()}</span>
                             </div>
-                            <div className="text-slate-900">{snap.change_summary}</div>
-                            <div className="text-slate-600">
+                            <div className="text-[#F8FAF5]">{snap.change_summary}</div>
+                            <div className="text-[#A7B8AC]">
                               Holder: {snap.owner_name} · {snap.extent_acres} ac
                             </div>
                           </div>
                         ))}
                         {historicalBundle.differences.length > 0 ? (
-                          <div className="space-y-1.5 pt-2 border-t border-slate-200">
-                            <div className="font-semibold text-slate-800">Detected Changes</div>
+                          <div className="space-y-1.5 pt-2 border-t border-[#D4AF37]/15">
+                            <div className="font-semibold text-[#F8FAF5]">Detected Changes</div>
                             {historicalBundle.differences.map((d) => (
                               <div
                                 key={d.field_key}
-                                className="rounded-lg border border-sky-200 bg-sky-50 p-2 text-slate-800"
+                                className="rounded-lg border border-[#D4AF37]/30 bg-[#10B981]/10 p-2 text-[#F8FAF5]"
                               >
                                 <strong>{d.field_label}:</strong> {d.previous_value} →{" "}
-                                <span className="font-semibold text-sky-800">{d.current_value}</span>
+                                <span className="font-semibold text-[#F5D77A]">{d.current_value}</span>
                               </div>
                             ))}
                           </div>
@@ -948,36 +949,36 @@ export function GisMapPage() {
                 {drawerTab === "risk" && spatialBundle ? (
                   <div className="space-y-3 text-xs">
                     <div className="lt-callout-legal text-xs">
-                      <ShieldAlert size={15} className="shrink-0 mt-0.5 text-amber-600" />
+                      <ShieldAlert size={15} className="shrink-0 mt-0.5 text-amber-400" />
                       <span>
                         {spatialBundle.risk_analysis.official_verification_decisions.disclaimer}
                       </span>
                     </div>
                     {spatialBundle.risk_analysis.potential_risk_indicators.length === 0 ? (
-                      <div className="text-emerald-700 font-medium">No spatial risk indicators flagged.</div>
+                      <div className="text-[#10B981] font-medium">No spatial risk indicators flagged.</div>
                     ) : (
                       spatialBundle.risk_analysis.potential_risk_indicators.map((ind, idx) => (
                         <div
                           key={ind.id ?? `${ind.risk_category}-${idx}`}
-                          className="rounded-lg border border-slate-200 bg-slate-50 p-2.5 space-y-1"
+                          className="rounded-lg border border-[#D4AF37]/20 bg-[#071D16]/60 p-2.5 space-y-1"
                         >
                           <div className="flex justify-between">
-                            <span className="font-mono font-semibold text-slate-900">
+                            <span className="font-mono font-semibold text-[#F8FAF5]">
                               {ind.risk_category.toUpperCase()}
                             </span>
                             <Badge variant={ind.severity === "high" ? "rose" : "amber"}>
                               {ind.severity.toUpperCase()}
                             </Badge>
                           </div>
-                          <div className="text-slate-700">{ind.explanation}</div>
+                          <div className="text-[#A7B8AC]">{ind.explanation}</div>
                         </div>
                       ))
                     )}
                   </div>
                 ) : null}
 
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-[11px] text-slate-600 flex items-start gap-2">
-                  <AlertTriangle size={13} className="shrink-0 mt-0.5 text-amber-600" />
+                <div className="rounded-lg border border-[#D4AF37]/20 bg-[#071D16]/60 p-2.5 text-[11px] text-[#A7B8AC] flex items-start gap-2">
+                  <AlertTriangle size={13} className="shrink-0 mt-0.5 text-amber-400" />
                   <span>{selectedParcel.boundary_notice}</span>
                 </div>
               </div>
