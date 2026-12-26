@@ -33,14 +33,6 @@ def create_application() -> FastAPI:
         lifespan=lifespan,
     )
 
-    app.add_middleware(
-        CORSMiddleware,
-        allow_origins=settings.cors_origins,
-        allow_credentials=True,
-        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-        allow_headers=["Authorization", "Content-Type", "Accept", "X-Requested-With"],
-    )
-
     @app.middleware("http")
     async def add_security_headers(request, call_next):  # type: ignore[no-untyped-def]
         response = await call_next(request)
@@ -51,6 +43,17 @@ def create_application() -> FastAPI:
             "Permissions-Policy", "camera=(), microphone=(), geolocation=(self)"
         )
         return response
+
+    # Register CORSMiddleware last so Starlette wraps it as the outermost ASGI layer
+    # and handles OPTIONS preflight + Access-Control headers cleanly on all responses.
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origins,
+        allow_credentials=True,
+        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        allow_headers=["Authorization", "Content-Type", "Accept", "Origin", "X-Requested-With"],
+        max_age=600,
+    )
 
     app.include_router(api_router, prefix=settings.api_v1_prefix)
 

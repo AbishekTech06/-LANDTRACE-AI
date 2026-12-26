@@ -30,6 +30,7 @@ class Settings(BaseSettings):
         "http://localhost:5173",
         "http://127.0.0.1:5173",
         "http://localhost:3000",
+        "https://landtrace-ai.vercel.app",
     ]
 
     # Security / JWT (ephemeral random secret generated if unset in non-production)
@@ -81,16 +82,32 @@ class Settings(BaseSettings):
         if isinstance(value, str):
             stripped = value.strip()
             if stripped.startswith("["):
-                return [str(origin).strip() for origin in json.loads(stripped) if str(origin).strip()]
-            return [origin.strip() for origin in stripped.split(",") if origin.strip()]
-        if isinstance(value, list):
-            return [str(origin).strip() for origin in value if str(origin).strip()]
-        return ["http://localhost:5173"]
+                raw_list = [str(origin) for origin in json.loads(stripped)]
+            else:
+                raw_list = stripped.split(",")
+        elif isinstance(value, list):
+            raw_list = [str(origin) for origin in value]
+        else:
+            raw_list = ["http://localhost:5173", "https://landtrace-ai.vercel.app"]
+
+        cleaned: List[str] = []
+        for origin in raw_list:
+            normalized = origin.strip().rstrip("/")
+            if not normalized:
+                continue
+            if normalized == "*":
+                raise ValueError("Wildcard '*' cannot be used in CORS_ORIGINS when credentials are enabled.")
+            if normalized not in cleaned:
+                cleaned.append(normalized)
+        return cleaned
 
     @model_validator(mode="after")
     def validate_production_secret(self) -> "Settings":
-        if self.app_env.lower() == "production" and len(self.jwt_secret_key.strip()) < 32:
-            raise ValueError("JWT_SECRET_KEY must be at least 32 characters in production.")
+        if self.app_env.lower() == "production":
+            if len(self.jwt_secret_key.strip()) < 32:
+                raise ValueError("JWT_SECRET_KEY must be at least 32 characters in production.")
+            if "https://landtrace-ai.vercel.app" not in self.cors_origins:
+                self.cors_origins.append("https://landtrace-ai.vercel.app")
         if not self.jwt_secret_key.strip():
             self.jwt_secret_key = secrets.token_urlsafe(48)
         return self
