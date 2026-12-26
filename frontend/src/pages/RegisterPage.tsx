@@ -11,10 +11,12 @@ import {
   UserCheck,
 } from "lucide-react";
 import { Link, Navigate } from "react-router-dom";
+import { BackendWarmupBanner } from "../components/auth/BackendWarmupBanner";
 import { Badge, Button } from "../components/design-system";
 import { CadastralShowcase3D } from "../components/geospatial/CadastralShowcase3D";
 import { useAuth } from "../context/AuthContext";
 import { INDIAN_STATES, STATE_DISTRICTS } from "../data/indianRegions";
+import { useBackendWarmup } from "../hooks/useBackendWarmup";
 import { registerUser, type RegisterResponse, type UserRole } from "../services/api";
 
 const ROLE_OPTIONS: Array<{
@@ -63,6 +65,8 @@ export function RegisterPage() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [createdResult, setCreatedResult] = useState<RegisterResponse | null>(null);
 
+  const warmup = useBackendWarmup();
+
   const districts = useMemo(() => STATE_DISTRICTS[stateName] || [], [stateName]);
 
   if (isAuthenticated) {
@@ -98,6 +102,10 @@ export function RegisterPage() {
 
     setSubmitting(true);
     try {
+      const serverReady = await warmup.ensureReady();
+      if (!serverReady) {
+        return;
+      }
       const response = await registerUser({
         full_name: fullName.trim(),
         email: email.trim(),
@@ -268,6 +276,12 @@ export function RegisterPage() {
                 </div>
               )}
 
+              <BackendWarmupBanner
+                status={warmup.status}
+                errorMessage={warmup.errorMessage}
+                onRetry={warmup.retryWarmup}
+              />
+
               {errorMsg && (
                 <div
                   role="alert"
@@ -429,6 +443,7 @@ export function RegisterPage() {
                   size="md"
                   className="w-full justify-center min-h-[46px] text-sm"
                   isLoading={submitting}
+                  disabled={warmup.isBlocked}
                 >
                   Register Account
                 </Button>

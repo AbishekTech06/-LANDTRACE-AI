@@ -2,9 +2,11 @@ import { useState, type FormEvent } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, Eye, EyeOff, Lock, ShieldCheck } from "lucide-react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { BackendWarmupBanner } from "../components/auth/BackendWarmupBanner";
 import { Button } from "../components/design-system";
 import { CadastralShowcase3D } from "../components/geospatial/CadastralShowcase3D";
 import { useAuth } from "../context/AuthContext";
+import { useBackendWarmup } from "../hooks/useBackendWarmup";
 
 interface LocationState {
   from?: string;
@@ -26,6 +28,8 @@ export function LoginPage() {
   const [passwordError, setPasswordError] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+
+  const warmup = useBackendWarmup();
 
   if (isAuthenticated) {
     return <Navigate to={state?.from || "/dashboard"} replace />;
@@ -56,6 +60,10 @@ export function LoginPage() {
 
     setSubmitting(true);
     try {
+      const serverReady = await warmup.ensureReady();
+      if (!serverReady) {
+        return;
+      }
       await login({
         email: trimmedEmail,
         password,
@@ -110,6 +118,12 @@ export function LoginPage() {
                 Enter your registered credentials to access your citizen portfolio, OCR pipeline, and GIS workspace.
               </p>
             </div>
+
+            <BackendWarmupBanner
+              status={warmup.status}
+              errorMessage={warmup.errorMessage}
+              onRetry={warmup.retryWarmup}
+            />
 
             {formError && (
               <div
@@ -193,6 +207,7 @@ export function LoginPage() {
                 size="md"
                 className="w-full justify-center min-h-[46px] text-sm"
                 isLoading={submitting}
+                disabled={warmup.isBlocked}
               >
                 Sign In to Registry
               </Button>

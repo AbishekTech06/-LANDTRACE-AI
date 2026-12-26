@@ -383,10 +383,148 @@ async function extractErrorMessage(res: Response, fallback: string): Promise<str
 
 // === Phase 01 & 02 APIs ===
 
+export interface BackendWarmupOptions {
+  maxWaitMs?: number;
+  attemptTimeoutMs?: number;
+  initialDelayMs?: number;
+  maxDelayMs?: number;
+  onWaking?: (attempt: number, elapsedMs: number) => void;
+}
+
+class NonRetryableHealthStatusError extends Error {
+  readonly status: number;
+
+  constructor(status: number, message: string) {
+    super(message);
+    this.name = "NonRetryableHealthStatusError";
+    this.status = status;
+  }
+}
+
+export class BackendWarmupTimeoutError extends Error {
+  constructor(message = "Backend server took too long to respond. Please try again.") {
+    super(message);
+    this.name = "BackendWarmupTimeoutError";
+  }
+}
+
+function isRetryableStatus(status: number): boolean {
+  return status === 502 || status === 503 || status === 504 || status >= 500;
+}
+
+async function waitWithAbort(ms: number, signal?: AbortSignal): Promise<void> {
+  if (ms <= 0) return;
+  if (signal?.aborted) {
+    throw new DOMException("Aborted", "AbortError");
+  }
+  await new Promise<void>((resolve, reject) => {
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(new DOMException("Aborted", "AbortError"));
+    };
+    const timer = setTimeout(() => {
+      signal?.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    signal?.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
 export async function fetchHealth(): Promise<HealthResponse> {
   const res = await fetch(apiUrl("/api/v1/health"));
   if (!res.ok) throw new Error(await extractErrorMessage(res, "Health check failed"));
   return res.json() as Promise<HealthResponse>;
+}
+
+/**
+ * Poll only GET /api/v1/health until Render wakes up or maxWaitMs (default 60s) elapses.
+ * Retries HTTP 502/503/504, per-attempt timeouts, and network errors (including CORS blocks on 502).
+ */
+export async function warmupBackendHealth(
+  options: BackendWarmupOptions = {},
+  signal?: AbortSignal
+): Promise<HealthResponse> {
+  const maxWaitMs = options.maxWaitMs ?? 60_000;
+  const attemptTimeoutMs = options.attemptTimeoutMs ?? 8_000;
+  const initialDelayMs = options.initialDelayMs ?? 2_000;
+  const maxDelayMs = options.maxDelayMs ?? 6_000;
+  const startedAt = Date.now();
+  let attempt = 0;
+  let lastError: Error | null = null;
+
+  while (true) {
+    if (signal?.aborted) {
+      throw new DOMException("Aborted", "AbortError");
+    }
+
+    attempt += 1;
+    const attemptController =
+      typeof AbortController !== "undefined" ? new AbortController() : null;
+    const onParentAbort = () => attemptController?.abort();
+    let timedOut = false;
+
+    if (attemptController && signal) {
+      if (signal.aborted) {
+        throw new DOMException("Aborted", "AbortError");
+      }
+      signal.addEventListener("abort", onParentAbort, { once: true });
+    }
+
+    const timeoutHandle = attemptController
+      ? setTimeout(() => {
+          timedOut = true;
+          attemptController.abort();
+        }, attemptTimeoutMs)
+      : undefined;
+
+    try {
+      const res = await fetch(
+        apiUrl("/api/v1/health"),
+        attemptController ? { signal: attemptController.signal } : undefined
+      );
+      if (res.ok) {
+        return (await res.json()) as HealthResponse;
+      }
+
+      const detail = await extractErrorMessage(res, "Health check failed");
+      if (!isRetryableStatus(res.status)) {
+        throw new NonRetryableHealthStatusError(res.status, detail);
+      }
+      lastError = new Error(detail);
+    } catch (err) {
+      if (err instanceof NonRetryableHealthStatusError) {
+        throw err;
+      }
+      if (signal?.aborted && !timedOut) {
+        throw new DOMException("Aborted", "AbortError");
+      }
+      lastError = timedOut
+        ? new BackendWarmupTimeoutError("Health check timed out while waking up backend server.")
+        : err instanceof Error
+        ? err
+        : new Error("Unable to reach backend server.");
+    } finally {
+      if (timeoutHandle !== undefined) clearTimeout(timeoutHandle);
+      signal?.removeEventListener("abort", onParentAbort);
+    }
+
+    const elapsedMs = Date.now() - startedAt;
+    const remainingMs = maxWaitMs - elapsedMs;
+    if (remainingMs <= 0) {
+      const detailSuffix = lastError ? ` (${lastError.message})` : "";
+      throw new BackendWarmupTimeoutError(
+        `Backend server is still waking up after ${Math.round(maxWaitMs / 1000)}s${detailSuffix}. Please try again.`
+      );
+    }
+
+    options.onWaking?.(attempt, elapsedMs);
+    const backoffDelay = Math.min(
+      Math.round(initialDelayMs * Math.pow(1.5, attempt - 1)),
+      maxDelayMs,
+      remainingMs
+    );
+    await waitWithAbort(backoffDelay, signal);
+  }
 }
 
 export async function fetchParcels(): Promise<Parcel[]> {
